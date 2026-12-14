@@ -246,3 +246,13 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 #i3 h2{font-size:clamp(1.8rem,min(3.4vw,5.6vh),3.6rem);margin:.6rem 0 .7rem}
 #i3 .fx{margin-top:.8rem}
 #i3 .fx b{font-size:clamp(1.8rem,5.4vh,3rem)}
+
+/* recorrido del dinero */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.1rem,3vh,1.7rem)}
+.flow li{position:relative;border:2px solid var(--hi);padding:clamp(.5rem,1.4vh,.8rem) 1rem;display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:1rem;align-items:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--k)*.45s + .4s)}
+.in .flow li{opacity:1;transform:none}
+.flow li+li::before{content:"↓";position:absolute;left:1.4rem;top:calc(clamp(1.1rem,3vh,1.7rem)*-1 - 2px);height:clamp(1.1rem,3vh,1.7rem);line-height:clamp(1.1rem,3vh,1.7rem);color:var(--hi);font-size:1.1rem}
+.flow b{font-size:clamp(.98rem,2.3vh,1.15rem);line-height:1.15;color:var(--hd)}
+.flow span{font-size:clamp(.85rem,1.9vh,.98rem);line-height:1.3}
+@media(max-width:900px){.flow li{grid-template-columns:1fr;gap:.3rem}}
+@media(prefers-reduced-motion:reduce){.flow li{opacity:1;transform:none}}
