@@ -280,6 +280,57 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
  .dumb .r{grid-template-columns:1fr}.dumb .tk{margin-left:0}
  .wg{grid-template-columns:repeat(23,1fr)}
 }
+
+/* ronda 5 */
+.vs{display:block;font-size:.72rem;line-height:1.35;opacity:.72;margin-top:.5rem;font-weight:400;letter-spacing:0;max-width:44ch}
+.vs a{color:inherit}
+.trio .vs,.stats3 .vs,.st .vs{margin-top:.4rem}
+.town{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(.25rem,.7vw,.6rem);background:#243f85;padding:clamp(.9rem,1.8vw,1.5rem);border-radius:.5rem}
+.town svg{width:100%;height:auto;--hf:none;--hs:var(--cream);--df:var(--cream);--ho:.38;transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.in .town svg{transform:none;opacity:1;transition-delay:calc(var(--k)*22ms + .3s)}
+.town svg.l{--hf:var(--yel);--hs:var(--yel);--df:#243f85;--ho:1}
+.in .town svg.l{animation:pulse 3.2s ease-in-out calc(var(--k)*90ms + 2.8s) infinite}
+.gb{display:grid;gap:clamp(1rem,2.8vh,1.8rem);margin-bottom:.6rem}
+.gb .g{display:grid;grid-template-columns:13rem 1fr;gap:.4rem 1.4rem;align-items:center}
+.gb .gl{grid-row:1/3;font-size:1.05rem;line-height:1.2;font-weight:700}
+.gb .gr{display:grid;grid-template-columns:2.6rem 1fr 3.4rem;align-items:center;gap:.7rem}
+.gb .gr small{font-size:.75rem;letter-spacing:.08em;opacity:.75}
+.gb .tr{height:1.5rem;background:rgba(42,75,155,.12)}
+.gb .tr i{display:block;height:100%;width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1) .3s}
+.in .gb .tr i{width:var(--w)}
+.gb .tr i.a{background:#9aa6d6}
+.gb .tr i.b{background:var(--bord)}
+.gb .gr b{font-size:1.25rem;font-weight:700;color:var(--blue)}
+.gb .gr:nth-of-type(2) b{color:var(--bord)}
+.bills{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(.25rem,.7vw,.6rem);margin:clamp(.8rem,2vh,1.4rem) 0 .6rem}
+.bl{position:relative;display:block;color:var(--cream);opacity:.45;transform:translateY(14px) rotate(-3deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .5s;transition-delay:calc(var(--i)*90ms + .3s)}
+.bl svg{display:block;width:100%;height:auto}
+.in .bl{transform:none}
+.in .bl.on{opacity:1;color:var(--pink)}
+.bl .fl{position:absolute;inset:0;color:var(--pink);clip-path:inset(0 calc((1 - var(--f))*100%) 0 0)}
+.in .bl.part{opacity:1}
+.bills.loan{grid-template-columns:repeat(10,1fr);max-width:30rem}
+.in .bills.loan .bl.on{color:var(--yel)}
+.rg{display:grid;gap:clamp(.8rem,2.2vh,1.3rem);margin-top:.4rem}
+.rr .rn{display:flex;flex-direction:column;gap:.1rem;margin-bottom:.4rem}
+.rr .rn b{font-size:1rem;color:var(--cream)}
+.rr .rn span{font-size:.8rem;opacity:.85}
+.rr .ax{position:relative;height:1.1rem;background:rgba(253,249,236,.14)}
+.rr .ax i{position:absolute;top:0;bottom:0;left:var(--l);width:0;background:var(--yel);transition:width 1.3s cubic-bezier(.2,.7,.2,1) .4s}
+.in .rr .ax i{width:var(--w)}
+.rr .rb em{display:block;margin-top:.25rem;margin-left:var(--l);font-style:normal;font-weight:700;color:var(--yel);font-size:.95rem;white-space:nowrap}
+.rt{display:flex;justify-content:space-between;font-size:.68rem;opacity:.65;margin-top:-.2rem}
+.rt span:nth-child(2){margin-left:-6%}.rt span:nth-child(3){margin-left:-2%}
+
+.bl svg{border-radius:.3rem}
+.in .bl.on{color:var(--bord)}.in .bl.on svg{background:var(--pink)}
+.bl .fl{color:var(--bord)}.bl .fl svg{background:var(--pink)}
+.in .bills.loan .bl.on{color:var(--bord)}.in .bills.loan .bl.on svg{background:var(--yel)}
+.rr .rn{flex-direction:row;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.3rem}
+.rg{gap:clamp(.6rem,1.6vh,1rem)}
+.rr .ax{height:.9rem}
+@media(max-width:900px){.gb .g{grid-template-columns:1fr}.gb .gl{grid-row:auto}.rr .rb em{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.town svg,.bl{transform:none!important;opacity:1}.bl:not(.on):not(.part){opacity:.45}}
 </style>
 </head>
 <body>
@@ -287,6 +338,7 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <defs>
 <filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".408 .992"/><feFuncG type="table" tableValues=".059 .976"/><feFuncB type="table" tableValues=".224 .925"/></feComponentTransfer></filter>
 <symbol id="casa" viewBox="0 0 48 52"><path style="fill:var(--hf,none);stroke:var(--hs,currentColor);stroke-width:2.2;stroke-linejoin:round;opacity:var(--ho,1)" d="M4 24 24 6l20 18v24H4z"/><rect style="fill:var(--df,currentColor);opacity:var(--ho,1)" x="19" y="30" width="10" height="18"/></symbol>
+<symbol id="bill" viewBox="0 0 60 32"><rect x="1.2" y="1.2" width="57.6" height="29.6" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="30" y="20.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" font-family="Helvetica,Arial,sans-serif">$</text><circle cx="9" cy="16" r="2.4" fill="currentColor"/><circle cx="51" cy="16" r="2.4" fill="currentColor"/></symbol>
 <symbol id="per" viewBox="0 0 20 40"><circle cx="10" cy="6.5" r="5.5"/><path d="M4 15h12a3 3 0 0 1 3 3v10h-3.5v10.5h-4v-10h-3v10h-4v-10.5H1v-10a3 3 0 0 1 3-3z"/></symbol>
 </defs>
 </svg>
@@ -300,8 +352,8 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div class="hshade"></div>
 <div class="hcopy">
 <span class="hk">Desprotección de los hogares inquilinos</span>
-<h1>Los contratos <em>se acortan</em>, los aumentos <em>se aceleran</em> y el alquiler <em>se come el ingreso</em>.</h1>
-<p class="hl">Casi 1 de cada 4 hogares de San Martín alquila.</p>
+<h1>El alquiler quedó <em>librado al mercado</em>: el Estado lo <em>terceriza</em> y <em>no lo regula</em>.</h1>
+<p class="hl">Casi 1 de cada 4 hogares de San Martín alquila, y sin acompañamiento del Estado.</p>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
 <span class="hcap">Vista de San Martín. Foto: Just a Man, Wikimedia Commons, CC BY 4.0.</span>
@@ -309,8 +361,8 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 
 
 <div class="tick" aria-hidden="true"><div>
-<span>23,9% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
-<span>23,9% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
+<span>24% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
+<span>24% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
 </div></div>
 
 
@@ -319,13 +371,14 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div>
 <span class="kick rv">Idea 1 de 5 · Cuántos son</span>
 <h2 class="rv" style="--d:.1s">En San Martín alquilan <em>casi 39 mil</em> hogares.</h2>
-<p class="rv" style="--d:.2s">Un hogar inquilino es el que alquila la vivienda en la que vive. Son 38.613 sobre 161.480 hogares, el <b>23,9%</b>, bastante más que el 13,2% del conurbano.</p>
-<div class="num fig rv" style="--d:.3s">23,9%</div>
+<p class="rv" style="--d:.2s">Un hogar inquilino es el que alquila la vivienda en la que vive. Son 38.613 sobre 161.480 hogares: casi <b>1 de cada 4</b>, bastante más que el 13,2% del conurbano.</p>
+<div class="num fig rv" style="--d:.3s">24%</div>
 <p class="rv" style="--d:.35s">de los hogares alquila su vivienda.</p>
+<p class="vs rv" style="--d:.4s">Fuente: Censo 2022 (INDEC), cálculo del equipo de Idear Ciudad. <a href="#f1">1</a></p>
 </div>
 <div class="rv" style="--d:.2s">
-<div class="facade"><div class="wg" id="wg" role="img" aria-label="161 ventanas: 39 encendidas, una por cada mil hogares inquilinos"></div></div>
-<div class="fnote"><span class="y">Hogares que alquilan (cada ventana, unos 1.000)</span><span>Resto de los hogares</span></div>
+<div class="town" id="town" role="img" aria-label="Cien casas dibujadas: 24 son de hogares que alquilan"></div>
+<div class="fnote"><span class="y">Hogares que alquilan: 24 de cada 100</span><span>Resto de los hogares</span></div>
 </div>
 </div>
 </section>
@@ -336,10 +389,11 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <span class="kick rv">Idea 2 de 5 · Dónde viven</span>
 <h2 class="rv" style="--d:.1s">San Martín alquila más que el conurbano, y casi la mitad vive en cinco localidades.</h2>
 <p class="rv" style="--d:.2s">Con 5.391 hogares inquilinos, San Martín centro encabeza. Pero el peso es mayor en Ciudad del Libertador, donde llega al 36,8%.</p>
+<p class="vs rv" style="--d:.25s">Fuente: Censo 2022 (INDEC). <a href="#f1">1</a></p>
 <div class="loc rv" style="--d:.3s"><span>San Martín 5.391</span><span>Villa Ballester 4.763</span><span>Ciudad Jardín 3.713</span><span>Villa Maipú 2.530</span><span>Necochea 2.238</span></div>
 </div>
 <div class="bars rv" style="--d:.2s" role="list">
-<div class="r me" role="listitem"><span>San Martín</span><div class="t"><i style="--w:64.9%"></i></div><b>23,9%</b></div>
+<div class="r me" role="listitem"><span>San Martín</span><div class="t"><i style="--w:64.9%"></i></div><b>24%</b></div>
 <div class="r" role="listitem"><span>Ciudad de Buenos Aires</span><div class="t"><i style="--w:100%"></i></div><b>36,8%</b></div>
 <div class="r" role="listitem"><span>Región Metropolitana</span><div class="t"><i style="--w:53%"></i></div><b>19,5%</b></div>
 <div class="r" role="listitem"><span>Argentina</span><div class="t"><i style="--w:47.3%"></i></div><b>17,4%</b></div>
@@ -352,17 +406,12 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div class="wrap">
 <span class="kick rv">Idea 3 de 5 · Contratos</span>
 <h2 class="rv" style="--d:.1s">Los contratos se acortan y los aumentos <em>se aceleran</em>.</h2>
-<div class="dumb rv" style="--d:.2s">
-<div class="r"><span>Contratos de tres años</span><div class="ax"><i class="ln dn" style="--a:60%;--b:14%;--wd:46%"></i><span class="pt p0" style="--a:60%"><em>30%</em></span><span class="pt p1" style="--b:14%"><em>7%</em></span></div></div>
-<div class="r"><span>Aumentos trimestrales</span><div class="ax"><i class="ln" style="--a:46%;--b:92%;--wd:46%"></i><span class="pt p0" style="--a:46%"><em>23%</em></span><span class="pt p1" style="--b:92%"><em>46%</em></span></div></div>
-<div class="r"><span>Aumentos anuales</span><div class="ax"><i class="ln dn" style="--a:34%;--b:4%;--wd:30%"></i><span class="pt p0" style="--a:34%"><em>17%</em></span><span class="pt p1" style="--b:4%"><em>2%</em></span></div></div>
-<div class="tk"><span>0%</span><span>25%</span><span>50%</span></div>
-</div>
-<p class="leg"><span class="a">2024</span><span class="b">2026</span></p>
+<div class="gb rv" style="--d:.2s" role="list"><div class="g"><span class="gl">Contratos de tres años</span><div class="gr"><small>2024</small><div class="tr"><i class="a" style="--w:60%"></i></div><b>30%</b></div><div class="gr"><small>2026</small><div class="tr"><i class="b" style="--w:14%"></i></div><b>7%</b></div></div><div class="g"><span class="gl">Aumentos trimestrales</span><div class="gr"><small>2024</small><div class="tr"><i class="a" style="--w:46%"></i></div><b>23%</b></div><div class="gr"><small>2026</small><div class="tr"><i class="b" style="--w:92%"></i></div><b>46%</b></div></div><div class="g"><span class="gl">Aumentos anuales</span><div class="gr"><small>2024</small><div class="tr"><i class="a" style="--w:34%"></i></div><b>17%</b></div><div class="gr"><small>2026</small><div class="tr"><i class="b" style="--w:4%"></i></div><b>2%</b></div></div></div>
+<p class="vs">Cada barra compara 2024 con 2026. Fuente: Encuesta Inquilina 2026, AMBA. <a href="#f2">2</a></p>
 <div class="trio rv" style="--d:.3s">
-<div><span class="num">52%</span><p>de los contratos dura dos años.</p></div>
-<div><span class="num">30%</span><p>de los hogares no tiene contrato escrito, contra 22% en 2025.</p></div>
-<div><span class="num">46%</span><p>paga el alquiler en efectivo.</p></div>
+<div><span class="num">52%</span><p>de los contratos dura dos años.</p><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
+<div><span class="num">30%</span><p>de los hogares no tiene contrato escrito, contra 22% en 2025.</p><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
+<div><span class="num">46%</span><p>paga el alquiler en efectivo.</p><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
 </div>
 <p class="note">Datos de la Encuesta Inquilina 2026, que releva el AMBA, no solo San Martín.</p>
 </div>
@@ -373,20 +422,18 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <span class="kick rv">Idea 4 de 5 · Ingresos</span>
 <h2 class="rv" style="--d:.1s">El alquiler se come el ingreso y los hogares se endeudan.</h2>
 <div class="big num rv" style="--d:.15s">53<small>%</small></div>
-<div class="sal rv" style="--d:.2s" role="img" aria-label="53% del ingreso va al alquiler"><i class="a"></i></div>
-<div class="sal-l"><span><b>53%</b> del ingreso, en más de la mitad de los hogares</span><span>El resto, para todo lo demás</span></div>
+<div class="bills  rv" aria-hidden="true"><span class="bl on" style="--i:0"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:1"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:2"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:3"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:4"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl part" style="--i:5;--f:0.3"><svg viewBox="0 0 60 32"><use href="#bill"/></svg><span class="fl"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span></span><span class="bl" style="--i:6"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:7"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:8"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:9"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span></div><div class="sal-l"><span><b>53%</b> del ingreso se va en alquiler (cada billete, una décima del ingreso)</span><span>El resto, para todo lo demás</span></div>
 <div class="cols">
 <div>
-<div class="st rv"><b>5 de 10</b>hogares inquilinos gasta más de la mitad de sus ingresos en alquilar. Entre jubilados y pensionados, 7 de 10.</div>
+<div class="st rv"><b>5 de 10</b>hogares inquilinos gasta más de la mitad de sus ingresos en alquilar. Entre jubilados y pensionados, 7 de 10.<small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
 <div class="ppl rv" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div>
 </div>
 <div>
-<div class="st rv"><b>59%</b>pidió dinero prestado para pagar el alquiler, contra 37% en 2025. Y el 31% se atrasó en gastos corrientes.</div>
-<div class="coins rv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-<div class="st rv" style="margin-top:1rem"><b>10%</b>de los hogares puede ahorrar.</div>
+<div class="st rv"><b>59%</b>pidió dinero prestado para pagar el alquiler, contra 37% en 2025. Y el 31% se atrasó en gastos corrientes.<small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
+<div class="bills loan rv" aria-hidden="true"><span class="bl on" style="--i:0"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:1"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:2"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:3"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:4"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:5"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:6"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:7"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:8"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:9"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span></div><div class="st rv" style="margin-top:1rem"><b>10%</b>de los hogares puede ahorrar.<small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div>
 </div>
 </div>
-<p class="note" style="color:var(--cream);opacity:.8">Además, el 83% de quienes alquilaron por inmobiliaria pagó comisión. En la Ciudad, donde está prohibido cobrarla a los inquilinos, el 76%. Encuesta del AMBA.</p>
+<p class="note" style="color:var(--cream);opacity:.8">Además, el 83% de quienes alquilaron por inmobiliaria pagó comisión. En la Ciudad, donde está prohibido cobrarla a los inquilinos, el 76%. Fuente: Encuesta Inquilina 2026, AMBA. <a href="#f2">2</a></p>
 </div>
 </section>
 
@@ -398,21 +445,15 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div>
 <div class="keys rv" style="--d:.15s" aria-hidden="true"><svg class="on" viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg></div>
 <div class="big num rv" style="--d:.2s">1 de 5</div>
-<p class="rv" style="--d:.25s">habitantes del distrito podría acceder a un crédito hipotecario (UVA).</p>
-<div class="stats3 rv" style="--d:.3s"><div><b>52%</b><span>cree que seguirá alquilando dentro de cinco años</span></div><div><b>20%</b><span>espera comprar una propiedad</span></div><div><b>15%</b><span>se mudó tres o más veces en cinco años</span></div><div><b>92%</b><span>tuvo dificultades para acceder a un alquiler</span></div></div>
+<p class="rv" style="--d:.25s">habitantes del distrito podría acceder a un crédito hipotecario (UVA).</p><p class="vs">Fuente: Centro de Estudios Económicos Urbanos, UNSAM. <a href="#f4">4</a></p>
+<div class="stats3 rv" style="--d:.3s"><div><b>52%</b><span>cree que seguirá alquilando dentro de cinco años</span><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div><div><b>20%</b><span>espera comprar una propiedad</span><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div><div><b>15%</b><span>se mudó tres o más veces en cinco años</span><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div><div><b>92%</b><span>tuvo dificultades para acceder a un alquiler</span><small class="vs">Encuesta Inquilina 2026 (AMBA) <a href="#f2">2</a></small></div></div>
 </div>
 <div class="rv" style="--d:.3s">
 <span class="kick rent-k">Cuánto cuesta entrar hoy · diciembre de 2026</span>
 <p class="rent-l">Para firmar un contrato de 2 ambientes hacen falta entre <b>$1,8 y $2,4 millones</b> de bolsillo.</p>
-<div class="rent" role="table" aria-label="Alquileres publicados en San Martín, diciembre de 2026">
-<div class="rh" role="row"><span role="columnheader">Tipo</span><span role="columnheader">Alquiler por mes</span><span role="columnheader">Cambio desde noviembre</span><span role="columnheader">Para firmar</span></div>
-<div role="row"><span role="cell">Monoambiente</span><span role="cell">$400.000 a $600.000</span><span role="cell">+20% a +21%</span><span role="cell">$1,3 a $1,85 millones</span></div>
-<div role="row"><span role="cell">2 ambientes</span><span role="cell">$580.000 a $850.000</span><span role="cell">+5,5% a +13,3%</span><span role="cell">$1,8 a $2,4 millones</span></div>
-<div role="row"><span role="cell">3 ambientes</span><span role="cell">$800.000 a $1.250.000</span><span role="cell">piso estable, techo +13,6%</span><span role="cell">$2,55 a $3,8 millones</span></div>
-<div role="row"><span role="cell">4 ambientes o premium</span><span role="cell">$1.500.000 a $2.500.000</span><span role="cell">sin dato comparable</span><span role="cell">$4,6 a $7,5 millones</span></div>
-</div>
-<p class="rent-n">La inflación mensual rondó el 1,8% al 2%. «Para firmar» suma el mes adelantado, el depósito, los honorarios y la garantía, sin expensas.</p>
-<p class="rent-b">Por zona, el alquiler promedio publicado es más alto en Villa Ballester, San Martín Centro y Villa Maipú ($685.000 a $750.000), intermedio en Barrio Parque, Loma Hermosa y Villa Lynch ($620.000 a $675.000) y más bajo en San Andrés, Villa Libertad y José León Suárez ($530.000 a $565.000).</p>
+<div class="rg rv" style="--d:.2s" role="list" aria-label="Cuánto hace falta para firmar, por tipo de vivienda"><div class="rr" role="listitem"><div class="rn"><b>Monoambiente</b><span>$400.000 a $600.000 por mes · +20% a +21% desde noviembre</span></div><div class="rb"><div class="ax"><i style="--l:17.3%;--w:7.3%"></i></div><em style="--l:17.3%">$1,3 a $1,85 millones</em></div></div><div class="rr" role="listitem"><div class="rn"><b>2 ambientes</b><span>$580.000 a $850.000 por mes · +5,5% a +13,3% desde noviembre</span></div><div class="rb"><div class="ax"><i style="--l:24.0%;--w:8.0%"></i></div><em style="--l:24.0%">$1,8 a $2,4 millones</em></div></div><div class="rr" role="listitem"><div class="rn"><b>3 ambientes</b><span>$800.000 a $1.250.000 por mes · piso estable, techo +13,6%</span></div><div class="rb"><div class="ax"><i style="--l:34.0%;--w:16.7%"></i></div><em style="--l:34.0%">$2,55 a $3,8 millones</em></div></div><div class="rr" role="listitem"><div class="rn"><b>4 ambientes o premium</b><span>$1.500.000 a $2.500.000 por mes · sin dato comparable</span></div><div class="rb"><div class="ax"><i style="--l:61.3%;--w:38.7%"></i></div><em style="--l:61.3%">$4,6 a $7,5 millones</em></div></div><div class="rt" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6 millones</span></div></div>
+<p class="rent-n">La inflación mensual rondó el 1,8% al 2%. «Para firmar» suma el mes adelantado, el depósito, los honorarios y la garantía, sin expensas. Fuente: Informe Acceso a la Vivienda en Alquiler, General San Martín, noviembre–diciembre 2026. <a href="#f3">3</a></p>
+<p class="rent-b">Por zona, el alquiler promedio publicado es más alto en Villa Ballester, San Martín Centro y Villa Maipú ($685.000 a $750.000), intermedio en Barrio Parque, Loma Hermosa y Villa Lynch ($620.000 a $675.000) y más bajo en San Andrés, Villa Libertad y José León Suárez ($530.000 a $565.000). Fuente: <a href="#f3">3</a>.</p>
 <div class="nosab"><b>Qué no sabemos</b><p>Son precios de avisos publicados, no de contratos firmados. No encontramos datos de San Martín sobre contratos, desalojos o comisiones, y la encuesta de ingresos y deudas es del AMBA.</p></div>
 </div>
 </div>
@@ -421,11 +462,10 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 
 <section class="src" aria-label="Fuentes">
 <h2>De dónde salen los datos</h2>
-<ol>
-<li>INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, según el documento «Cifras de la inquilinización de San Martín» del equipo de Idear Ciudad.</li>
-<li><i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres.</i> Informe elaborado con CELS, ACIJ, IDAES, IEALC y CONICET (según la portada). Los datos son del AMBA.</li>
-<li><i>Informe Acceso a la Vivienda en Alquiler, General San Martín (noviembre–diciembre 2026)</i>: más de 650 publicaciones activas en Zonaprop, Argenprop y MercadoLibre. Compara precios publicados de noviembre y diciembre de 2026.</li>
-<li>Centro de Estudios Económicos Urbanos (UNSAM), en «Reconversión del tejido industrial en San Martín», Observatorio de Suelo de la Provincia de Buenos Aires, febrero de 2024.</li>
+<ol><li id="f1">INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, según el documento «Cifras de la inquilinización de San Martín» del equipo de Idear Ciudad.</li>
+<li id="f2"><i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres.</i> Informe elaborado con CELS, ACIJ, IDAES, IEALC y CONICET (según la portada). Los datos son del AMBA.</li>
+<li id="f3"><i>Informe Acceso a la Vivienda en Alquiler, General San Martín (noviembre–diciembre 2026)</i>: más de 650 publicaciones activas en Zonaprop, Argenprop y MercadoLibre. Compara precios publicados de noviembre y diciembre de 2026.</li>
+<li id="f4">Centro de Estudios Económicos Urbanos (UNSAM), en «Reconversión del tejido industrial en San Martín», Observatorio de Suelo de la Provincia de Buenos Aires, febrero de 2024.</li>
 </ol>
 <p class="upd">Datos del Censo 2022, de la encuesta de 2026 y del relevamiento de noviembre y diciembre de 2026.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
@@ -435,9 +475,9 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <script>
 (function(){
 var NS=document;
-var g=document.getElementById('wg');
-for(var k=0;k<161;k++){var i=document.createElement('i');i.style.setProperty('--k',k);if(k<38)i.className='l';else if(k===38)i.className='p';g.appendChild(i)}
-[].forEach.call(document.querySelectorAll('.ppl,.coins,.houses,.keys'),function(box){[].forEach.call(box.children,function(c,n){c.style.setProperty('--i',n)})});
+var g=document.getElementById('town');
+for(var k=0;k<100;k++){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 48 52');s.style.setProperty('--k',k);var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#casa');s.appendChild(u);if(k<24)s.setAttribute('class','l');g.appendChild(s)}
+[].forEach.call(document.querySelectorAll('.ppl,.coins,.houses,.keys,.bills'),function(box){[].forEach.call(box.children,function(c,n){c.style.setProperty('--i',n)})});
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function words(node,c){[].slice.call(node.childNodes).forEach(function(n){
  if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}

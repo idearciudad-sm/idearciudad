@@ -78,3 +78,9 @@ var MAIL='';
 if(!MAIL){var p=document.createElement('p');p.className='ok';p.textContent='Falta configurar el correo de destino.';f.replaceWith(p);return}
 location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(f.dataset.kind+' desde la web')+'&body='+encodeURIComponent(body.join('\n'));})});
 })();
+// revelado al scroll del panel y del mosaico
+(function(){var els=[].slice.call(document.querySelectorAll('.pa,.rv'));
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.18});
+els.forEach(function(e){io.observe(e)})})();
+
