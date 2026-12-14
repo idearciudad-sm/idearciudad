@@ -153,6 +153,19 @@ h1,h2,h3,p{margin:0}
 .fin .keys svg.on{--hf:var(--pink);--hs:var(--pink);--df:var(--blue);--ho:1}
 .fin .big{font-size:clamp(3.2rem,min(10vw,14vh),9rem);color:var(--pink)}
 .fin p{font-size:clamp(.95rem,2.2vh,1.1rem);line-height:1.4;max-width:36ch;margin-top:.7rem}
+.rent-k{color:var(--pink);margin-bottom:.8rem}
+.rent-l{font-weight:300;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.04em;max-width:26ch}
+.rent-l b{font-weight:700;color:var(--yel)}
+.rent{margin-top:1.2rem;font-size:.92rem}
+.rent>div{display:grid;grid-template-columns:1.25fr 1.3fr 1.3fr 1.2fr;gap:.8rem;padding:.65rem 0;border-top:1px solid rgba(242,214,233,.45);line-height:1.25}
+.rent>div>span:first-child{font-weight:700}
+.rent>div>span:last-child{color:var(--yel);font-weight:700}
+.rent .rh{border-top:0;border-bottom:2px solid var(--pink);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);padding-top:0}
+.rent .rh>span:first-child,.rent .rh>span:last-child{color:var(--pink);font-weight:400}
+.fin p.rent-n,.fin p.rent-b{font-size:.85rem;line-height:1.4;max-width:none;opacity:.9}
+.fin p.rent-n{margin-top:.8rem}
+.fin p.rent-b{margin-top:.6rem}
+@media(max-width:900px){.rent>div{grid-template-columns:1fr 1fr}.rent .rh{display:none}}
 .nosab{background:var(--cream);color:var(--blue);padding:1.2rem 1.5rem;margin-top:1rem}
 .nosab b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem;color:var(--bord)}
 .nosab p{color:var(--ink);font-size:1rem;margin:0}
@@ -388,8 +401,18 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div class="stats3 rv" style="--d:.3s"><div><b>52%</b><span>cree que seguirá alquilando dentro de cinco años</span></div><div><b>20%</b><span>espera comprar una propiedad</span></div><div><b>15%</b><span>se mudó tres o más veces en cinco años</span></div><div><b>92%</b><span>tuvo dificultades para acceder a un alquiler</span></div></div>
 </div>
 <div class="rv" style="--d:.3s">
-<p style="margin-top:0">El 74% de la oferta formal está en San Martín y Villa Ballester. En los avisos relevados, un monoambiente cuesta $12.535 por m² y una casa de cinco ambientes o más, $9.037. El alquiler promedio es de $744.667.</p>
-<div class="nosab"><b>Qué no sabemos</b><p>No encontramos datos de San Martín sobre contratos, desalojos o comisiones. La encuesta es del AMBA y los 513 avisos relevados son una foto sin fecha informada.</p></div>
+<span class="kick rent-k">Cuánto cuesta entrar hoy · diciembre de 2026</span>
+<p class="rent-l">Para firmar un contrato de 2 ambientes hacen falta entre <b>$1,8 y $2,4 millones</b> de bolsillo.</p>
+<div class="rent" role="table" aria-label="Alquileres publicados en San Martín, diciembre de 2026">
+<div class="rh" role="row"><span role="columnheader">Tipo</span><span role="columnheader">Alquiler por mes</span><span role="columnheader">Cambio desde noviembre</span><span role="columnheader">Para firmar</span></div>
+<div role="row"><span role="cell">Monoambiente</span><span role="cell">$400.000 a $600.000</span><span role="cell">+20% a +21%</span><span role="cell">$1,3 a $1,85 millones</span></div>
+<div role="row"><span role="cell">2 ambientes</span><span role="cell">$580.000 a $850.000</span><span role="cell">+5,5% a +13,3%</span><span role="cell">$1,8 a $2,4 millones</span></div>
+<div role="row"><span role="cell">3 ambientes</span><span role="cell">$800.000 a $1.250.000</span><span role="cell">piso estable, techo +13,6%</span><span role="cell">$2,55 a $3,8 millones</span></div>
+<div role="row"><span role="cell">4 ambientes o premium</span><span role="cell">$1.500.000 a $2.500.000</span><span role="cell">sin dato comparable</span><span role="cell">$4,6 a $7,5 millones</span></div>
+</div>
+<p class="rent-n">La inflación mensual rondó el 1,8% al 2%. «Para firmar» suma el mes adelantado, el depósito, los honorarios y la garantía, sin expensas.</p>
+<p class="rent-b">Por zona, el alquiler promedio publicado es más alto en Villa Ballester, San Martín Centro y Villa Maipú ($685.000 a $750.000), intermedio en Barrio Parque, Loma Hermosa y Villa Lynch ($620.000 a $675.000) y más bajo en San Andrés, Villa Libertad y José León Suárez ($530.000 a $565.000).</p>
+<div class="nosab"><b>Qué no sabemos</b><p>Son precios de avisos publicados, no de contratos firmados. No encontramos datos de San Martín sobre contratos, desalojos o comisiones, y la encuesta de ingresos y deudas es del AMBA.</p></div>
 </div>
 </div>
 </div>
@@ -400,10 +423,10 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <ol>
 <li>INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, según el documento «Cifras de la inquilinización de San Martín» del equipo de Idear Ciudad.</li>
 <li><i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres.</i> Informe elaborado con CELS, ACIJ, IDAES, IEALC y CONICET (según la portada). Los datos son del AMBA.</li>
-<li>Informe de hallazgos del mercado de alquileres: 513 avisos de Zonaprop y Argenprop en el partido. Sin fecha de relevamiento informada.</li>
+<li><i>Informe Acceso a la Vivienda en Alquiler, General San Martín (noviembre–diciembre 2026)</i>: más de 650 publicaciones activas en Zonaprop, Argenprop y MercadoLibre. Compara precios publicados de noviembre y diciembre de 2026.</li>
 <li>Centro de Estudios Económicos Urbanos (UNSAM), en «Reconversión del tejido industrial en San Martín», Observatorio de Suelo de la Provincia de Buenos Aires, febrero de 2024.</li>
 </ol>
-<p class="upd">Datos del Censo 2022 y de la encuesta de 2026.</p>
+<p class="upd">Datos del Censo 2022, de la encuesta de 2026 y del relevamiento de noviembre y diciembre de 2026.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
 </main>
