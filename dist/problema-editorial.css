@@ -283,3 +283,8 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .lgd .k2::before{background:var(--pc);opacity:.7}
 @media(prefers-reduced-motion:reduce){.bc .br{transform:none}.bc .al{stroke-dashoffset:0}.bc .ar{opacity:.22}.bc .bv,.bc .dt,.bc .gv{opacity:1}}
 .big.sm{font-size:clamp(3.4rem,min(10.5vw,18vh),10rem)}
+
+/* citas en formato APA con enlace junto al dato */
+.ap{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.refs .ap,.vs .ap{font-weight:inherit}
+.src li a{overflow-wrap:anywhere}
