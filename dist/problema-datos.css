@@ -1,0 +1,73 @@
+/* Mapas y gráficos de datos para las páginas "Área Reconquista no integrada" y "Transporte urbano no integrado".
+   Se carga después de problema-editorial.css y solo en esas dos páginas: no cambia ninguna otra. */
+.e-ciu .hero{--sh:42,75,155}
+
+/* mapa */
+.md{display:grid;gap:.9rem}
+.md svg{display:block;width:100%;height:min(64vh,35rem);overflow:hidden}
+.md .o{fill:rgba(253,249,236,.06);stroke:var(--fg);stroke-width:2.5;opacity:.85}
+.md .rio{fill:none;stroke:#9cc0f2;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.md .ca{fill:none;stroke:#9cc0f2;stroke-width:1.6;opacity:.55}
+.md .rl{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease;transition-delay:calc(var(--k,0)*.1s + .4s)}
+.in .md .rl{stroke-dashoffset:0}
+.md .rm{stroke:var(--yel)}
+.md .rb{stroke:var(--pink)}
+.md .ru{stroke:rgba(253,249,236,.5);stroke-width:2}
+.md .bp{fill:var(--bc,#f2d6e9);fill-opacity:.85;stroke:var(--fg);stroke-width:1.2;opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--k,0)*.06s + .5s)}
+.in .md .bp{opacity:1}
+.md .bp.f{fill-opacity:.35;stroke-opacity:.5}
+.md .bp.z{--bc:var(--yel)}
+.md .bp.y{--bc:var(--pink)}
+.md .lf{fill:rgba(0,0,0,.28);stroke:var(--fg);stroke-width:1.6;stroke-dasharray:7 5;opacity:0;transition:opacity .8s ease 1s}
+.in .md .lf{opacity:1}
+.md .st{fill:var(--bg);stroke:var(--fg);stroke-width:3;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--k,0)*.05s + 1.2s)}
+.in .md .st{transform:none}
+.md .stl{fill:var(--fg);font-size:19px;opacity:0;transition:opacity .6s ease 1.8s}
+.in .md .stl{opacity:1}
+.md .lbl{fill:var(--fg);font-size:21px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .6s ease 1.6s}
+.in .md .lbl{opacity:1}
+.md .px{fill:var(--pink);stroke:var(--bg);stroke-width:3;opacity:0;transition:opacity .5s ease 2s}
+.in .md .px{opacity:1}
+.md .pr1{fill:none;stroke:var(--pink);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0}
+.in .md .pr1{animation:pulso 2.6s ease-out 2.2s infinite}
+@keyframes pulso{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+.mdl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;font-size:.82rem;line-height:1.2}
+.mdl li{display:flex;align-items:center;gap:.5rem}
+.mdl i{display:inline-block;flex:none;width:.9rem;height:.9rem;border:1.5px solid var(--fg)}
+.mdl i.l{height:0;border-width:0 0 3px;width:1.4rem;border-radius:2px}
+.mdl i.c{border-radius:50%}
+.mdl .k1{background:var(--pink)}
+.mdl .k2{background:var(--yel)}
+.mdl .k3{background:rgba(253,249,236,.35);border-color:rgba(253,249,236,.55)}
+.mdl .k4{background:rgba(0,0,0,.28);border-style:dashed}
+.mdl .k5{border-color:#9cc0f2;background:transparent}
+.mdl .k6{background:var(--bg)}
+.mdl i.l.a{border-color:var(--yel)}
+.mdl i.l.b{border-color:var(--pink)}
+.mdl i.l.c{border-color:rgba(253,249,236,.6)}
+.mdl i.l.d{border-color:#9cc0f2}
+
+/* gráfico de líneas con zona sombreada entre dos series */
+.cv{overflow:visible}
+.cv .gp{fill:var(--hi);fill-opacity:.16;opacity:0;transition:opacity 1.2s ease 1.8s}
+.in .cv .gp{opacity:1}
+.cv .ln.s2{stroke:var(--hi);stroke-width:4}
+.cv .ln.s1{stroke:var(--fg);stroke-width:3.2}
+.cv text.t2{fill:var(--hi);font-weight:700}
+.cv text.t1{font-weight:700}
+.cv .pt{fill:var(--hi)}
+.cv .an{fill:var(--fg);font-size:12px}
+
+/* fuente chica al pie de una cifra o gráfico */
+.vs{display:block;margin-top:.5rem;font-size:.74rem;line-height:1.35;opacity:.85}
+.vs a{text-underline-offset:2px}
+.ln-int{color:inherit}
+
+@media(max-width:900px){.md svg{height:min(58vh,28rem)}}
+@media(prefers-reduced-motion:reduce){
+ .md .rl{stroke-dashoffset:0;transition:none}
+ .md .bp,.md .lf,.md .stl,.md .lbl,.md .px{opacity:1;transition:none}
+ .md .st{transform:none;transition:none}
+ .in .md .pr1{animation:none;opacity:.6;transform:scale(1.6)}
+ .cv .gp{opacity:1;transition:none}
+}
