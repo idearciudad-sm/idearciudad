@@ -71,8 +71,8 @@ cap.textContent=(PL||[]).filter(function(l){return l.on}).map(function(l){return
 var q=document.getElementById('q'),chips=document.getElementById('chips'),items=[].slice.call(document.querySelectorAll('#res li')),vacio=document.getElementById('vacio'),mapa=document.getElementById('mapa'),eje='';
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function filtrar(){var t=norm(q.value.trim()),n=0;items.forEach(function(li){var ok=(!eje||li.dataset.e===eje)&&(!t||norm(li.textContent).indexOf(t)>-1);li.hidden=!ok;if(ok)n++});vacio.hidden=n>0}
-q.addEventListener('input',filtrar);
-chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;eje=b.dataset.e;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});mapa.style.setProperty('--fill',b.dataset.c||'transparent');filtrar()});
+if(q){q.addEventListener('input',filtrar);
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;eje=b.dataset.e;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});mapa.style.setProperty('--fill',b.dataset.c||'transparent');filtrar()});}
 // formularios: se arma un mail (completar MAIL con el correo real)
 var MAIL='';
 [].forEach.call(document.querySelectorAll('.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),body=[];d.forEach(function(v,k){body.push(k+': '+v)});

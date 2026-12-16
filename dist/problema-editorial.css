@@ -288,3 +288,9 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .ap{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .refs .ap,.vs .ap{font-weight:inherit}
 .src li a{overflow-wrap:anywhere}
+
+/* foto a lo ancho entre ideas */
+.fband{margin:0;position:relative;background:var(--ink)}
+.fband img{display:block;width:100%;height:min(80vh,42rem);object-fit:cover}
+.fband figcaption{position:absolute;left:0;bottom:0;max-width:min(46rem,100%);background:var(--cream);color:var(--ink);font-size:.76rem;line-height:1.4;padding:.6rem var(--pad)}
+.fband figcaption a{color:inherit}
