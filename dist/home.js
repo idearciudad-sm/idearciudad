@@ -74,7 +74,7 @@ function filtrar(){var t=norm(q.value.trim()),n=0;items.forEach(function(li){var
 if(q){q.addEventListener('input',filtrar);
 chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;eje=b.dataset.e;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});mapa.style.setProperty('--fill',b.dataset.c||'transparent');filtrar()});}
 // formularios: se arma un mail (completar MAIL con el correo real)
-var MAIL='';
+var MAIL='idearciudad@gmail.com';
 [].forEach.call(document.querySelectorAll('.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),body=[];d.forEach(function(v,k){body.push(k+': '+v)});
 if(!MAIL){var p=document.createElement('p');p.className='ok';p.textContent='Falta configurar el correo de destino.';f.replaceWith(p);return}
 location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(f.dataset.kind+' desde la web')+'&body='+encodeURIComponent(body.join('\n'));})});
