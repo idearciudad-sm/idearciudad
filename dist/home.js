@@ -85,3 +85,26 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add(
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.18});
 els.forEach(function(e){io.observe(e)})})();
 
+
+// tubito: al llegar a la pantalla se dibuja, se llena, la camara entra en el liquido y aparece Tu idea y Sumate
+(function(){var t=document.querySelector('.tb');if(!t)return;
+var pj=t.querySelector('.pj'),cover=t.querySelector('.tb-f');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+t.classList.add('go');pj.setAttribute('inert','');
+var f=t.querySelector('.tbf'),o=document.getElementById('tbo'),q=document.getElementById('tbq'),ran=false,end=false;
+function cl(x){return Math.min(1,Math.max(0,x))}
+function ez(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
+function finish(){if(end)return;end=true;o.style.strokeDashoffset=0;t.classList.add('fill','done');pj.removeAttribute('inert')}
+function play(){if(ran)return;ran=true;var t0=null;
+function fr(ts){if(end)return;if(t0===null)t0=ts;var ms=ts-t0;
+o.style.strokeDashoffset=1-ez(cl(ms/700));
+q.style.transform='translateY('+(-165*ez(cl((ms-450)/850)))+'px)';
+f.style.transform='scale('+(1+ez(cl((ms-1550)/750))*21)+')';
+if(ms>1100)t.classList.add('fill');
+if(ms>=2250){finish();return}
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr)}
+new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){play();ob.disconnect()}},{threshold:.6}).observe(cover);
+addEventListener('hashchange',function(){if(/#(participa|contacto)/.test(location.hash))finish()});
+if(/#(participa|contacto)/.test(location.hash))finish();
+})();
