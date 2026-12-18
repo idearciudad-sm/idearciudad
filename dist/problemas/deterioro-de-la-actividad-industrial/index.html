@@ -3,11 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="San Martín sigue siendo el segundo polo industrial del conurbano, pero perdió empleo más rápido que el promedio y la mitad de su capacidad fabril está ociosa.">
+<meta name="description" content="San Martín sigue siendo el segundo polo industrial del conurbano, pero perdió empleo más rápido que el promedio.">
 <title>Deterioro y pérdida del dinamismo de la actividad industrial · Idear Ciudad</title>
 <link rel="icon" href="../../assets/isotipo.svg">
 <link rel="stylesheet" href="../../problema-editorial.css">
-<style>.nota{display:block;color:inherit;border-top:1px solid;margin-top:1.4rem;padding-top:1rem;font:300 clamp(1.25rem,2vw,2rem)/1.18 "Helvetica Neue",Helvetica,sans-serif;text-decoration:none}.nota small{display:block;font-size:.83rem;font-weight:700;margin-bottom:.5rem}.nota:hover,.nota:focus-visible{text-decoration:underline}</style>
+<style>
+.hero{display:flex;align-items:flex-end;padding:7rem var(--pad) max(5rem,10vh)}
+.hero .hphoto{animation:none;transform:none;object-position:50% 30%;filter:none}
+.hero .hshade{background:linear-gradient(0deg,rgba(65,6,34,.99),rgba(104,15,57,.74) 44%,rgba(104,15,57,.12) 95%)}
+.hero .hcopy{position:relative;inset:auto;width:100%;max-width:min(58rem,64vw)}
+.hero h1{font-size:clamp(2rem,min(4.65vw,7.7vh),5rem);line-height:1.07;text-wrap:balance}
+@media(max-aspect-ratio:5/4){
+ .hero{padding-top:62vw;background:var(--bord)}
+ .hero .hphoto{width:100%;height:68vw;object-position:center}
+ .hero .hshade{background:linear-gradient(transparent 30vw,var(--bord) 68vw)}
+ .hero .hcopy{max-width:100%}
+ .hero h1{font-size:clamp(1.9rem,7.5vw,4rem)}
+ .hero .hcue{bottom:3rem}
+}
+ .planta,.costura{display:block;width:100%;height:auto;margin-bottom:1rem}
+.planta{max-height:34svh}
+#i2 .planta{max-height:26svh;margin-bottom:.45rem}
+#i2 .hb .t{height:clamp(.8rem,2.4vh,1.5rem);background:linear-gradient(to right,transparent 73.7%,currentColor 73.7% 74%,transparent 74%),var(--tr)}
+#i2 .hb .t i{position:relative;left:var(--inicio);background:var(--bord)}
+#i2 .hb .sube .t i{background:var(--blue)}
+#i2 .hb .r{grid-template-columns:minmax(7rem,11rem) 1fr 5rem}
+#i2 .ct{margin-top:1.5rem}
+#i2 .cap{margin-top:0}
+#i3 .costura{max-height:38svh}
+#i3 .fx span{max-width:22ch}
+#i3 .fx b{font-size:clamp(2.25rem,4.6vw,4.6rem);line-height:1}
+#i1 .fx b{line-height:1}
+.sx h2{line-height:1.06}
+.motor{transform-box:fill-box;transform-origin:center}
+#i2 .vacante{opacity:0}
+@media(max-width:900px){
+ #i2 .hb .r{grid-template-columns:1fr 5rem}
+ #i1 .fx,#i3 .fx{grid-template-columns:1fr 1fr;gap:1rem}
+ #i1 .fx b,#i3 .fx b{font-size:clamp(1.9rem,8vw,3.8rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .in .barrio{animation:levantar 1s var(--d,0s) both}
+ .in .turno{animation:levantar .75s var(--d,0s) both}
+ #i2.in .vacante{animation:apagar 1.4s 2.5s both}
+ .in .motor{animation:girar 2s linear 2}
+ .in .aguja{animation:coser .25s ease-in-out 12 .5s,coser .42s ease-in-out 2 3.5s,coser .62s ease-in-out 1 4.34s}
+ .in .volante{animation:girar .5s linear 6 .5s,girar 1.46s ease-out 1 3.5s}
+ .in .tela{animation:avance 4.46s .5s cubic-bezier(.28,.4,.62,1) both}
+ @keyframes levantar{from{opacity:0;transform:translateY(20px)}}
+ @keyframes apagar{from{opacity:1}to{opacity:0}}
+ @keyframes girar{to{transform:rotate(360deg)}}
+ @keyframes coser{50%{transform:translateY(15px)}}
+ @keyframes avance{from{transform:translateX(144px)}to{transform:translateX(0)}}
+}
+</style>
 </head>
 <body class="e-tra">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -20,26 +69,25 @@
 <header class="top"><a href="../../index.html" aria-label="Idear Ciudad, inicio"><img src="../../assets/isotipo.svg" alt=""></a><span class="lab">Problema 08 · Trabajo y producción</span></header>
 <main>
 <section class="hero">
-<img class="hphoto" src="../../assets/foto-industria.jpg" alt="Edificio industrial de ladrillo con arcos">
+<img class="hphoto" src="../../assets/prensa/cooperativa-8-de-enero.jpg" alt="Trabajadores de la Cooperativa 8 de Enero cortando tela">
 <div class="hshade"></div>
 <div class="hcopy">
-<span class="hk">Deterioro y pérdida del dinamismo de la actividad industrial</span>
-<h1>San Martín sigue siendo un polo industrial, pero <em>perdió dinamismo</em>: pierde empleo más rápido que el promedio del conurbano.</h1>
-<p class="hl">En 2025 se utilizó el 46% de la capacidad instalada.</p>
+<h1>San Martín sigue siendo un polo industrial, pero <em>perdió dinamismo:</em> pierde empleo más rápido que el promedio del conurbano.</h1>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
-<span class="hcap">Edificio industrial en San Martín.</span>
+<span class="hcap">Cooperativa 8 de Enero. Foto: <a href="https://zorzaldiario.com.ar/la-ex-sport-tech-ya-es-cooperativa-8-de-enero/" target="_blank" rel="noopener">Zorzal Diario, 2019</a>.</span>
 </section>
-<div class="tick" aria-hidden="true"><div><span>35.983 puestos industriales formales</span><span>−3,93% de empleo industrial en 18 meses</span><span>46% de capacidad instalada utilizada</span><span>82,4% de las pymes con ventas a la baja</span><span>35.983 puestos industriales formales</span><span>−3,93% de empleo industrial en 18 meses</span><span>46% de capacidad instalada utilizada</span><span>82,4% de las pymes con ventas a la baja</span></div></div>
+<div class="tick" aria-hidden="true"><div><span>35.983 puestos industriales formales</span><span>−3,93% de empleo industrial en 18 meses</span><span>10,61% del empleo industrial del conurbano</span><span>35.983 puestos industriales formales</span><span>−3,93% de empleo industrial en 18 meses</span><span>10,61% del empleo industrial del conurbano</span></div></div>
 
 <section class="sx th-dark" id="i1">
 <div class="wrap g2">
 <div>
-<span class="kick rv">Sigue siendo central</span>
-<h2 class="rv" style="--d:.1s">San Martín conserva uno de los entramados pyme <em>más grandes del país</em>.</h2>
-<p class="tx rv" style="--d:0.15s">Es el segundo distrito del conurbano en empleo industrial formal, detrás de La Matanza. El tejido es marcadamente pyme, familiar y de capital nacional.</p>
+<span class="kick rv">La industria local</span>
+<h2 class="rv" style="--d:.1s">San Martín es el <em>segundo distrito</em> del conurbano con más empleo industrial formal.</h2>
+<p class="tx rv" style="--d:0.15s">Solo La Matanza lo supera. En San Martín predominan las pequeñas y medianas empresas, muchas de ellas familiares y de capital nacional.</p>
 </div>
 <div class="rv" style="--d:.25s">
+<svg class="planta" viewBox="0 0 600 230" aria-hidden="true" fill="#fdf9ec"><g class="barrio" opacity=".45"><path d="M6 208V112H52V81H83V208M514 208V104H544V75H583V208M110 137L116 22H137L142 137M151 138L155 47H176L181 138"/><path fill="#2a4b9b" d="M14 124h10v12h-10Z"/><path fill="#2a4b9b" d="M14 147h10v12h-10Z"/><path fill="#2a4b9b" d="M14 170h10v12h-10Z"/><path fill="#2a4b9b" d="M33 124h10v12h-10Z"/><path fill="#2a4b9b" d="M33 147h10v12h-10Z"/><path fill="#2a4b9b" d="M33 170h10v12h-10Z"/><path fill="#2a4b9b" d="M556 124h10v12h-10Z"/><path fill="#2a4b9b" d="M556 147h10v12h-10Z"/><path fill="#2a4b9b" d="M556 170h10v12h-10Z"/><path fill="#2a4b9b" d="M570 124h10v12h-10Z"/><path fill="#2a4b9b" d="M570 147h10v12h-10Z"/><path fill="#2a4b9b" d="M570 170h10v12h-10Z"/></g><g class="barrio" style="--d:.25s" stroke="#fdf9ec" stroke-width="4" fill="#2a4b9b"><path d="M66 209V100L182 52V100L300 52V100L417 52V100L534 52V209Z"/><path d="M66 110H534M183 110V209M300 110V209M417 110V209M4 210H596"/></g><g transform="translate(68 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:0.65s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#fdf9ec"/><circle cx="83" cy="46" r="10" fill="#2a4b9b"/><g class=""><path fill="#f2efbb" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#f2efbb"/><g class="motor" stroke="#f2efbb" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#f2d6e9"/><path fill="#f2d6e9" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(185 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:0.8300000000000001s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#fdf9ec"/><circle cx="83" cy="46" r="10" fill="#2a4b9b"/><g class=""><path fill="#f2efbb" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#f2efbb"/><g class="motor" stroke="#f2efbb" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#f2d6e9"/><path fill="#f2d6e9" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(302 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:1.01s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#fdf9ec"/><circle cx="83" cy="46" r="10" fill="#2a4b9b"/><g class="vacante"><path fill="#f2efbb" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#f2efbb"/><g class="motor" stroke="#f2efbb" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#f2d6e9"/><path fill="#f2d6e9" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(419 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:1.19s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#fdf9ec"/><circle cx="83" cy="46" r="10" fill="#2a4b9b"/><g class=""><path fill="#f2efbb" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#f2efbb"/><g class="motor" stroke="#f2efbb" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#f2d6e9"/><path fill="#f2d6e9" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g></svg>
 <div class="fx" style="--n:2"><div><b data-cnt>35.983</b><span>puestos industriales formales, a junio de 2025</span></div><div><b data-cnt>10,61%</b><span>del empleo industrial del conurbano</span></div></div>
 </div>
 </div>
@@ -50,43 +98,83 @@
 <div class="wrap g2 flip">
 <div>
 <span class="kick rv">Pierde empleo</span>
-<h2 class="rv" style="--d:.1s">Perdió empleo industrial <em>más rápido</em> que el promedio.</h2>
-<p class="tx rv" style="--d:0.15s">Entre enero de 2024 y junio de 2025 perdió el <b>3,93%</b> de sus puestos industriales.</p>
+<h2 class="rv" style="--d:.1s">En San Martín, el empleo industrial cayó <em>más rápido</em> que en el conjunto del conurbano.</h2>
+<p class="tx rv" style="--d:0.15s">Entre enero de 2024 y junio de 2025, San Martín perdió el <b>3,93%</b> de sus puestos industriales formales. En el conurbano, la caída promedio fue del <b>2,55%</b>.</p>
 </div>
 <div class="rv" style="--d:.25s">
-<div class="ct">Variación del empleo industrial, enero de 2024 a junio de 2025</div><div class="hb"><div class="r me"><span>San Martín</span><div class="t"><i style="--w:100%"></i></div><b>−3,93%</b></div><div class="r"><span>Promedio del conurbano</span><div class="t"><i style="--w:65%"></i></div><b>−2,55%</b></div><div class="r"><span>Morón</span><div class="t"><i style="--w:26%"></i></div><b>−1,04%</b></div><div class="r"><span>San Miguel (creció)</span><div class="t"><i style="--w:7%"></i></div><b>+0,27%</b></div><div class="r"><span>Tres de Febrero (creció)</span><div class="t"><i style="--w:35%"></i></div><b>+1,37%</b></div></div>
+<svg class="planta" viewBox="0 0 600 230" aria-hidden="true" fill="#680f39"><g class="barrio" opacity=".45"><path d="M6 208V112H52V81H83V208M514 208V104H544V75H583V208M110 137L116 22H137L142 137M151 138L155 47H176L181 138"/><path fill="#f2efbb" d="M14 124h10v12h-10Z"/><path fill="#f2efbb" d="M14 147h10v12h-10Z"/><path fill="#f2efbb" d="M14 170h10v12h-10Z"/><path fill="#f2efbb" d="M33 124h10v12h-10Z"/><path fill="#f2efbb" d="M33 147h10v12h-10Z"/><path fill="#f2efbb" d="M33 170h10v12h-10Z"/><path fill="#f2efbb" d="M556 124h10v12h-10Z"/><path fill="#f2efbb" d="M556 147h10v12h-10Z"/><path fill="#f2efbb" d="M556 170h10v12h-10Z"/><path fill="#f2efbb" d="M570 124h10v12h-10Z"/><path fill="#f2efbb" d="M570 147h10v12h-10Z"/><path fill="#f2efbb" d="M570 170h10v12h-10Z"/></g><g class="barrio" style="--d:.25s" stroke="#680f39" stroke-width="4" fill="#f2efbb"><path d="M66 209V100L182 52V100L300 52V100L417 52V100L534 52V209Z"/><path d="M66 110H534M183 110V209M300 110V209M417 110V209M4 210H596"/></g><g transform="translate(68 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:0.65s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#680f39"/><circle cx="83" cy="46" r="10" fill="#f2efbb"/><g class=""><path fill="#2a4b9b" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#2a4b9b"/><g class="motor" stroke="#2a4b9b" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#680f39"/><path fill="#680f39" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(185 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:0.8300000000000001s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#680f39"/><circle cx="83" cy="46" r="10" fill="#f2efbb"/><g class=""><path fill="#2a4b9b" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#2a4b9b"/><g class="motor" stroke="#2a4b9b" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#680f39"/><path fill="#680f39" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(302 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:1.01s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#680f39"/><circle cx="83" cy="46" r="10" fill="#f2efbb"/><g class="vacante"><path fill="#2a4b9b" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#2a4b9b"/><g class="motor" stroke="#2a4b9b" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#680f39"/><path fill="#680f39" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g><g transform="translate(419 111)"><path d="M17 -18L102 -52V-18Z" opacity=".45"/><g class="turno" style="--d:1.19s"><path d="M51 97V62H70V33H96V78H65V97ZM46 60H85V66H46Z"/><rect x="59" y="80" width="35" height="17" fill="#680f39"/><circle cx="83" cy="46" r="10" fill="#f2efbb"/><g class=""><path fill="#2a4b9b" opacity=".16" d="M44 16H65L106 95H6Z"/><path d="M53 0h3v10h-3ZM45 9h19l6 8H39Z" fill="#2a4b9b"/><g class="motor" stroke="#2a4b9b" stroke-width="3"><path d="M76 46H90M83 39V53"/></g><circle cx="31" cy="35" r="8" fill="#680f39"/><path fill="#680f39" d="M24 46q8-6 14 0l6 12h15v5H39l-4-6v10l8 30h-8l-8-23-5 23h-8l6-33Z"/></g></g></g></svg>
+<p class="cap">Escena ilustrativa. La cantidad de operarios no representa porcentajes.</p><div class="ct">Variación del empleo industrial, enero de 2024 a junio de 2025</div><div class="hb"><div class="r me"><span>San Martín</span><div class="t"><i style="--w:74%;--inicio:0%"></i></div><b>−3,93%</b></div><div class="r"><span>Promedio del conurbano</span><div class="t"><i style="--w:48.02%;--inicio:25.98%"></i></div><b>−2,55%</b></div><div class="r"><span>Morón</span><div class="t"><i style="--w:19.58%;--inicio:54.42%"></i></div><b>−1,04%</b></div><div class="r sube"><span>San Miguel</span><div class="t"><i style="--w:5.08%;--inicio:74%"></i></div><b>+0,27%</b></div><div class="r sube"><span>Tres de Febrero</span><div class="t"><i style="--w:25.8%;--inicio:74%"></i></div><b>+1,37%</b></div></div>
 </div>
 </div>
 <p class="refs">Fuentes: <a class="ap" href="#f1">Gutiérrez Cabello (2026)</a>.</p>
 </section>
-<figure class="fband "><img src="../../assets/prensa/cooperativa-8-de-enero.jpg" alt="Trabajadores cortando tela en una fábrica recuperada" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>«La ex Sport Tech ya es «Cooperativa 8 de enero»». Foto: <a class="ap" href="https://zorzaldiario.com.ar/la-ex-sport-tech-ya-es-cooperativa-8-de-enero/" target="_blank" rel="noopener">Zorzal Diario</a>, 2019.</figcaption></figure>
 
-<section class="sx th-bord" id="i3">
-<div class="wrap g2">
-<div>
-<span class="kick rv">Fábricas ociosas</span>
-<h2 class="rv" style="--d:.1s">En 2025 se usó menos de la mitad de la capacidad instalada.</h2>
-<p class="tx rv" style="--d:0.15s">El uso de la capacidad de las fábricas de San Martín cayó cada año desde 2022.</p><p class="tx rv" style="--d:0.23s">Según el Monitor PyME de julio de 2026, el 82,4% de las pymes consultadas registró caída interanual de ventas y solo el 13,5% planificaba invertir.</p>
-</div>
-<div class="rv" style="--d:.25s">
-<div class="ct">Uso de la capacidad instalada de las fábricas de San Martín</div><div class="hb"><div class="r"><span>2022</span><div class="t"><i style="--w:100%"></i></div><b>68%</b></div><div class="r"><span>2023</span><div class="t"><i style="--w:88%"></i></div><b>60%</b></div><div class="r"><span>2024</span><div class="t"><i style="--w:79%"></i></div><b>54%</b></div><div class="r me"><span>2025</span><div class="t"><i style="--w:68%"></i></div><b>46%</b></div></div>
-</div>
-</div>
-<p class="refs">Fuentes: <a class="ap" href="#f3">Observatorio Socioeconómico Municipal (s. f.)</a>; <a class="ap" href="#f4">Cámara Económica Sanmartinense (2026)</a>.</p>
+
+
+
+<section class="sx th-cream news" id="medios">
+<div class="wrap"><span class="kick rv">En los medios</span>
+<h2 class="rv">La industria de <em>San Martín</em> en las noticias</h2></div>
+<div class="strip rv"><div class="mv"><a class="clip" href="https://diariolaprimera.com.ar/contenido/10211/san-martin-la-matanza-y-moron-lideran-el-retroceso-industrial-que-golpea-al-nort" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>diariolaprimera.com.ar</em></span><span class="s">Diario La Primera</span><strong>San Martín, La Matanza y Morón lideran el retroceso industrial que golpea al Norte y Oeste del Conurbano</strong><span class="go">Leer la nota ↗</span></a>
+<a class="clip" href="https://www.pagina12.com.ar/2026/03/19/alerta-entre-las-pymes-industriales-de-san-martin-malas-expectativas-pocas-ventas-y-nula-inversion/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>pagina12.com.ar</em></span><span class="s">Página/12</span><strong>Alerta entre las pymes industriales de San Martín: malas expectativas, pocas ventas y nula inversión</strong><span class="go">Leer la nota ↗</span></a>
+
+
+<a class="clip" href="https://cafedelasciudades.com.ar/articulos/el-destierro-industrial/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>cafedelasciudades.com.ar</em></span><span class="s">Café de las Ciudades</span><strong>El destierro industrial</strong><span class="go">Leer la nota ↗</span></a>
+<a class="clip" href="https://www.pagina12.com.ar/8055-la-silenciosa-extincion-de-una-industria/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>pagina12.com.ar</em></span><span class="s">Página/12</span><strong>La silenciosa extinción de una industria</strong><span class="go">Leer la nota ↗</span></a>
+<a class="clip" href="https://diariolaprimera.com.ar/contenido/10211/san-martin-la-matanza-y-moron-lideran-el-retroceso-industrial-que-golpea-al-nort" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>diariolaprimera.com.ar</em></span><span class="s">Diario La Primera</span><strong>San Martín, La Matanza y Morón lideran el retroceso industrial que golpea al Norte y Oeste del Conurbano</strong><span class="go">Leer la nota ↗</span></a>
+<a class="clip" href="https://www.pagina12.com.ar/2026/03/19/alerta-entre-las-pymes-industriales-de-san-martin-malas-expectativas-pocas-ventas-y-nula-inversion/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>pagina12.com.ar</em></span><span class="s">Página/12</span><strong>Alerta entre las pymes industriales de San Martín: malas expectativas, pocas ventas y nula inversión</strong><span class="go">Leer la nota ↗</span></a>
+
+
+<a class="clip" href="https://cafedelasciudades.com.ar/articulos/el-destierro-industrial/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>cafedelasciudades.com.ar</em></span><span class="s">Café de las Ciudades</span><strong>El destierro industrial</strong><span class="go">Leer la nota ↗</span></a>
+<a class="clip" href="https://www.pagina12.com.ar/8055-la-silenciosa-extincion-de-una-industria/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>pagina12.com.ar</em></span><span class="s">Página/12</span><strong>La silenciosa extinción de una industria</strong><span class="go">Leer la nota ↗</span></a>
+</div></div>
+<p class="cap wrap">Cada tarjeta lleva a la nota original.</p>
 </section>
-
-<section class="sx th-cream" id="medios"><div class="wrap"><span class="kick rv">En los medios</span><h2 class="rv">La industria de San Martín en las noticias</h2>
-<a class="nota rv" href="https://www.pagina12.com.ar/2026/03/19/alerta-entre-las-pymes-industriales-de-san-martin-malas-expectativas-pocas-ventas-y-nula-inversion/" target="_blank" rel="noopener"><small>Página/12</small>Alerta entre las pymes industriales de San Martín: malas expectativas, pocas ventas y nula inversión</a>
-<a class="nota rv" href="https://www.quepasaweb.com.ar/san-martin-capacidad-ociosa-despidos-y-empresas-en-crisis-en-la-capital-nacional-de-la-industria-pyme/" target="_blank" rel="noopener"><small>Qué Pasa Web</small>San Martín: capacidad ociosa, despidos y empresas en crisis en la Capital Nacional de la Industria PyME</a>
-<a class="nota rv" href="https://www.smnoticias.com/noticias/273889" target="_blank" rel="noopener"><small>SM Noticias</small>Gran caída del empleo y la capacidad instalada en las industrias de San Martín</a>
-</div></section>
+<section class="sx th-dark" id="i3">
+<div class="wrap g2"><div>
+<span class="kick rv">El peso del textil</span>
+<h2 class="rv">Cuando cae la industria textil, <em>San Martín lo siente más.</em></h2>
+<p class="tx rv">La industria textil es la rama que más empleo industrial genera en San Martín. Una caída de la producción textil en el país puede poner en riesgo una parte importante del trabajo local.</p>
+</div>
+<div class="rv">
+<svg class="costura" viewBox="0 0 560 292" role="img" aria-label="Máquina de coser industrial que avanza sobre una tela y se detiene.">
+<defs>
+<pattern id="pespunte" width="12" height="8" patternUnits="userSpaceOnUse"><path stroke="#680f39" stroke-width="2" d="M0 4H8"/></pattern>
+<pattern id="rayas" width="16" height="16" patternUnits="userSpaceOnUse"><path stroke="#680f39" stroke-width="2" opacity=".2" d="M0 0V16M0 0H16"/></pattern>
+<clipPath id="mesa"><rect x="0" y="221" width="162" height="72"/></clipPath>
+</defs>
+<path fill="#7482c0" d="M42 231H525V250H42Z"/>
+<path stroke="#fdf9ec" stroke-width="4" fill="none" d="M467 227V23H317V64"/>
+<path fill="#f2d6e9" d="M448 174L454 102H481L487 174Z"/>
+<path stroke="#680f39" stroke-dasharray="2 4" stroke-width="29" d="M468 108V171"/>
+<path stroke="#fdf9ec" stroke-width="4" d="M442 175H493"/>
+<path fill="#fdf9ec" d="M144 66Q144 54 158 54H382Q414 54 414 86V208H431V226H292V208H315V143Q315 125 294 125H210L201 169H140Z"/>
+<path fill="#7482c0" d="M143 81H401V89H143ZM207 125L216 106H304Q332 106 332 140V207H315V143Q315 125 294 125Z"/>
+<g stroke="#2a4b9b" stroke-width="3"><path d="M225 67H273M225 73H273M352 177H393M352 184H393M352 191H393"/></g>
+<circle cx="388" cy="95" r="46" fill="#f2efbb" stroke="#2a4b9b" stroke-width="5"/>
+<g class="motor volante" stroke="#2a4b9b" stroke-width="7"><path d="M354 95H422M388 61V129M364 71L412 119M364 119L412 71"/></g>
+<circle cx="388" cy="95" r="12" fill="#680f39"/>
+<path stroke="#f2efbb" stroke-width="2" fill="none" d="M467 105V22H161V58"/>
+<path stroke="#680f39" stroke-width="2" fill="none" d="M161 55V93L177 119L161 149V168"/>
+<circle cx="177" cy="119" r="8" fill="#680f39"/>
+<g class="aguja"><path stroke="#fdf9ec" stroke-width="7" d="M161 165V197"/><path stroke="#f2efbb" stroke-width="2" d="M161 196V216"/></g>
+<path stroke="#fdf9ec" stroke-width="5" fill="none" d="M186 165V221H148"/>
+<path fill="#fdf9ec" d="M45 225H516V234H45Z"/>
+<path fill="#f2d6e9" d="M161 223H282V235H161Z"/><g clip-path="url(#mesa)"><g class="tela">
+<path fill="#f2d6e9" d="M-144 223H212V235H59L47 289H-144Z"/>
+<path fill="url(#rayas)" d="M-144 223H212V235H59L47 289H-144Z"/>
+<rect x="-144" y="225" width="305" height="8" fill="url(#pespunte)"/>
+</g></g>
+</svg>
+<div class="fx" style="--n:2"><div><b>16,5%</b><span>del empleo industrial de San Martín corresponde a la rama textil.</span></div><div><b>−15,9%</b><span>variación de la producción textil nacional a junio de 2026.</span></div></div>
+</div></div>
+<p class="refs">Fuente: <a class="ap" href="#f2">Idear Ciudad, Ficha Producción (2026), apartado 4</a>.</p>
+</section>
 <section class="src" aria-label="Fuentes">
 <h2>De dónde salen los datos</h2>
 <ol>
 <li id="f1">Gutiérrez Cabello, A. (2026, julio). <i>Informe sobre el empleo industrial del Conurbano bonaerense</i> (N.º 99). Centro de Economía Regional, Escuela de Economía y Negocios, Universidad Nacional de San Martín. Registros del SIPA, enero de 2019 a junio de 2025.</li>
-<li id="f2">Brown, C. R. y Jáuregui, L. (2026, septiembre). <i>San Martín: la capital que dejó de cuidar su industria</i>. Movimiento Productivo Argentino y ACEP San Martín. Sobre el presupuesto y la ejecución municipal 2026, la Ordenanza Impositiva 2026 y <i>Evolución de las finanzas municipales 2015-2024</i> (Provincia de Buenos Aires).</li>
-<li id="f3">Observatorio Socioeconómico Municipal de General San Martín. (s. f.). [Indicadores socioeconómicos].</li>
-<li id="f4">Cámara Económica Sanmartinense. (2026, julio). <i>Monitor PyME</i>.</li>
+<li id="f2">Idear Ciudad. (2026, 5 de octubre). <i>Ficha Producción</i>. Desarrollo productivo y trabajo, apartado 4.</li>
 </ol>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
