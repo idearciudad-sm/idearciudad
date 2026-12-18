@@ -3,10 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="La violencia ligada al narcotráfico, la disputa por el territorio, el dinero que busca volverse patrimonio y la propuesta de recuperar esos bienes para la comunidad.">
-<title>La expansión del control territorial narco en San Martín · Idear Ciudad</title>
+<meta name="description" content="La violencia ligada al crimen organizado, la disputa por el territorio, el dinero que busca volverse patrimonio y la propuesta de recuperar esos bienes para la comunidad.">
+<title>La expansión del control territorial del crimen organizado en San Martín · Idear Ciudad</title>
 <link rel="icon" href="../../assets/isotipo.svg">
 <link rel="stylesheet" href="../../problema-editorial.css">
+<style>
+.mapb .hit{cursor:pointer;fill:transparent;stroke:none}
+.mapb .b.active{fill:var(--yel);fill-opacity:1;stroke-width:7;transform:scale(1.2);transition-delay:0s}
+.mapb ol{gap:.1rem}
+.mapb button{display:flex;align-items:center;gap:.35rem;cursor:pointer;text-align:left;color:inherit;font:inherit;background:none;border:none;border-left:2px solid transparent;width:100%;padding:.45rem .6rem;min-height:2.65rem}
+.mapb button:is(:hover,[aria-pressed=true]){border-color:var(--yel);background:rgba(255,255,255,.1);color:var(--yel)}
+.mapb button:focus-visible{outline:2px solid var(--cream)}
+.mapb button b{width:1.2em;color:inherit}
+#detalle{display:block;min-height:2.8em;color:var(--yel);font-size:1.15rem;margin:.65rem 0 0;line-height:1.35}
+@media(max-width:900px){.mapb ol{grid-template-columns:1fr 1fr}.mapb{gap:.5rem}.mapb button{padding:.35rem;min-height:44px}.mapb button b{width:auto}.mapb button{overflow-wrap:anywhere}.g2>*{min-width:0}}
+@media(prefers-reduced-motion:reduce){.mapb .b,.w>span{transition:none}}
+.mapb svg{max-height:28rem}.w{overflow:visible;vertical-align:baseline}.w>span{transform:translateY(.25em);opacity:0;transition-property:opacity,transform}.in .w>span{opacity:1;transform:none}
+.hero .hphoto{animation:none;transform:none;object-position:50% 37%;filter:none}
+.hero h1{font-size:clamp(2rem,min(5.2vw,9vh),5.5rem);line-height:1.07}
+.hero{display:flex;align-items:flex-end;padding:7rem var(--pad) 5rem}.hero .hcopy{position:relative;inset:auto}.hero .hcue{bottom:1rem}
+#i5 .cierre>div{display:grid;grid-template-columns:1.45fr 1fr;gap:1.25rem 5vw;align-items:center}
+#i5 h2{grid-row:span 3;font-size:clamp(2.4rem,5vw,5.6rem);max-width:18ch}
+#i5 .tx{align-self:end}#i5 .cut{align-self:start;margin:0;font-size:clamp(1.65rem,2.35vw,2.65rem);line-height:1.12;letter-spacing:-.04em;text-wrap:balance;font-weight:300}
+#i5 .cut em{color:var(--yel);font-style:normal}
+#i5 .bien{justify-self:start;display:inline-block;background:var(--yel);color:var(--blue);border-radius:2rem;padding:.85rem 1.25rem;font-weight:700;text-decoration:none;line-height:1.3}
+#i5 .bien:is(:hover,:focus-visible){background:var(--cream);text-decoration:underline}
+@media(max-width:760px){#i5 h2{grid-row:auto}}
+@media(max-width:760px){#i5 .cierre>div{grid-template-columns:1fr}}
+#medios{min-height:0;padding-block:clamp(2rem,5vh,4rem)}
+#i3 .mezcla{width:100%;min-width:0;margin:0 auto;max-width:48rem;color:var(--bord)}
+#i3 .mezcla svg{width:100%;height:auto;display:block}
+.mezcla figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 2.5%;font-size:.85rem;line-height:1.3;margin-top:-4%}
+.mezcla button{font:inherit;font-weight:700;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:.8rem 0;cursor:pointer}
+@media(max-width:900px){#i3 .mezcla{max-width:34rem}#i3 .wrap{gap:.4rem}.mezcla figcaption{font-size:.76rem}}
+</style>
 </head>
 <body class="e-seg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -19,23 +49,23 @@
 <header class="top"><a href="../../index.html" aria-label="Idear Ciudad, inicio"><img src="../../assets/isotipo.svg" alt=""></a><span class="lab">Problema 05 · Justicia y seguridad</span></header>
 <main>
 <section class="hero">
-<img class="hphoto" src="../../assets/seguridad.jpg" alt="Zapatillas colgadas de un cable contra un cielo con nubes">
+<img class="hphoto" src="../../assets/zapatillas-portada.jpg" alt="Zapatillas colgadas de un cable contra un cielo con nubes">
 <div class="hshade"></div>
 <div class="hcopy">
-<span class="hk">La expansión del control territorial narco en San Martín</span>
-<h1>El narcotráfico disputa el <em>territorio</em> de San Martín, y también su <em>economía</em>.</h1>
+<span class="hk">La expansión del control territorial del crimen organizado en San Martín</span>
+<h1>El crimen organizado disputa el <em>territorio</em> de San Martín, y también su <em>economía</em>.</h1>
 <p class="hl">Recuperar sus bienes y darles un uso social es una forma de disputarle ambos.</p>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
-<span class="hcap">Zapatillas colgadas de un cable. Foto: Eugenia Álvarez Malagón.</span>
+
 </section>
-<div class="tick" aria-hidden="true"><div><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span><span>16.000 bienes reutilizados en Italia</span><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span><span>16.000 bienes reutilizados en Italia</span></div></div>
+<div class="tick" aria-hidden="true"><div><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span></div></div>
 
 <section class="sx th-dark" id="i1">
 <div class="wrap g2">
 <div>
-<span class="kick rv">Idea 1 de 5 · La disputa</span>
-<h2 class="rv" style="--d:.1s">La <em>disputa por el territorio</em> está detrás de buena parte de la violencia grave.</h2>
+<span class="kick rv">La disputa</span>
+<h2 class="rv" style="--d:.1s">La <em>disputa por el territorio</em> está detrás de buena parte de la violencia letal.</h2>
 <p class="tx rv" style="--d:0.15s">En el primer semestre de 2026, <b>17 de los 22 homicidios</b> (77,3%) tuvieron vínculo con mercados de drogas ilegalizadas. Seis fueron por disputa territorial.</p>
 <p class="tx rv" style="--d:0.23s">En los hechos graves sin muerte la disputa territorial pesa todavía más: explica <b>14 de los 24</b> vinculados a esos mercados.</p>
 
@@ -44,35 +74,94 @@
 <div class="pgl"><b data-cnt>17</b><span>de 22 homicidios con vínculo con mercados de drogas ilegalizadas</span></div><div class="ppl" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div><div style="height:clamp(.8rem,2.4vh,1.6rem)"></div><div class="ct">Hechos graves sin muerte vinculados a mercados de drogas: 24</div><div class="hb"><div class="r me"><span>Disputa territorial</span><div class="t"><i style="--w:100.0%"></i></div><b>14</b></div><div class="r"><span>Otras situaciones</span><div class="t"><i style="--w:71.4%"></i></div><b>10</b></div></div><div class="fx" style="--n:2"><div><b data-cnt>+50%</b><span>hechos graves sin muerte: de 20 a 30 en un año</span></div><div><b data-cnt>+29,4%</b><span>homicidios: de 17 a 22 en un año</span></div></div>
 </div>
 </div>
-<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio (2026)</a>.</p>
+<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
 </section>
 
 <section class="sx th-bord" id="i2">
 <div class="wrap g2">
 <div>
-<span class="kick rv">Idea 2 de 5 · En el mapa</span>
-<h2 class="rv" style="--d:.1s">La violencia se instala en <em>pocos barrios</em>.</h2>
+<span class="kick rv">En el mapa · Lectura de Idear Ciudad</span>
+<h2 class="rv" style="--d:.1s">La violencia se territorializa <em>en los barrios más vulnerables</em>.</h2>
 <p class="tx rv" style="--d:0.15s">Cuatro barrios (La Carcova, Villa Hidalgo, El 18 y Barrio Libertador) concentran <b>15 de los 22 homicidios</b> (68%).</p>
-<div class="nosab"><b>Qué no sabemos</b><p>No tenemos una serie que mida cómo se fue extendiendo el control territorial barrio por barrio. Hablar de expansión es la lectura de Idear Ciudad sobre estos datos.</p></div>
+<p class="tx rv">El mapa incluye los 22 homicidios registrados en San Martín en el primer semestre de 2026. De ese total, 17 se vincularon con mercados de drogas ilegalizadas.</p>
 </div>
 <div class="rv" style="--d:.25s">
-<div class="ct">Homicidios por barrio, primer semestre de 2026</div><div class="mapb"><svg viewBox="-20 -20 1040 1252" role="img" aria-label="Mapa de San Martín con los homicidios por barrio"><path class="o" d="M0 650L147 786L499 1123L515 1142L517 1142L518 1141L538 1145L534 1148L536 1148L677 1174L686 1184L689 1182L728 1189L734 1185L883 1212L888 1195L890 1181L941 1050L951 1029L965 984L1000 894L990 880L969 855L952 828L902 746L881 714L864 684L846 624L823 593L837 585L816 536L780 564L743 613L669 534L604 466L273 121L253 100L170 0L164 12L161 25L159 36L160 41L162 50L164 54L176 69L179 76L182 90L182 102L181 108L163 142L160 150L143 247L142 256L152 317L154 339L154 349L151 358L139 378L136 386L130 411L123 447L121 471L118 490L113 497L96 514L88 524L68 564L51 604L46 613L37 623L14 645L9 648L0 650Z"/><circle class="b" style="--k:0" cx="330.8" cy="375.3" r="42.3"/><circle class="b" style="--k:1" cx="347.4" cy="271.0" r="32.2"/><circle class="b" style="--k:2" cx="235.7" cy="681.3" r="32.2"/><circle class="b" style="--k:3" cx="314.1" cy="501.9" r="27.8"/><circle class="b" style="--k:4" cx="401.9" cy="961.6" r="27.8"/><circle class="b" style="--k:5" cx="585.6" cy="1045.7" r="22.0"/><circle class="b" style="--k:6" cx="197.8" cy="817.0" r="22.0"/><circle class="b" style="--k:7" cx="870.0" cy="715.0" r="22.0"/></svg><ol><li><b>6</b>La Carcova</li><li><b>3</b>Villa Hidalgo</li><li><b>3</b>Barrio Libertador</li><li><b>2</b>Independencia</li><li><b>2</b>Billinghurst</li><li><b>1</b>La Tranquila</li><li><b>1</b>Loma Hermosa</li><li><b>1</b>Loyola</li></ol></div><p class="cap">Los círculos marcan el centro aproximado de cada barrio, no el lugar exacto de cada hecho. El 18 (3 homicidios) no está ubicado en el mapa.</p>
+<div class="ct">Homicidios por barrio, primer semestre de 2026</div><div class="mapb"><svg viewBox="-20 -20 1040 1252" role="img" aria-label="Mapa de San Martín con los homicidios por barrio"><path class="o" d="M0 650L147 786L499 1123L515 1142L517 1142L518 1141L538 1145L534 1148L536 1148L677 1174L686 1184L689 1182L728 1189L734 1185L883 1212L888 1195L890 1181L941 1050L951 1029L965 984L1000 894L990 880L969 855L952 828L902 746L881 714L864 684L846 624L823 593L837 585L816 536L780 564L743 613L669 534L604 466L273 121L253 100L170 0L164 12L161 25L159 36L160 41L162 50L164 54L176 69L179 76L182 90L182 102L181 108L163 142L160 150L143 247L142 256L152 317L154 339L154 349L151 358L139 378L136 386L130 411L123 447L121 471L118 490L113 497L96 514L88 524L68 564L51 604L46 613L37 623L14 645L9 648L0 650Z"/><circle class="b" style="--k:0" cx="330.8" cy="375.3" r="42.3"/><circle class="b" style="--k:1" cx="347.4" cy="271.0" r="32.2"/><circle class="b" style="--k:2" cx="235.7" cy="681.3" r="32.2"/><circle class="b" style="--k:3" cx="314.1" cy="501.9" r="27.8"/><circle class="b" style="--k:4" cx="401.9" cy="961.6" r="27.8"/><circle class="b" style="--k:5" cx="585.6" cy="1045.7" r="22.0"/><circle class="b" style="--k:6" cx="197.8" cy="817.0" r="22.0"/><circle class="b" style="--k:7" cx="870.0" cy="715.0" r="22.0"/></svg><ol><li><b>6</b>La Carcova</li><li><b>3</b>Villa Hidalgo</li><li><b>3</b>Barrio Libertador</li><li><b>2</b>Independencia</li><li><b>2</b>Billinghurst</li><li><b>1</b>La Tranquila</li><li><b>1</b>Loma Hermosa</li><li><b>1</b>Loyola</li></ol></div><output id="detalle" aria-live="polite">Elegí un punto o un barrio para ver el dato.</output><p class="cap">Los círculos marcan el centro aproximado de cada barrio, no el lugar exacto de cada hecho. El 18 (3 homicidios) no está ubicado en el mapa.</p>
 </div>
 </div>
-<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio (2026)</a>.</p>
+<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
 </section>
 
+<section class="sx th-cream news" id="medios">
+<div class="wrap"><span class="kick rv">En los medios, de 2023 a 2026</span>
+<h2 class="rv" style="--d:.1s">Lo que contaron los medios sobre <em>San Martín</em>.</h2></div>
+<div class="strip rv" style="--d:.25s"><div class="mv"><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a></div></div>
+<p class="cap wrap">Cada tarjeta lleva a la nota original.</p>
+</section>
 <section class="sx th-soft" id="i3">
 <div class="wrap g2 flip">
 <div>
-<span class="kick rv">Idea 3 de 5 · La plata</span>
+<span class="kick rv">La plata</span>
 <h2 class="rv" style="--d:.1s">El negocio no termina en la esquina: el dinero <em>busca volverse patrimonio</em>.</h2>
 <p class="tx rv" style="--d:0.15s">Una causa federal de San Martín investiga si dinero de una banda narco del partido se lavó a través de un grupo constructor con base en Villa Ballester.</p>
-<div class="nosab"><b>Presunción de inocencia</b><p>La causa está en trámite y nada de esto está probado en juicio. Según la nota, publicada en octubre de 2025, las empresas seguían imputadas y el empresario consultado negó todo vínculo y dijo haber sido desvinculado.</p></div>
+
 </div>
-<div class="rv" style="--d:.25s">
-<div class="ct">El recorrido que investiga la justicia (hipótesis)</div><ol class="flow"><li style="--k:0"><b>Venta de drogas</b><span>Una banda de San Martín cuyo líder cumple condena</span></li><li style="--k:1"><b>Financiera ilegal</b><span>Movería más de $22 millones por día, según los investigadores</span></li><li style="--k:2"><b>Cuentas de una constructora</b><span>Más de $400 millones en efectivo depositados en un año</span></li><li style="--k:3"><b>Proyectos inmobiliarios</b><span>San Martín, Luján, Nordelta, Mar del Plata y Brasil</span></li></ol><div class="fx" style="--n:2"><div><b data-cnt>21</b><span>allanamientos ordenados por la justicia federal de San Martín</span></div><div><b data-cnt>+$400 M</b><span>en efectivo en un año, según la investigación</span></div></div>
-</div>
+<figure class="mezcla rv" style="--d:.25s">
+<svg viewBox="0 0 740 510" role="img" aria-labelledby="titulo-mezcla" xmlns="http://www.w3.org/2000/svg">
+<title id="titulo-mezcla">Metáfora del lavado de dinero. Una mezcladora de obra recibe bolsas blancas y rosas y expulsa dólares que construyen un edificio piso por piso.</title>
+<defs>
+ <g id="bolsita" stroke="#680f39" stroke-width="2.4" stroke-linejoin="round">
+ <path d="M-24-33H24L22-19Q29 8 24 32Q0 36-24 32Q-29 8-22-19Z" fill="#fff" fill-opacity=".52"/>
+ <path d="M-20-5Q-10-12 1-6T20-5L21 28Q0 31-21 28Z" fill="currentColor" stroke="none"/>
+ <path d="M-23-25H23M-23-20H23" fill="none"/><path d="M-18-13L-20 10" stroke="white" stroke-width="3"/>
+ </g>
+ <g id="dolar">
+ <rect x="-47" y="-23" width="94" height="46" fill="#346c54" rx="2"/>
+ <path fill="#f2efbb" d="M-36-19H36Q36-12 43-12V12Q36 12 36 19H-36Q-36 12-43 12V-12Q-36-12-36-19Z"/>
+ <g fill="#346c54"><circle r="16"/><circle cx="30" r="4"/><circle cx="-30" r="4"/></g>
+ <text text-anchor="middle" y="8" font-size="24" font-weight="700" fill="#f2efbb">$</text>
+ </g>
+ <clipPath id="bombo"><path d="M-115-55L-56-96H14L66-74L115-49V49L66 74L14 96H-56L-115 55Q-134 0-115-55Z"/></clipPath>
+</defs>
+<g id="edificio" stroke="#7482c0" stroke-width="3" fill="none" opacity=".75">
+<path d="M544 438V410H716V438M560 438V410M584 438V410M632 438V410M667 438V410M698 438V410"/>
+<g id="pisos"><g transform="translate(550 410)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 410)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 387)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 387)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 364)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 364)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 341)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 341)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 318)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 318)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 295)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 295)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 272)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 272)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 249)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 249)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 226)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 226)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 203)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 203)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 180)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 180)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 157)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 157)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 134)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 134)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 111)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 111)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(550 88)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g><g transform="translate(630 88)"><path d="M0 0V-23H80V0M12 0V-21M39 0V-21M67 0V-21"/><path d="M-4 -10H84V0H-4Z" fill="#7482c0" fill-opacity=".2"/><path d="M-4 -23H84" stroke-width="5"/></g></g></g>
+<!-- Obra y grúa -->
+<g fill="none" stroke="#7482c0" stroke-width="3" opacity=".75">
+ <path d="M61 438V81L81 52V438M61 89L81 111L61 133L81 155L61 177L81 199L61 221L81 243L61 265L81 287M15 103H231V90H15ZM19 90L81 52L223 90M192 103V137q0 11 8 5"/>
+ <path d="M22 438V258H151V438M17 297H159M17 340H159M17 384H159M106 258V438M22 258V240M106 258V240M151 258V240" stroke-width="6"/>
+</g>
+<path d="M18 439H717" stroke="#680f39" stroke-width="2"/>
+<g fill="#680f39">
+ <path d="M229 419L289 307H423L511 425H540V438H486L410 329H304L249 428Z"/>
+ <rect x="208" y="296" width="266" height="26" rx="6"/>
+ <rect x="211" y="247" width="77" height="69" rx="9" fill="#2a4b9b"/>
+ <path d="M221 263H247M221 273H247M221 283H247" stroke="#fdf9ec" stroke-width="3"/>
+ <circle cx="259" cy="399" r="40"/><circle cx="259" cy="399" r="24" fill="#7482c0"/><circle cx="259" cy="399" r="9" fill="#fdf9ec"/>
+ <path d="M334 311V239H367V311Z"/>
+</g>
+<g id="tambor" transform="translate(355 222) rotate(-26)">
+ <g clip-path="url(#bombo)">
+ <path fill="#2a4b9b" d="M-144-100H130V100H-144Z"/>
+ <path d="M-135 25Q0 78 130 22V105H-135Z" fill="#1a3678"/>
+ <g id="aletas" fill="none" stroke="#7482c0" stroke-width="9">
+  <path/><path/><path/><path/>
+ </g>
+ <path d="M-48-96V96M8-96V96" stroke="#f2efbb" stroke-width="9"/>
+ <path d="M-96-96V96" stroke="#680f39" stroke-width="12"/>
+ </g>
+ <ellipse cx="112" rx="19" ry="53" fill="#680f39" stroke="#2a4b9b" stroke-width="9"/>
+ <path d="M96-34Q83 0 96 34" stroke="#7482c0" stroke-width="4" fill="none"/>
+</g>
+<path d="M267 211L337 302H369L437 240" stroke="#680f39" stroke-width="15" fill="none" stroke-linejoin="round"/>
+<g id="volante" transform="translate(305 260)" stroke="#680f39" fill="none" stroke-width="6">
+ <circle r="41"/><path d="M0-41V41M-41 0H41"/><circle r="8" fill="#fdf9ec"/>
+</g>
+<g id="entrada-bolsas"><use href="#bolsita" color="#fff"/><use href="#bolsita" color="#e75999"/><use href="#bolsita" color="#fff"/><use href="#bolsita" color="#e75999"/></g>
+<g id="salida-dolares"><use href="#dolar"/><use href="#dolar"/><use href="#dolar"/><use href="#dolar"/><use href="#dolar"/></g>
+</svg>
+<figcaption><span>Representación del lavado de dinero</span><button type="button" aria-label="Pausar animación">Pausar</button></figcaption>
+</figure>
 </div>
 <p class="refs">Fuente: <a class="ap" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">Revista Crisis (2025)</a>.</p>
 </section>
@@ -80,31 +169,30 @@
 <section class="sx th-cream" id="i4">
 <div class="wrap g2">
 <div>
-<span class="kick rv">Idea 4 de 5 · Los bienes</span>
-<h2 class="rv" style="--d:.1s">El Estado recupera bienes, pero <em>tarde y a ciegas</em>.</h2>
+<span class="kick rv">Los bienes · Diagnóstico de Idear Ciudad</span>
+<h2 class="rv" style="--d:.1s">El Estado decomisa bienes, pero <em>de manera deficiente y sin un uso social</em>.</h2>
 <p class="tx rv" style="--d:0.15s">Los procesos por delitos complejos duran <b>8 años o más</b> desde la imputación. Mientras tanto los bienes se deterioran: una aeronave decomisada, el caso testigo, perdió 24% o más de su valor.</p>
 <p class="tx rv" style="--d:0.23s">Hay 127 inmuebles secuestrados registrados a nivel nacional, ninguno con ubicación. No encontramos datos públicos sobre cuántos hay en San Martín.</p>
 
 </div>
 <div class="rv" style="--d:.25s">
-<div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b>617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b>854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b>4.973,5</b></div></div><p class="cap">Los 617 millones equivalen al 12,3% del presupuesto 2022 del INAES, el organismo que promueve cooperativas y economía social. Datos nacionales.</p><div class="fx" style="--n:2"><div><b data-cnt>8 años</b><span>o más dura un proceso por delitos complejos</span></div><div><b data-cnt>5</b><span>tribunales orales federales con sede en San Martín</span></div></div>
+<div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b>617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b>854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b>4.973,5</b></div></div><p class="cap">Los 617 millones equivalen al 12,3% del presupuesto 2022 del INAES, el organismo que promueve cooperativas y economía social. Datos nacionales.</p>
 </div>
 </div>
-<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f5">Poder Judicial de la Nación (2024)</a>.</p>
+<p class="refs">Fuente: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>.</p>
 </section>
 
 <section class="sx th-dark" id="i5">
-<div class="wrap g2">
+<div class="wrap cierre">
 <div>
-<span class="kick rv">Idea 5 de 5 · La propuesta</span>
+
 <h2 class="rv" style="--d:.1s">Lo que se le saca al narcotráfico puede <em>volver al barrio</em>.</h2>
-<p class="tx rv" style="--d:0.15s">En Italia, desde 1996, más de <b>16.000 bienes</b> decomisados a la mafia se entregaron a organizaciones sociales.</p>
-<p class="tx rv" style="--d:0.23s">Idear Ciudad propone un Ente Municipal de Administración y Disposición de Bienes (EMAD) y un régimen de restitución social, para convertir el capital ilícito en capital social.</p>
-<p class="cut rv" style="--d:.4s"><b>Disputar el territorio también es disputar los bienes.</b></p>
+<p class="tx rv" style="--d:0.15s">En Italia, desde 1996, más de <b>16.000 bienes</b> decomisados a la mafia se entregaron a la sociedad civil.</p>
+<a class="bien rv" href="https://bienrestituido.org.ar/" target="_blank" rel="noopener noreferrer">Conocé el proyecto Bien Restituido ↗</a>
+
+<p class="cut rv" style="--d:.4s">Disputar el territorio también es <em>disputar los bienes.</em></p>
 </div>
-<div class="rv" style="--d:.25s">
-<div class="tiles" style="--n:2"><div><small>01</small><strong>Relevar</strong><span>Seguir de manera permanente las causas del Departamento Judicial San Martín.</span></div><div><small>02</small><strong>Recibir</strong><span>Pedir ser depositario judicial de bienes secuestrados, cautelados o decomisados.</span></div><div><small>03</small><strong>Entregar</strong><span>Darlos en uso a organismos municipales y organizaciones sociales inscriptas, con control y posibilidad de retirarlos.</span></div><div><small>04</small><strong>Informar</strong><span>Rendir cada año al Concejo Deliberante el inventario, la custodia y el destino.</span></div></div>
-</div>
+
 </div>
 <p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f4">Idear Ciudad (2025)</a>.</p>
 </section>
@@ -116,12 +204,97 @@
 <li id="f2">Revista Crisis. (2025, 20 de octubre). <i>Narco y ultraderecha en La Feliz</i>. Cita la comunicación del Ministerio de Seguridad de la Nación de diciembre de 2023 y el expediente del Juzgado Federal en lo Criminal y Correccional N.º 2 de San Martín. <a href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/</a></li>
 <li id="f3">Bien Restituido y Analytica Consultora. (2022). <i>El sistema de recuperación de bienes del crimen organizado en Argentina: estado de situación y propuesta de valuación de bienes para avanzar hacia su destinación social</i>.</li>
 <li id="f4">Idear Ciudad. (2025). <i>Proyecto EMAD</i> (octubre de 2025) y <i>La reutilización social de los bienes recuperados del crimen organizado</i> (UNSAM, 20 de noviembre de 2025).</li>
-<li id="f5">Poder Judicial de la Nación. (2024, 2 de enero). <i>Guía Judicial Federal</i>.</li>
+
 </ol>
+<p class="upd">Foto de portada: Eugenia Álvarez Malagón.</p>
 <p class="upd">Borrador para revisión. Datos del primer semestre de 2026, la nota de 2025 y el informe de 2022.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
 </main>
 <script src="../../problema-editorial.js"></script>
+<script>
+(()=>{
+ const map=document.querySelector('.mapb'), dots=[...map.querySelectorAll('circle.b')], rows=[...map.querySelectorAll('li')], output=document.getElementById('detalle');
+ const buttons=rows.map(row=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-pressed','false');
+   button.append(...row.childNodes);
+   row.append(button);
+   return button;
+ });
+ let pinned=-1;
+ function show(i){
+   buttons.forEach((b,j)=>{
+     b.setAttribute('aria-pressed',String(i===j));
+     dots[j].classList.toggle('active',i===j);
+   });
+   output.textContent=i<0?'Elegí un punto o un barrio para ver el dato.':buttons[i].getAttribute('aria-label');
+ }
+ buttons.forEach((button,i)=>{
+   const dot=dots[i], n=button.querySelector('b').textContent;
+   button.setAttribute('aria-label',button.lastChild.textContent+' · '+n+(n==='1'?' homicidio':' homicidios')+' de 22');
+   const hit=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   for(const a of ['cx','cy'])hit.setAttribute(a,dot.getAttribute(a));
+   hit.setAttribute('r',52);hit.setAttribute('class','hit');
+   dot.ownerSVGElement.append(hit);
+   for(const target of [button,hit]){
+     target.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+     target.addEventListener('pointerleave',()=>show(pinned));
+     target.addEventListener('click',()=>{pinned=i;show(i)});
+   }
+   button.addEventListener('focus',()=>show(i));
+   button.addEventListener('blur',()=>show(pinned));
+ });
+ map.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=-1;show(-1)}});
+})();
+</script>
+<script>
+(()=>{
+ const fig=document.querySelector('.mezcla'), drum=fig.querySelector('#tambor'), wheel=fig.querySelector('#volante');
+ const bags=[...fig.querySelector('#entrada-bolsas').children], money=[...fig.querySelector('#salida-dolares').children], blades=[...fig.querySelector('#aletas').children];
+ const button=fig.querySelector('button'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let playing=!motion.matches,visible=false,frame=0,time=0,last=0;
+ const rad=Math.PI/180;
+ function draw(t){
+  const tilt=-23+9*Math.sin(2*Math.PI*t),x=355+112*Math.cos(tilt*rad),y=222+112*Math.sin(tilt*rad);
+  drum.setAttribute('transform','translate(355 222) rotate('+tilt+')');
+  wheel.setAttribute('transform','translate(305 260) rotate('+((tilt+23)*4)+')');
+  blades.forEach((b,j)=>{
+    let a=2*Math.PI*(3*t+j/4),v=Math.sin(a);
+    b.setAttribute('d','M-122 '+55*v+' L-56 '+94*v+' H14 L112 '+47*v);
+    b.setAttribute('opacity',Math.max(0,Math.cos(a)));
+  });
+  function move(el,a,b,r,k,h=1){el.setAttribute('transform','translate('+a+' '+b+') rotate('+r+') scale('+k+' '+k*h+')')}
+  bags.forEach((el,j)=>{
+   const u=(t+j/4+.06)%1, v=u*u;
+   move(el,235+(x-235)*u,106+(y-106)*v-59*Math.sin(u*Math.PI),-24+u*160,Math.min(1,u*7,(1-u)*6)*.88);
+  });
+  // Cada billete completa medio piso. La fachada terminada queda visible cinco segundos.
+  const ms=motion.matches&&!playing&&time===0?60000:time%65000;
+  const built=Math.min(30,Math.floor(ms/2000));
+  floors.forEach((floor,i)=>floor.setAttribute('opacity',i<built?1:0));
+  building.setAttribute('opacity',.75*Math.min(1,(65000-ms)/1000));
+  money.forEach((el,j)=>{
+   const i=built+(j-built%5+5)%5, u=1-(2000*(i+1)-ms)/9000;
+   el.style.display=i>=30||u<0?'none':'';
+   if(i>=30||u<0)return;
+   const endX=590+80*(i%2),endY=398-23*Math.floor(i/2);
+   const arc=Math.sin(Math.PI*u);
+   move(el,x+(endX-x)*u+60*arc,y+(endY-y)*u-92*arc+9*Math.sin(4*Math.PI*u)*arc,
+     (-25+42*Math.sin(7*u+j))*arc,Math.min(1,u*6)*.82,.8+.2*Math.cos(10*u+j));
+  });
+ }
+ const building=fig.querySelector('#edificio'),floors=[...fig.querySelector('#pisos').children];
+ function tick(now){if(last)time+=now-last;last=now;draw(time%5600/5600);frame=requestAnimationFrame(tick)}
+ function sync(){cancelAnimationFrame(frame);last=0;button.textContent=playing?'Pausar':'Reproducir';button.setAttribute('aria-label',button.textContent+' animación');if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+ button.addEventListener('click',()=>{playing=!playing;sync()});
+ motion.addEventListener('change',()=>{playing=!motion.matches;sync()});
+ document.addEventListener('visibilitychange',sync);
+ draw(0);sync();
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(fig);
+ else{visible=true;sync()}
+})();
+</script>
 </body>
 </html>
