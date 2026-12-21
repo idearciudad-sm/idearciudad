@@ -22,14 +22,24 @@
 .hero .hphoto{animation:none;transform:none;object-position:50% 37%;filter:none}
 .hero h1{font-size:clamp(2rem,min(5.2vw,9vh),5.5rem);line-height:1.07}
 .hero{display:flex;align-items:flex-end;padding:7rem var(--pad) 5rem}.hero .hcopy{position:relative;inset:auto}.hero .hcue{bottom:1rem}
-#i5 .cierre>div{display:grid;grid-template-columns:1.45fr 1fr;gap:1.25rem 5vw;align-items:center}
-#i5 h2{grid-row:span 3;font-size:clamp(2.4rem,5vw,5.6rem);max-width:18ch}
-#i5 .tx{align-self:end}#i5 .cut{align-self:start;margin:0;font-size:clamp(1.65rem,2.35vw,2.65rem);line-height:1.12;letter-spacing:-.04em;text-wrap:balance;font-weight:300}
+#i5 .cierre{display:grid;grid-template-columns:1fr 1fr;gap:2rem 5vw;align-items:center}
+#i5 h2{font-size:clamp(2.2rem,4.2vw,4.6rem);max-width:16ch}
+#i5 .cut{margin-top:clamp(1rem,3vh,2rem);font-size:clamp(1.5rem,2.2vw,2.4rem);line-height:1.12;letter-spacing:-.04em;font-weight:300}
 #i5 .cut em{color:var(--yel);font-style:normal}
-#i5 .bien{justify-self:start;display:inline-block;background:var(--yel);color:var(--blue);border-radius:2rem;padding:.85rem 1.25rem;font-weight:700;text-decoration:none;line-height:1.3}
-#i5 .bien:is(:hover,:focus-visible){background:var(--cream);text-decoration:underline}
-@media(max-width:760px){#i5 h2{grid-row:auto}}
-@media(max-width:760px){#i5 .cierre>div{grid-template-columns:1fr}}
+#i5 .exp{list-style:none;margin:.7rem 0 1rem;padding:0;display:grid;gap:.55rem}
+#i5 .exp li{border-top:3px solid var(--yel);padding:.5rem 0 0;font-size:clamp(.88rem,2vh,1rem);line-height:1.3}
+#i5 .exp b{display:block;color:var(--yel);margin-bottom:.15rem}
+#i5 .c2 .tx{max-width:none;font-size:clamp(.88rem,2vh,1rem)}
+#i5 .bien{display:inline-block;margin-top:1rem;background:var(--yel);color:var(--blue);border-radius:2rem;padding:.75rem 1.15rem;font-weight:700;text-decoration:none;line-height:1.3}
+#i5 .bien{position:relative;transition:transform .25s ease,background .25s ease}
+#i5 .bien::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(242,239,187,.55);animation:latido 2.4s ease-out infinite}
+#i5 .bien .fl{display:inline-block;animation:empuje 2.4s ease-in-out infinite}
+#i5 .bien:is(:hover,:focus-visible){background:var(--cream);text-decoration:underline;transform:translateY(-3px) scale(1.04)}
+#i5 .bien:is(:hover,:focus-visible) .fl{animation:none;transform:translate(4px,-4px)}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(242,239,187,.55)}70%,100%{box-shadow:0 0 0 16px rgba(242,239,187,0)}}
+@keyframes empuje{0%,60%,100%{transform:none}75%{transform:translate(4px,-4px)}}
+@media(prefers-reduced-motion:reduce){#i5 .bien::after,#i5 .bien .fl{animation:none}}
+@media(max-width:760px){#i5 .cierre{grid-template-columns:1fr}}
 #medios{min-height:0;padding-block:clamp(2rem,5vh,4rem)}
 #i3 .mezcla{width:100%;min-width:0;margin:0 auto;max-width:48rem;color:var(--bord)}
 #i3 .mezcla svg{width:100%;height:auto;display:block}
@@ -54,49 +64,10 @@
 <div class="hcopy">
 <span class="hk">La expansión del control territorial del crimen organizado en San Martín</span>
 <h1>El crimen organizado disputa el <em>territorio</em> de San Martín, y también su <em>economía</em>.</h1>
-<p class="hl">Recuperar sus bienes y darles un uso social es una forma de disputarle ambos.</p>
+<p class="hl">El narcotráfico no solo deja violencia: mueve dinero que busca volverse patrimonio.</p>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
 
-</section>
-<div class="tick" aria-hidden="true"><div><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span><span>17 de 22 homicidios ligados al narcotráfico</span><span>14 hechos graves por disputa territorial</span><span>21 allanamientos en una causa de lavado</span><span>127 inmuebles sin ubicación registrada</span></div></div>
-
-<section class="sx th-dark" id="i1">
-<div class="wrap g2">
-<div>
-<span class="kick rv">La disputa</span>
-<h2 class="rv" style="--d:.1s">La <em>disputa por el territorio</em> está detrás de buena parte de la violencia letal.</h2>
-<p class="tx rv" style="--d:0.15s">En el primer semestre de 2026, <b>17 de los 22 homicidios</b> (77,3%) tuvieron vínculo con mercados de drogas ilegalizadas. Seis fueron por disputa territorial.</p>
-<p class="tx rv" style="--d:0.23s">En los hechos graves sin muerte la disputa territorial pesa todavía más: explica <b>14 de los 24</b> vinculados a esos mercados.</p>
-
-</div>
-<div class="rv" style="--d:.25s">
-<div class="pgl"><b data-cnt>17</b><span>de 22 homicidios con vínculo con mercados de drogas ilegalizadas</span></div><div class="ppl" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div><div style="height:clamp(.8rem,2.4vh,1.6rem)"></div><div class="ct">Hechos graves sin muerte vinculados a mercados de drogas: 24</div><div class="hb"><div class="r me"><span>Disputa territorial</span><div class="t"><i style="--w:100.0%"></i></div><b>14</b></div><div class="r"><span>Otras situaciones</span><div class="t"><i style="--w:71.4%"></i></div><b>10</b></div></div><div class="fx" style="--n:2"><div><b data-cnt>+50%</b><span>hechos graves sin muerte: de 20 a 30 en un año</span></div><div><b data-cnt>+29,4%</b><span>homicidios: de 17 a 22 en un año</span></div></div>
-</div>
-</div>
-<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
-</section>
-
-<section class="sx th-bord" id="i2">
-<div class="wrap g2">
-<div>
-<span class="kick rv">En el mapa · Lectura de Idear Ciudad</span>
-<h2 class="rv" style="--d:.1s">La violencia se territorializa <em>en los barrios más vulnerables</em>.</h2>
-<p class="tx rv" style="--d:0.15s">Cuatro barrios (La Carcova, Villa Hidalgo, El 18 y Barrio Libertador) concentran <b>15 de los 22 homicidios</b> (68%).</p>
-<p class="tx rv">El mapa incluye los 22 homicidios registrados en San Martín en el primer semestre de 2026. De ese total, 17 se vincularon con mercados de drogas ilegalizadas.</p>
-</div>
-<div class="rv" style="--d:.25s">
-<div class="ct">Homicidios por barrio, primer semestre de 2026</div><div class="mapb"><svg viewBox="-20 -20 1040 1252" role="img" aria-label="Mapa de San Martín con los homicidios por barrio"><path class="o" d="M0 650L147 786L499 1123L515 1142L517 1142L518 1141L538 1145L534 1148L536 1148L677 1174L686 1184L689 1182L728 1189L734 1185L883 1212L888 1195L890 1181L941 1050L951 1029L965 984L1000 894L990 880L969 855L952 828L902 746L881 714L864 684L846 624L823 593L837 585L816 536L780 564L743 613L669 534L604 466L273 121L253 100L170 0L164 12L161 25L159 36L160 41L162 50L164 54L176 69L179 76L182 90L182 102L181 108L163 142L160 150L143 247L142 256L152 317L154 339L154 349L151 358L139 378L136 386L130 411L123 447L121 471L118 490L113 497L96 514L88 524L68 564L51 604L46 613L37 623L14 645L9 648L0 650Z"/><circle class="b" style="--k:0" cx="330.8" cy="375.3" r="42.3"/><circle class="b" style="--k:1" cx="347.4" cy="271.0" r="32.2"/><circle class="b" style="--k:2" cx="235.7" cy="681.3" r="32.2"/><circle class="b" style="--k:3" cx="314.1" cy="501.9" r="27.8"/><circle class="b" style="--k:4" cx="401.9" cy="961.6" r="27.8"/><circle class="b" style="--k:5" cx="585.6" cy="1045.7" r="22.0"/><circle class="b" style="--k:6" cx="197.8" cy="817.0" r="22.0"/><circle class="b" style="--k:7" cx="870.0" cy="715.0" r="22.0"/></svg><ol><li><b>6</b>La Carcova</li><li><b>3</b>Villa Hidalgo</li><li><b>3</b>Barrio Libertador</li><li><b>2</b>Independencia</li><li><b>2</b>Billinghurst</li><li><b>1</b>La Tranquila</li><li><b>1</b>Loma Hermosa</li><li><b>1</b>Loyola</li></ol></div><output id="detalle" aria-live="polite">Elegí un punto o un barrio para ver el dato.</output><p class="cap">Los círculos marcan el centro aproximado de cada barrio, no el lugar exacto de cada hecho. El 18 (3 homicidios) no está ubicado en el mapa.</p>
-</div>
-</div>
-<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
-</section>
-
-<section class="sx th-cream news" id="medios">
-<div class="wrap"><span class="kick rv">En los medios, de 2023 a 2026</span>
-<h2 class="rv" style="--d:.1s">Lo que contaron los medios sobre <em>San Martín</em>.</h2></div>
-<div class="strip rv" style="--d:.25s"><div class="mv"><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a></div></div>
-<p class="cap wrap">Cada tarjeta lleva a la nota original.</p>
 </section>
 <section class="sx th-soft" id="i3">
 <div class="wrap g2 flip">
@@ -182,19 +153,59 @@
 <p class="refs">Fuente: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>.</p>
 </section>
 
+<section class="sx th-dark" id="i1">
+<div class="wrap g2">
+<div>
+<span class="kick rv">La disputa</span>
+<h2 class="rv" style="--d:.1s">La <em>disputa por el territorio</em> está detrás de buena parte de la violencia letal.</h2>
+<p class="tx rv" style="--d:0.15s">En el primer semestre de 2026, <b>17 de los 22 homicidios</b> (77,3%) tuvieron vínculo con mercados de drogas ilegalizadas. Seis fueron por disputa territorial.</p>
+<p class="tx rv" style="--d:0.23s">En los hechos graves sin muerte la disputa territorial pesa todavía más: explica <b>14 de los 24</b> vinculados a esos mercados.</p>
+
+</div>
+<div class="rv" style="--d:.25s">
+<div class="pgl"><b data-cnt>17</b><span>de 22 homicidios con vínculo con mercados de drogas ilegalizadas</span></div><div class="ppl" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div><div style="height:clamp(.8rem,2.4vh,1.6rem)"></div><div class="ct">Hechos graves sin muerte vinculados a mercados de drogas: 24</div><div class="hb"><div class="r me"><span>Disputa territorial</span><div class="t"><i style="--w:100.0%"></i></div><b>14</b></div><div class="r"><span>Otras situaciones</span><div class="t"><i style="--w:71.4%"></i></div><b>10</b></div></div><div class="fx" style="--n:2"><div><b data-cnt>+50%</b><span>hechos graves sin muerte: de 20 a 30 en un año</span></div><div><b data-cnt>+29,4%</b><span>homicidios: de 17 a 22 en un año</span></div></div>
+</div>
+</div>
+<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
+</section>
+
+<section class="sx th-bord" id="i2">
+<div class="wrap g2">
+<div>
+<span class="kick rv">En el mapa · Lectura de Idear Ciudad</span>
+<h2 class="rv" style="--d:.1s">La violencia se territorializa <em>en los barrios más vulnerables</em>.</h2>
+<p class="tx rv" style="--d:0.15s">Cuatro barrios (La Carcova, Villa Hidalgo, El 18 y Barrio Libertador) concentran <b>15 de los 22 homicidios</b> (68%).</p>
+<p class="tx rv">El mapa incluye los 22 homicidios registrados en San Martín en el primer semestre de 2026. De ese total, 17 se vincularon con mercados de drogas ilegalizadas.</p>
+</div>
+<div class="rv" style="--d:.25s">
+<div class="ct">Homicidios por barrio, primer semestre de 2026</div><div class="mapb"><svg viewBox="-20 -20 1040 1252" role="img" aria-label="Mapa de San Martín con los homicidios por barrio"><path class="o" d="M0 650L147 786L499 1123L515 1142L517 1142L518 1141L538 1145L534 1148L536 1148L677 1174L686 1184L689 1182L728 1189L734 1185L883 1212L888 1195L890 1181L941 1050L951 1029L965 984L1000 894L990 880L969 855L952 828L902 746L881 714L864 684L846 624L823 593L837 585L816 536L780 564L743 613L669 534L604 466L273 121L253 100L170 0L164 12L161 25L159 36L160 41L162 50L164 54L176 69L179 76L182 90L182 102L181 108L163 142L160 150L143 247L142 256L152 317L154 339L154 349L151 358L139 378L136 386L130 411L123 447L121 471L118 490L113 497L96 514L88 524L68 564L51 604L46 613L37 623L14 645L9 648L0 650Z"/><circle class="b" style="--k:0" cx="330.8" cy="375.3" r="42.3"/><circle class="b" style="--k:1" cx="347.4" cy="271.0" r="32.2"/><circle class="b" style="--k:2" cx="235.7" cy="681.3" r="32.2"/><circle class="b" style="--k:3" cx="314.1" cy="501.9" r="27.8"/><circle class="b" style="--k:4" cx="401.9" cy="961.6" r="27.8"/><circle class="b" style="--k:5" cx="585.6" cy="1045.7" r="22.0"/><circle class="b" style="--k:6" cx="197.8" cy="817.0" r="22.0"/><circle class="b" style="--k:7" cx="870.0" cy="715.0" r="22.0"/></svg><ol><li><b>6</b>La Carcova</li><li><b>3</b>Villa Hidalgo</li><li><b>3</b>Barrio Libertador</li><li><b>2</b>Independencia</li><li><b>2</b>Billinghurst</li><li><b>1</b>La Tranquila</li><li><b>1</b>Loma Hermosa</li><li><b>1</b>Loyola</li></ol></div><output id="detalle" aria-live="polite">Elegí un punto o un barrio para ver el dato.</output><p class="cap">Los círculos marcan el centro aproximado de cada barrio, no el lugar exacto de cada hecho. El 18 (3 homicidios) no está ubicado en el mapa.</p>
+</div>
+</div>
+<p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
+</section>
+
+<section class="sx th-cream news" id="medios">
+<div class="wrap"><span class="kick rv">En los medios, de 2023 a 2026</span>
+<h2 class="rv" style="--d:.1s">Lo que contaron los medios sobre <em>San Martín</em>.</h2></div>
+<div class="strip rv" style="--d:.25s"><div class="mv"><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.lanacion.com.ar/seguridad/una-causa-por-drogas-puso-al-descubierto-el-vinculo-de-un-funcionario-judicial-con-una-banda-narco-nid17122026/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>lanacion.com.ar</em></span><span class="s">La Nación · 17 de diciembre de 2026</span><strong>Una causa por drogas puso al descubierto el vínculo de un funcionario judicial con una banda narco</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>revistacrisis.com.ar</em></span><span class="s">Revista Crisis · 20 de octubre de 2025</span><strong>Narco y ultraderecha en La Feliz</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://radioatomika.com.ar/2025/07/25/grupo-dinal-en-san-martin-lavado-de-dinero-narco-financieras-truchas-y-obras-de-fachada/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>radioatomika.com.ar</em></span><span class="s">Radio Atomika · 25 de julio de 2025</span><strong>Grupo Dinal en San Martín: lavado de dinero narco, financieras truchas y obras de fachada</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>infobae.com</em></span><span class="s">Infobae · 29 de diciembre de 2023</span><strong>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</strong><span class="go">Leer la nota ↗</span></a><a class="clip" href="https://quedigital.com.ar/policiales/detectan-que-un-clan-narco-de-san-martin-financiaba-a-una-constructora-en-mar-del-plata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><em>quedigital.com.ar</em></span><span class="s">Qué Digital</span><strong>Detectan que un clan narco de San Martín financiaba a una constructora en Mar del Plata</strong><span class="go">Leer la nota ↗</span></a></div></div>
+<p class="cap wrap">Cada tarjeta lleva a la nota original.</p>
+</section>
+
 <section class="sx th-dark" id="i5">
 <div class="wrap cierre">
-<div>
-
+<div class="c1">
 <h2 class="rv" style="--d:.1s">Lo que se le saca al narcotráfico puede <em>volver al barrio</em>.</h2>
 <p class="tx rv" style="--d:0.15s">En Italia, desde 1996, más de <b>16.000 bienes</b> decomisados a la mafia se entregaron a la sociedad civil.</p>
-<a class="bien rv" href="https://bienrestituido.org.ar/" target="_blank" rel="noopener noreferrer">Conocé el proyecto Bien Restituido ↗</a>
-
 <p class="cut rv" style="--d:.4s">Disputar el territorio también es <em>disputar los bienes.</em></p>
 </div>
-
+<div class="c2 rv" style="--d:.25s">
+<div class="ct">Experiencias novedosas en la Argentina</div>
+<ul class="exp"><li><b>Pilar</b><span>Un edificio embargado en una causa por lavado funciona como vacunatorio, centro de licencias y base del SAME.</span></li><li><b>Mar del Plata</b><span>Un inmueble incautado es refugio de Cáritas para personas en situación de calle.</span></li><li><b>Ciudad de Buenos Aires</b><span>Un ex búnker de la Villa 21-24 lo usa el Hogar de Cristo con jóvenes con consumos problemáticos.</span></li><li><b>Rosario</b><span>La Provincia de Santa Fe convirtió un ex kiosco narco en un centro de atención de consumos problemáticos.</span></li></ul>
+<p class="tx">En el país, el proyecto Bien Restituido impulsa desde 2021 una ley de reutilización social de estos bienes. En la Provincia de Buenos Aires se presentaron proyectos con el mismo fin en 2025 y 2026.</p>
+<a class="bien" href="https://bienrestituido.org.ar/" target="_blank" rel="noopener noreferrer">Conocé el proyecto Bien Restituido <span class="fl" aria-hidden="true">↗</span></a>
 </div>
-<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f4">Idear Ciudad (2025)</a>.</p>
+</div>
+<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f5">La Nación (2024)</a>; <a class="ap" href="#f6">Gobierno de Santa Fe (2024)</a>; <a class="ap" href="#f7">Diario Judicial (2026)</a>; <a class="ap" href="#f8">proyectos de ley bonaerenses (2025 y 2026)</a>; <a class="ap" href="#f4">Idear Ciudad (2025)</a>.</p>
 </section>
 
 <section class="src" aria-label="Fuentes">
@@ -205,9 +216,12 @@
 <li id="f3">Bien Restituido y Analytica Consultora. (2022). <i>El sistema de recuperación de bienes del crimen organizado en Argentina: estado de situación y propuesta de valuación de bienes para avanzar hacia su destinación social</i>.</li>
 <li id="f4">Idear Ciudad. (2025). <i>Proyecto EMAD</i> (octubre de 2025) y <i>La reutilización social de los bienes recuperados del crimen organizado</i> (UNSAM, 20 de noviembre de 2025).</li>
 
+<li id="f5">La Nación. (2024, 4 de mayo). <i>El nuevo destino de edificios recuperados del narcotráfico, sectas y redes de trata</i>. <a href="https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/" target="_blank" rel="noopener">https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/</a></li>
+<li id="f6">Gobierno de Santa Fe. (2024, 26 de diciembre). <i>Provincia convierte en centro de atención de consumos problemáticos lo que fue un kiosco narco</i>. <a href="https://www.santafe.gob.ar/noticias/noticia/281996/" target="_blank" rel="noopener">https://www.santafe.gob.ar/noticias/noticia/281996/</a></li>
+<li id="f7">Diario Judicial. (2026, 31 de julio). <i>Donde estaba el crimen organizado se tiene que generar algo nuevo</i> [Entrevista a Lucas Manjon, coordinador de Bien Restituido]. <a href="https://www.diariojudicial.com/news-95269-donde-estaba-el-crimen-organizado-se-tiene-que-generar-algo-nuevo" target="_blank" rel="noopener">https://www.diariojudicial.com/news-95269-donde-estaba-el-crimen-organizado-se-tiene-que-generar-algo-nuevo</a></li>
+<li id="f8">El Eco de Tandil. (2025, 1 de julio). <i>Presentaron un proyecto para transformar bienes decomisados al crimen organizado en recursos para instituciones</i>. <a href="https://www.eleco.com.ar/provincia/presentaron-un-proyecto-para-transformar-bienes-decomisados-al-crimen-organizado-en-recursos-para-instituciones" target="_blank" rel="noopener">https://www.eleco.com.ar/provincia/presentaron-un-proyecto-para-transformar-bienes-decomisados-al-crimen-organizado-en-recursos-para-instituciones</a>; y Cámara de Diputados de la Provincia de Buenos Aires. (2026). <i>Proyecto de ley de administración, reutilización social y destino de los bienes objeto de medidas cautelares y decomiso</i>. <a href="https://dptdsbsas.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/08/10162357/GALMARINI-BIENES-DECOMISADOS.pdf" target="_blank" rel="noopener">https://dptdsbsas.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/08/10162357/GALMARINI-BIENES-DECOMISADOS.pdf</a></li>
 </ol>
 <p class="upd">Foto de portada: Eugenia Álvarez Malagón.</p>
-<p class="upd">Borrador para revisión. Datos del primer semestre de 2026, la nota de 2025 y el informe de 2022.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
 </main>
