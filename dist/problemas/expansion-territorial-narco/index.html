@@ -46,11 +46,26 @@
 .mezcla figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 2.5%;font-size:.85rem;line-height:1.3;margin-top:-4%}
 .mezcla button{font:inherit;font-weight:700;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:.8rem 0;cursor:pointer}
 @media(max-width:900px){#i3 .mezcla{max-width:34rem}#i3 .wrap{gap:.4rem}.mezcla figcaption{font-size:.76rem}}
+#i4 .def{font-size:.85rem;line-height:1.35;margin-bottom:1rem;padding:.7rem .9rem;border-left:4px solid var(--hi);background:var(--tr)}
+#i1 .tx a{font-weight:700;color:var(--hi)}
+#i3 .fx{margin:1rem 0 .9rem}
+#i4 .trib{margin-bottom:1.3rem}
+#i4 .tr{display:grid;grid-template-columns:6.5rem 1fr 2rem;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--tr)}
+#i4 .tr span{font-size:.9rem}#i4 .tr b{font-weight:300;font-size:1.8rem;letter-spacing:-.04em;text-align:right;color:var(--lila)}
+#i4 .tr .ic{display:flex;gap:.45rem}
+#i4 .tr i{width:2rem;height:2rem;fill:var(--lila);opacity:0;transform:translateY(12px) scale(.6);transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--k)*.18s + .5s)}
+#i4 .tr i svg{width:100%;height:100%;display:block}
+#i4 .tr.me i{fill:var(--bord)}#i4 .tr.me span{font-weight:700;color:var(--bord)}#i4 .tr.me b{color:var(--bord);font-weight:400}
+#i4 .tr+.tr i{transition-delay:calc(var(--k)*.18s + 1.6s)}#i4 .tr+.tr+.tr i{transition-delay:calc(var(--k)*.18s + 2.2s)}
+#i4.in .tr i{opacity:1;transform:none}
+#i4 .trib .cap{margin-top:.6rem}
+@media(max-width:540px){#i4 .hb .r b{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){#i4 .tr i{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body class="e-seg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
+<defs><symbol id="trib" viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7z"/><rect x="4" y="10" width="2.6" height="8" rx=".4"/><rect x="8.5" y="10" width="2.6" height="8" rx=".4"/><rect x="12.9" y="10" width="2.6" height="8" rx=".4"/><rect x="17.4" y="10" width="2.6" height="8" rx=".4"/><rect x="2" y="19" width="20" height="3" rx=".4"/></symbol>
 <filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".165 .992"/><feFuncG type="table" tableValues=".294 .976"/><feFuncB type="table" tableValues=".608 .925"/></feComponentTransfer></filter>
 <symbol id="per" viewBox="0 0 20 40"><circle cx="10" cy="6.5" r="5.5"/><path d="M4 15h12a3 3 0 0 1 3 3v10h-3.5v10.5h-4v-10h-3v10h-4v-10.5H1v-10a3 3 0 0 1 3-3z"/></symbol>
 </defs>
@@ -74,7 +89,9 @@
 <div>
 <span class="kick rv">La plata</span>
 <h2 class="rv" style="--d:.1s">El negocio no termina en la esquina: el dinero <em>busca volverse patrimonio</em>.</h2>
-<p class="tx rv" style="--d:0.15s">Una causa federal de San Martín investiga si dinero de una banda narco del partido se lavó a través de un grupo constructor con base en Villa Ballester.</p>
+<p class="tx rv" style="--d:0.15s">Una causa del juzgado federal de San Martín investiga si dinero de una banda narco del partido se lavó a través de un grupo constructor con domicilio en Villa Ballester.</p>
+<div class="fx rv" style="--n:2;--d:.2s"><div><b>$1.400 millones</b><span>en movimientos bajo investigación, desde 2020</span></div><div><b>Villa Ballester</b><span>domicilio del grupo constructor allanado</span></div></div>
+<p class="tx rv" style="--d:0.26s">La causa sigue en investigación: no hay condenas.</p>
 
 </div>
 <figure class="mezcla rv" style="--d:.25s">
@@ -134,23 +151,23 @@
 <figcaption><span>Representación del lavado de dinero</span><button type="button" aria-label="Pausar animación">Pausar</button></figcaption>
 </figure>
 </div>
-<p class="refs">Fuente: <a class="ap" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">Revista Crisis (2025)</a>.</p>
+<p class="refs">Fuentes: <a class="ap" href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">Revista Crisis (2025)</a>; <a class="ap" href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener">Infobae (2023)</a>.</p>
 </section>
 
 <section class="sx th-cream" id="i4">
 <div class="wrap g2">
 <div>
-<span class="kick rv">Los bienes · Diagnóstico de Idear Ciudad</span>
+<span class="kick rv">Los bienes</span>
 <h2 class="rv" style="--d:.1s">El Estado decomisa bienes, pero <em>de manera deficiente y sin un uso social</em>.</h2>
 <p class="tx rv" style="--d:0.15s">Los procesos por delitos complejos duran <b>8 años o más</b> desde la imputación. Mientras tanto los bienes se deterioran: una aeronave decomisada, el caso testigo, perdió 24% o más de su valor.</p>
-<p class="tx rv" style="--d:0.23s">Hay 127 inmuebles secuestrados registrados a nivel nacional, ninguno con ubicación. No encontramos datos públicos sobre cuántos hay en San Martín.</p>
+<p class="tx rv" style="--d:0.23s">Hay 127 inmuebles secuestrados registrados a nivel nacional, ninguno con ubicación. No encontramos datos públicos sobre cuántos hay en San Martín ni sobre cuántos se entregaron a organizaciones sociales.</p>
 
 </div>
 <div class="rv" style="--d:.25s">
-<div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b>617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b>854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b>4.973,5</b></div></div><p class="cap">Los 617 millones equivalen al 12,3% del presupuesto 2022 del INAES, el organismo que promueve cooperativas y economía social. Datos nacionales.</p>
+<div class="trib"><div class="ct">Tribunales orales federales que juzgan el narcotráfico</div><div class="tr me"><span>San Martín</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:3"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:4"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>5</b></div><div class="tr"><span>Rosario</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>3</b></div><div class="tr"><span>La Plata</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>3</b></div><p class="cap"><b>16 partidos</b>, con más de 5 millones de habitantes, dependen de la justicia federal de San Martín.</p></div><p class="def"><b>Bienes restituidos:</b> casas, autos o dinero que el Estado recupera del delito y que se reutilizan con fines sociales, para reparar a las comunidades afectadas.</p><div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b>617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b>854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b>4.973,5</b></div></div><p class="cap">Datos nacionales.</p>
 </div>
 </div>
-<p class="refs">Fuente: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>.</p>
+<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f9">Poder Judicial de la Nación (2024)</a>.</p>
 </section>
 
 <section class="sx th-dark" id="i1">
@@ -160,10 +177,11 @@
 <h2 class="rv" style="--d:.1s">La <em>disputa por el territorio</em> está detrás de buena parte de la violencia letal.</h2>
 <p class="tx rv" style="--d:0.15s">En el primer semestre de 2026, <b>17 de los 22 homicidios</b> (77,3%) tuvieron vínculo con mercados de drogas ilegalizadas. Seis fueron por disputa territorial.</p>
 <p class="tx rv" style="--d:0.23s">En los hechos graves sin muerte la disputa territorial pesa todavía más: explica <b>14 de los 24</b> vinculados a esos mercados.</p>
+<p class="tx rv" style="--d:0.3s"><a href="../falta-de-plan-de-seguridad/index.html">Cuánto creció la violencia en San Martín: Problema 01 →</a></p>
 
 </div>
 <div class="rv" style="--d:.25s">
-<div class="pgl"><b data-cnt>17</b><span>de 22 homicidios con vínculo con mercados de drogas ilegalizadas</span></div><div class="ppl" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div><div style="height:clamp(.8rem,2.4vh,1.6rem)"></div><div class="ct">Hechos graves sin muerte vinculados a mercados de drogas: 24</div><div class="hb"><div class="r me"><span>Disputa territorial</span><div class="t"><i style="--w:100.0%"></i></div><b>14</b></div><div class="r"><span>Otras situaciones</span><div class="t"><i style="--w:71.4%"></i></div><b>10</b></div></div><div class="fx" style="--n:2"><div><b data-cnt>+50%</b><span>hechos graves sin muerte: de 20 a 30 en un año</span></div><div><b data-cnt>+29,4%</b><span>homicidios: de 17 a 22 en un año</span></div></div>
+<div class="pgl"><b data-cnt>17</b><span>de 22 homicidios con vínculo con mercados de drogas ilegalizadas</span></div><div class="ppl" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div><div style="height:clamp(.8rem,2.4vh,1.6rem)"></div><div class="ct">Hechos graves sin muerte vinculados a mercados de drogas: 24</div><div class="hb"><div class="r me"><span>Disputa territorial</span><div class="t"><i style="--w:100.0%"></i></div><b>14</b></div><div class="r"><span>Otras situaciones</span><div class="t"><i style="--w:71.4%"></i></div><b>10</b></div></div>
 </div>
 </div>
 <p class="refs">Fuente: <a class="ap" href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín (2026)</a>.</p>
@@ -214,12 +232,14 @@
 <li id="f1">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín, CEPAJ, ILSED y Universidad Nacional de Quilmes. (2026). <i>Informe sobre homicidios y violencias asociadas al narcotráfico en el Municipio de General San Martín: primer semestre de 2026</i>. <a href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf</a></li>
 <li id="f2">Revista Crisis. (2025, 20 de octubre). <i>Narco y ultraderecha en La Feliz</i>. Cita la comunicación del Ministerio de Seguridad de la Nación de diciembre de 2023 y el expediente del Juzgado Federal en lo Criminal y Correccional N.º 2 de San Martín. <a href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/</a></li>
 <li id="f3">Bien Restituido y Analytica Consultora. (2022). <i>El sistema de recuperación de bienes del crimen organizado en Argentina: estado de situación y propuesta de valuación de bienes para avanzar hacia su destinación social</i>.</li>
-<li id="f4">Idear Ciudad. (2025). <i>Proyecto EMAD</i> (octubre de 2025) y <i>La reutilización social de los bienes recuperados del crimen organizado</i> (UNSAM, 20 de noviembre de 2025).</li>
+<li id="f4">Idear Ciudad. (2025, 20 de noviembre). <i>La reutilización social de los bienes recuperados del crimen organizado</i> [Presentación en la UNSAM].</li>
 
 <li id="f5">La Nación. (2024, 4 de mayo). <i>El nuevo destino de edificios recuperados del narcotráfico, sectas y redes de trata</i>. <a href="https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/" target="_blank" rel="noopener">https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/</a></li>
 <li id="f6">Gobierno de Santa Fe. (2024, 26 de diciembre). <i>Provincia convierte en centro de atención de consumos problemáticos lo que fue un kiosco narco</i>. <a href="https://www.santafe.gob.ar/noticias/noticia/281996/" target="_blank" rel="noopener">https://www.santafe.gob.ar/noticias/noticia/281996/</a></li>
 <li id="f7">Diario Judicial. (2026, 31 de julio). <i>Donde estaba el crimen organizado se tiene que generar algo nuevo</i> [Entrevista a Lucas Manjon, coordinador de Bien Restituido]. <a href="https://www.diariojudicial.com/news-95269-donde-estaba-el-crimen-organizado-se-tiene-que-generar-algo-nuevo" target="_blank" rel="noopener">https://www.diariojudicial.com/news-95269-donde-estaba-el-crimen-organizado-se-tiene-que-generar-algo-nuevo</a></li>
 <li id="f8">El Eco de Tandil. (2025, 1 de julio). <i>Presentaron un proyecto para transformar bienes decomisados al crimen organizado en recursos para instituciones</i>. <a href="https://www.eleco.com.ar/provincia/presentaron-un-proyecto-para-transformar-bienes-decomisados-al-crimen-organizado-en-recursos-para-instituciones" target="_blank" rel="noopener">https://www.eleco.com.ar/provincia/presentaron-un-proyecto-para-transformar-bienes-decomisados-al-crimen-organizado-en-recursos-para-instituciones</a>; y Cámara de Diputados de la Provincia de Buenos Aires. (2026). <i>Proyecto de ley de administración, reutilización social y destino de los bienes objeto de medidas cautelares y decomiso</i>. <a href="https://dptdsbsas.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/08/10162357/GALMARINI-BIENES-DECOMISADOS.pdf" target="_blank" rel="noopener">https://dptdsbsas.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/08/10162357/GALMARINI-BIENES-DECOMISADOS.pdf</a></li>
+<li id="f9">Poder Judicial de la Nación. (2024). <i>Guía Judicial Federal</i> (edición del 2 de enero de 2024). La cantidad de partidos bajo la jurisdicción federal de San Martín también surge de esa guía.</li>
+<li id="f10">Infobae. (2023, 29 de diciembre). <i>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</i>. <a href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener">https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/</a></li>
 </ol>
 <p class="upd">Foto de portada: Eugenia Álvarez Malagón.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
