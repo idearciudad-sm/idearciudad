@@ -61,6 +61,27 @@
 #i4 .trib .cap{margin-top:.6rem}
 @media(max-width:540px){#i4 .hb .r b{font-size:1.35rem}}
 @media(prefers-reduced-motion:reduce){#i4 .tr i{opacity:1;transform:none;transition:none}}
+#i4 .tr i{transition-delay:calc(var(--k)*.14s + .3s)}
+#i4 .tr+.tr i{transition-delay:calc(var(--k)*.14s + 1s)}#i4 .tr+.tr+.tr i{transition-delay:calc(var(--k)*.14s + 1.4s)}
+#i4 .def{position:relative;border-left:0;opacity:0;transform:translateX(-18px);transition:opacity .6s ease 1.9s,transform .7s cubic-bezier(.2,.8,.2,1) 1.9s}
+#i4 .def::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hi);transform:scaleY(0);transform-origin:top;transition:transform .5s ease 2.2s}
+#i4.in .def{opacity:1;transform:none}#i4.in .def::before{transform:none}
+#i4 .hb .t i{width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+#i4 .hb .r:nth-child(1) .t i{transition-delay:2.3s}#i4 .hb .r:nth-child(2) .t i{transition-delay:2.65s}#i4 .hb .r:nth-child(3) .t i{transition-delay:3s}
+#i4.in .hb .t i{width:var(--w)}
+#i4 .hb .r,#i4 .tr{transition:opacity .25s}
+#i4 .hb:hover .r:not(:hover),#i4 .trib:hover .tr:not(:hover){opacity:.35}
+#i4 .hb .r:hover .t i{filter:brightness(1.15)}
+@media(prefers-reduced-motion:reduce){#i4 .def,#i4 .def::before,#i4 .hb .t i{transition:none;opacity:1;transform:none}#i4 .hb .t i{width:var(--w)}}
+#i4 .hb .t i{position:relative;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2734%27%20height%3D%2720%27%20viewBox%3D%270%200%2034%2020%27%3E%3Crect%20x%3D%272%27%20y%3D%273%27%20width%3D%2728%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27rgba%28253%2C248%2C236%2C.75%29%27%20stroke-width%3D%271.4%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%273.6%27%20fill%3D%27none%27%20stroke%3D%27rgba%28253%2C248%2C236%2C.75%29%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M16%208v4M14.9%208.9c.3-.6%202-.7%202.2.2.2%201-2.4.8-2.2%201.8.2.9%201.9.8%202.2.2%27%20fill%3D%27none%27%20stroke%3D%27rgba%28253%2C248%2C236%2C.75%29%27%20stroke-width%3D%27.8%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2710%27%20r%3D%271%27%20fill%3D%27rgba%28253%2C248%2C236%2C.75%29%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2710%27%20r%3D%271%27%20fill%3D%27rgba%28253%2C248%2C236%2C.75%29%27/%3E%3C/svg%3E");background-size:34px 20px;background-position:0 50%;background-repeat:repeat-x}
+#i4 .hb .t i::after{content:"";position:absolute;right:-17px;top:50%;width:34px;height:20px;margin-top:-10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2734%27%20height%3D%2720%27%20viewBox%3D%270%200%2034%2020%27%3E%3Crect%20x%3D%272%27%20y%3D%273%27%20width%3D%2728%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27%23f2efbb%27%20stroke%3D%27%23680f39%27%20stroke-width%3D%271.4%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%273.6%27%20fill%3D%27none%27%20stroke%3D%27%23680f39%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M16%208v4M14.9%208.9c.3-.6%202-.7%202.2.2.2%201-2.4.8-2.2%201.8.2.9%201.9.8%202.2.2%27%20fill%3D%27none%27%20stroke%3D%27%23680f39%27%20stroke-width%3D%27.8%27/%3E%3Ccircle%20cx%3D%277%27%20cy%3D%2710%27%20r%3D%271%27%20fill%3D%27%23680f39%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2710%27%20r%3D%271%27%20fill%3D%27%23680f39%27/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:rotate(-14deg) scale(.6);transition:opacity .3s,transform .6s cubic-bezier(.3,1.7,.5,1)}
+#i4.in .hb .t i::after{opacity:1;transform:rotate(-8deg);animation:flota 2.8s ease-in-out 4.6s infinite}
+#i4 .hb .r:nth-child(1) .t i::after{transition-delay:2.3s}#i4 .hb .r:nth-child(2) .t i::after{transition-delay:2.65s}#i4 .hb .r:nth-child(3) .t i::after{transition-delay:3s}
+@keyframes flota{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4px)}}
+#i4 .hb b::before{content:"$";font-size:.6em;margin-right:.08em;vertical-align:.35em}
+#i4 .hb .r{grid-template-columns:minmax(7rem,11rem) 1fr 5.6rem;column-gap:1.6rem}
+@media(max-width:760px){#i4 .hb .r{grid-template-columns:1fr 6rem}}
+@media(prefers-reduced-motion:reduce){#i4 .hb .t i::after{opacity:1;transform:rotate(-8deg);animation:none}}
 </style>
 </head>
 <body class="e-seg">
@@ -77,9 +98,7 @@
 <img class="hphoto" src="../../assets/zapatillas-portada.jpg" alt="Zapatillas colgadas de un cable contra un cielo con nubes">
 <div class="hshade"></div>
 <div class="hcopy">
-<span class="hk">La expansión del control territorial del crimen organizado en San Martín</span>
 <h1>El crimen organizado disputa el <em>territorio</em> de San Martín, y también su <em>economía</em>.</h1>
-<p class="hl">El narcotráfico no solo deja violencia: mueve dinero que busca volverse patrimonio.</p>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
 
@@ -164,7 +183,7 @@
 
 </div>
 <div class="rv" style="--d:.25s">
-<div class="trib"><div class="ct">Tribunales orales federales que juzgan el narcotráfico</div><div class="tr me"><span>San Martín</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:3"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:4"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>5</b></div><div class="tr"><span>Rosario</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>3</b></div><div class="tr"><span>La Plata</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b>3</b></div><p class="cap"><b>16 partidos</b>, con más de 5 millones de habitantes, dependen de la justicia federal de San Martín.</p></div><p class="def"><b>Bienes restituidos:</b> casas, autos o dinero que el Estado recupera del delito y que se reutilizan con fines sociales, para reparar a las comunidades afectadas.</p><div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b>617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b>854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b>4.973,5</b></div></div><p class="cap">Datos nacionales.</p>
+<div class="trib"><div class="ct">Tribunales orales federales que juzgan el narcotráfico</div><div class="tr me"><span>San Martín</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:3"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:4"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b data-c="5" data-d="300">5</b></div><div class="tr"><span>Rosario</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b data-c="3" data-d="1000">3</b></div><div class="tr"><span>La Plata</span><div class="ic"><i style="--k:0"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><use href="#trib"/></svg></i></div><b data-c="3" data-d="1400">3</b></div><p class="cap"><b>16 partidos</b>, con más de 5 millones de habitantes, dependen de la justicia federal de San Martín.</p></div><p class="def"><b>Bienes restituidos:</b> casas, autos o dinero que el Estado recupera del delito y que se reutilizan con fines sociales, para reparar a las comunidades afectadas.</p><div class="ct">Valor estimado de los bienes, en millones de pesos de 2022</div><div class="hb"><div class="r"><span>Autos, dinero, aviones y buques, 2015 a 2020</span><div class="t"><i style="--w:12.4%"></i></div><b data-c="617" data-d="2300">617</b></div><div class="r me"><span>Extrapolado al total, al menos</span><div class="t"><i style="--w:17.2%"></i></div><b data-c="854" data-d="2650">854</b></div><div class="r"><span>Con los registros sin fecha</span><div class="t"><i style="--w:100.0%"></i></div><b data-c="4.973,5" data-d="3000">4.973,5</b></div></div><p class="cap">Datos nacionales.</p>
 </div>
 </div>
 <p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f9">Poder Judicial de la Nación (2024)</a>.</p>
@@ -223,7 +242,7 @@
 <a class="bien" href="https://bienrestituido.org.ar/" target="_blank" rel="noopener noreferrer">Conocé el proyecto Bien Restituido <span class="fl" aria-hidden="true">↗</span></a>
 </div>
 </div>
-<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f5">La Nación (2024)</a>; <a class="ap" href="#f6">Gobierno de Santa Fe (2024)</a>; <a class="ap" href="#f7">Diario Judicial (2026)</a>; <a class="ap" href="#f8">proyectos de ley bonaerenses (2025 y 2026)</a>; <a class="ap" href="#f4">Idear Ciudad (2025)</a>.</p>
+<p class="refs">Fuentes: <a class="ap" href="#f3">Bien Restituido y Analytica Consultora (2022)</a>; <a class="ap" href="#f5">La Nación (2024)</a>; <a class="ap" href="#f6">Gobierno de Santa Fe (2024)</a>; <a class="ap" href="#f7">Diario Judicial (2026)</a>; <a class="ap" href="#f8">proyectos de ley bonaerenses (2025 y 2026)</a>.</p>
 </section>
 
 <section class="src" aria-label="Fuentes">
@@ -232,7 +251,6 @@
 <li id="f1">Observatorio sobre el Narcotráfico y las Violencias Asociadas en San Martín, CEPAJ, ILSED y Universidad Nacional de Quilmes. (2026). <i>Informe sobre homicidios y violencias asociadas al narcotráfico en el Municipio de General San Martín: primer semestre de 2026</i>. <a href="https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf" target="_blank" rel="noopener">https://www.tiempoar.com.ar/wp-content/uploads/2026/08/Homicidios-y-violencias-narco-San-Martin-%C2%B7-Primer-semestre-2026.pdf</a></li>
 <li id="f2">Revista Crisis. (2025, 20 de octubre). <i>Narco y ultraderecha en La Feliz</i>. Cita la comunicación del Ministerio de Seguridad de la Nación de diciembre de 2023 y el expediente del Juzgado Federal en lo Criminal y Correccional N.º 2 de San Martín. <a href="https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/" target="_blank" rel="noopener">https://revistacrisis.com.ar/notas/narco-y-ultraderecha-en-la-feliz/</a></li>
 <li id="f3">Bien Restituido y Analytica Consultora. (2022). <i>El sistema de recuperación de bienes del crimen organizado en Argentina: estado de situación y propuesta de valuación de bienes para avanzar hacia su destinación social</i>.</li>
-<li id="f4">Idear Ciudad. (2025, 20 de noviembre). <i>La reutilización social de los bienes recuperados del crimen organizado</i> [Presentación en la UNSAM].</li>
 
 <li id="f5">La Nación. (2024, 4 de mayo). <i>El nuevo destino de edificios recuperados del narcotráfico, sectas y redes de trata</i>. <a href="https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/" target="_blank" rel="noopener">https://www.lanacion.com.ar/comunidad/el-nuevo-destino-de-edificios-recuperados-del-narcotrafico-sectas-y-redes-de-trata-nid04052024/</a></li>
 <li id="f6">Gobierno de Santa Fe. (2024, 26 de diciembre). <i>Provincia convierte en centro de atención de consumos problemáticos lo que fue un kiosco narco</i>. <a href="https://www.santafe.gob.ar/noticias/noticia/281996/" target="_blank" rel="noopener">https://www.santafe.gob.ar/noticias/noticia/281996/</a></li>
@@ -241,7 +259,6 @@
 <li id="f9">Poder Judicial de la Nación. (2024). <i>Guía Judicial Federal</i> (edición del 2 de enero de 2024). La cantidad de partidos bajo la jurisdicción federal de San Martín también surge de esa guía.</li>
 <li id="f10">Infobae. (2023, 29 de diciembre). <i>Lavado de dinero del narco “Mameluco” Villalba: investigan giros por $1400 millones a una constructora</i>. <a href="https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/" target="_blank" rel="noopener">https://www.infobae.com/sociedad/policiales/2023/12/29/lavado-de-dinero-del-narco-mameluco-villalba-investigan-giros-por-1400-millones-a-una-constructora/</a></li>
 </ol>
-<p class="upd">Foto de portada: Eugenia Álvarez Malagón.</p>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
 </main>
@@ -329,6 +346,15 @@
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(fig);
  else{visible=true;sync()}
 })();
+</script>
+<script>
+(function(){var s=document.getElementById('i4');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(s.querySelectorAll('[data-c]'));
+function parse(x){var th=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(x),dec=x.indexOf(',')>-1?x.split(',')[1].length:0;return{v:parseFloat(x.replace(/\./g,'').replace(',','.')),th:th||x.replace(/\..*/,'').length>3,dec:dec}}
+function fmt(n,p){var s=n.toFixed(p.dec).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',')}
+els.forEach(function(e){e.textContent='0'});
+var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();
+els.forEach(function(e){var p=parse(e.dataset.c);setTimeout(function(){var t0=null;(function f(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/1300,1),q=1-Math.pow(1-k,3);e.textContent=k<1?fmt(p.v*q,p):e.dataset.c;if(k<1)requestAnimationFrame(f)})(performance.now())},+e.dataset.d)})},{threshold:.25});o.observe(s)})();
 </script>
 </body>
 </html>
