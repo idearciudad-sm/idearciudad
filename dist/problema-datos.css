@@ -76,7 +76,7 @@
 .pg-res #i1 .ug{max-width:min(100%,19rem)}
 .pg-res #i1 .wrap{padding-block:clamp(3.5rem,9vh,6rem)}
 .pg-res #i1 .g2{align-items:center}
-.pg-res #i3 .md svg{height:min(30vh,15rem)}
+.pg-res #i3 .md svg{height:min(42vh,22rem)}
 .pg-res #i3 .md{margin:0 0 1rem}
 .pg-res #i3 .pp3{margin-top:1.4rem}
 .pg-res #i3 .pp3 .ppl{margin-top:.6rem}
@@ -195,3 +195,66 @@
 .dpn .pozo+.fx b{color:var(--pink);font-size:clamp(2rem,min(3.4vw,6vh),3.4rem);white-space:nowrap}
 .dpn .pozo+.fx{margin-top:1.1rem}
 @media(min-width:821px){.pozo{max-width:calc(45vh*720/460)}}
+
+/* puente: recuperador con carro */
+.puente{background:var(--soft);padding-top:clamp(2rem,6vh,4rem)}
+.pista{position:relative;padding-bottom:clamp(2rem,6vh,3.5rem);overflow:hidden}
+.pista::after{content:"";position:absolute;left:0;right:0;bottom:clamp(2rem,6vh,3.5rem);height:3px;background:#2b5c47}
+.camina{width:clamp(19rem,min(38vw,58vh),36rem);will-change:transform}
+.camina svg{display:block;width:100%;height:auto;overflow:visible}
+.camina .os{fill:#234c3b}.camina .di{fill:#2b5c47}.camina .me{fill:#4d7f66}.camina .ar{fill:none;stroke:#8fae97;stroke-width:2}.camina .cl{fill:#fdf9ec}
+.camina .lejos{filter:brightness(.78)}
+
+
+/* riesgos */
+.rg{margin:clamp(.8rem,2.4vh,1.4rem) 0 0;display:grid;gap:clamp(.8rem,2.2vh,1.3rem)}
+.rg>div{border-top:2px solid var(--fg);padding-top:.7rem}
+.rg dt{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kc);margin-bottom:.35rem}
+.rg dd{margin:0;font-size:clamp(.95rem,2.1vh,1.1rem);line-height:1.38}
+.pg-res #i3 .tx{max-width:46ch}
+.pg-res #i3 .rg{gap:clamp(.6rem,1.6vh,1rem)}
+.pg-res #i3 .rg dd{font-size:clamp(.92rem,1.95vh,1.02rem)}
+
+/* mapa de residuos: agua en movimiento y rellenos en verde */
+.pg-res .md .lf{fill:#5aa37f;stroke:var(--cream);stroke-width:2}
+.pg-res .mdl .k4{background:#5aa37f;border-color:var(--cream)}
+.pg-res .mdl i.l.rr{border-bottom-width:6px}
+.agua path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.agua .cb,.agua .rb{stroke:#7fb2f5;stroke-dasharray:1;stroke-dashoffset:1}
+.agua .cb{stroke-width:5}.agua .rb{stroke-width:12}
+.in .agua .rb{transition:stroke-dashoffset 2.4s ease .4s;stroke-dashoffset:0}
+.in .agua .cb{transition:stroke-dashoffset 1.6s ease 1.8s;stroke-dashoffset:0}
+.agua .cf,.agua .rf{stroke:#fff;opacity:0}
+.agua .cf{stroke-width:2.2;stroke-dasharray:8 16}.agua .rf{stroke-width:4;stroke-dasharray:18 26}
+.in .agua .cf,.in .agua .rf{opacity:.95;transition:opacity .8s ease 2.9s}
+.in .agua .cf{animation:corre-c 1.5s linear infinite}.in .agua .rf{animation:corre-r 1.6s linear infinite}
+@keyframes corre-c{to{stroke-dashoffset:-24}}
+@keyframes corre-r{to{stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:reduce){.in .agua path{animation:none;transition:none}}
+
+/* etiqueta del mapa */
+.pg-res #i3 .md{position:relative}
+.pista-m{display:block;font-size:.8rem;opacity:.8;margin-top:.2rem}
+.md [data-n]{cursor:pointer}
+.agua .cb,.agua .cf,.agua .rf{pointer-events:none}
+.pg-res .in .md .bp,.pg-res .in .md .lf,.pg-res .md .bp,.pg-res .md .lf{transition:opacity .35s ease}
+.in .md .hay .bp:not(.sel),.in .md .hay .lf:not(.sel){opacity:.45}
+.md .hay .sel{stroke:#fff;stroke-width:4;stroke-dasharray:none}
+.md .hay .bp.sel{fill:var(--yel);fill-opacity:1}
+.agua .rb.sel{stroke:#b9d6ff!important;stroke-width:16!important;stroke-dasharray:1!important}
+.eti{position:absolute;left:0;top:0;z-index:5;pointer-events:none;max-width:17rem;background:var(--cream);color:var(--ink);padding:.7rem .9rem;opacity:0;transition:opacity .15s}
+.eti.on{opacity:1}
+.eti b{display:block;font-size:1.05rem;line-height:1.15;color:var(--blue)}
+.eti span{display:block;font-size:.82rem;margin-top:.25rem}
+
+/* foto con trama y crédito sobre la imagen */
+.fband.trama{position:relative;overflow:hidden}
+.fband.trama figcaption{left:auto;right:0;bottom:0;max-width:none;background:none;padding:0 var(--pad) 1.1rem;color:var(--cream);font-size:.8rem;text-shadow:0 0 .5rem rgba(22,58,45,.9)}
+.fband.trama a{text-decoration:none}
+.fband.trama a:hover,.fband.trama a:focus-visible{text-decoration:underline;text-underline-offset:.25em}
+.fband.trama::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7.5rem;background:linear-gradient(to top,rgba(22,58,45,.95),rgba(22,58,45,.72) 38%,rgba(22,58,45,0));pointer-events:none}
+.fband.trama figcaption{z-index:1}
+
+/* cinta de residuos en rosa */
+.pg-res .tick{color:var(--pink)}
+.pg-res .tick span::after{background:var(--yel)}
