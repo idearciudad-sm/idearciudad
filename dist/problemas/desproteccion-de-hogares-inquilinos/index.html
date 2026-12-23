@@ -429,6 +429,121 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .hero .hcopy{max-width:min(51%,46rem)}
 .hero h1{font-size:clamp(2rem,min(4.1vw,7vh),4.6rem)}
 @media(max-width:850px){.hero .hcopy{max-width:none}.hero .hphoto{height:auto;width:100%;top:0}.hero{padding-top:68vw}.hero .hshade{background:linear-gradient(transparent 47vw,var(--bord) 68vw)}}
+.local-contact .ig{position:relative;display:inline-flex;align-items:center;gap:.5rem;transition:transform .25s ease}
+.local-contact .ig .igi{width:1.15rem;height:1.15rem}
+.local-contact .ig::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(42,75,155,.45);animation:latidoig 2.4s ease-out infinite;pointer-events:none}
+.local-contact .ig i{display:inline-block;animation:empujeig 2.4s ease-in-out infinite}
+.local-contact .ig:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.04)}
+@keyframes latidoig{0%{box-shadow:0 0 0 0 rgba(42,75,155,.45)}70%,100%{box-shadow:0 0 0 14px rgba(42,75,155,0)}}
+@keyframes empujeig{0%,60%,100%{transform:none}75%{transform:translate(3px,-3px)}}
+@media(prefers-reduced-motion:reduce){.local-contact .ig::after,.local-contact .ig i{animation:none}}
+
+/* localidades */
+.locs{list-style:none;margin:clamp(1rem,3vh,1.8rem) 0 .6rem;padding:0;display:grid;gap:.4rem;max-width:30rem}
+.locs li{display:grid;grid-template-columns:12rem 1fr 3.4rem;gap:.7rem;align-items:center;font-size:.9rem}
+.locs li>i{height:.6rem;background:rgba(253,249,236,.2);position:relative}
+.locs li>i::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--yel);transition:width 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*.12s + .5s)}
+.in .locs li>i::after{width:var(--w)}
+.locs b{text-align:right;font-weight:700}
+/* las reglas */
+.reg{background:var(--pink);color:var(--bord)}
+@media(min-width:900px){.reg .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);align-items:center}.reg .chips{grid-template-columns:repeat(3,1fr)}}
+.reg h2{font-weight:300;font-size:clamp(2.2rem,min(4.6vw,7.2vh),4.6rem);line-height:1;letter-spacing:-.05em;color:var(--blue);margin:.8rem 0 1.2rem}
+.reg h2 em{font-style:normal;color:var(--bord)}
+.reg p{font-size:clamp(.95rem,2.1vh,1.12rem);line-height:1.45;max-width:34rem;margin-bottom:.8rem;color:var(--ink)}
+.reg .ct{font-size:.85rem;margin-bottom:.9rem;color:var(--blue)}
+.reg .pr{margin-bottom:1.3rem}
+.reg .lb{display:block;font-weight:700;margin-bottom:.4rem}
+.reg .bb{display:grid;grid-template-columns:3rem 1fr 3.6rem;align-items:center;gap:.6rem;margin:.25rem 0}
+.reg .bb small{font-size:.78rem;color:var(--ink)}
+.reg .bb i{height:clamp(1.2rem,3.6vh,1.8rem);background:rgba(104,15,57,.08);position:relative}
+.reg .bb i::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--lila);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .5s}
+.reg .bb.new i::after{background:var(--bord);transition-delay:1.1s}
+.reg .pr+.pr .bb.old i::after{transition-delay:1.5s}.reg .pr+.pr .bb.new i::after{transition-delay:2.1s}
+.reg.in .bb i::after{width:var(--w)}
+.reg .bb b{font-weight:300;font-size:clamp(1.3rem,3.4vh,1.9rem);letter-spacing:-.04em;text-align:right}
+.reg .bb.new b{color:var(--bord);font-weight:400}.reg .bb.old b{color:var(--lilad)}
+.reg .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0 1rem}
+.reg .chips div{border-top:3px solid var(--bord);padding-top:.5rem;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reg .chips div:nth-child(1){transition-delay:2.6s}.reg .chips div:nth-child(2){transition-delay:2.8s}.reg .chips div:nth-child(3){transition-delay:3s}
+.reg.in .chips div{opacity:1;transform:none}
+.reg .chips b{display:block;font-weight:300;font-size:clamp(1.8rem,4.6vh,2.6rem);letter-spacing:-.05em;line-height:1}
+.reg .chips span{font-size:.82rem;line-height:1.3;color:var(--ink)}
+.reg .vs{font-size:.75rem}
+.entry .jump{font-size:clamp(1rem,2.2vh,1.2rem);max-width:46rem;margin:-.3rem 0 1.3rem;line-height:1.4}
+.entry .jump b{color:var(--bord)}
+@media(max-width:760px){.locs li{grid-template-columns:9.5rem 1fr 3rem;font-size:.82rem}.reg .chips{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.locs li>i::after,.reg .bb i::after{transition:none}.reg .chips div{opacity:1;transform:none;transition:none}}
+
+/* dinamismo */
+.reg .lb{display:flex;align-items:center;gap:.45rem}
+.ico,.ci,.hi{display:inline-flex;flex:none}
+.ico svg,.ci svg,.hi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reg .ico{width:1.35rem;height:1.35rem;color:var(--bord);transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1) .4s}
+.reg .pr+.pr .ico{transition-delay:1.4s}
+.reg.in .ico{transform:none}
+.reg.in .pr+.pr .ico svg{animation:sube 2.4s ease-in-out 3.4s infinite}
+@keyframes sube{0%,100%{transform:none}50%{transform:translate(2px,-3px)}}
+.reg .chips .ci{width:2rem;height:2rem;color:var(--bord);margin-bottom:.3rem}
+.reg .chips .ci .x{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s ease 3.4s}
+.reg.in .chips .ci .x{stroke-dashoffset:0}
+.reg.in .chips .cash svg{animation:flota 2.6s ease-in-out 3.6s infinite}
+@keyframes flota{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg) translateY(-3px)}}
+.reg .pr,.reg .chips div,.locs li{transition:opacity .25s}
+.reg .rv:hover .pr:not(:hover),.reg .chips:hover div:not(:hover),.locs:hover li:not(:hover){opacity:.4}
+.reg .chips div{transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reg .chips div:hover{transform:translateY(-4px)}
+.locs li{grid-template-columns:12.5rem 1fr 3.4rem}
+.locs li>span{display:flex;align-items:center;gap:.45rem}
+.locs .hi{width:1rem;height:1rem;color:var(--yel);transform:translateY(8px);opacity:0;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .3s;transition-delay:calc(var(--k)*.12s + .4s)}
+.in .locs .hi{transform:none;opacity:1}
+.entry .flecha{display:inline-block;margin-right:.2rem;animation:empujon 1.8s ease-in-out infinite}
+@keyframes empujon{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@media(max-width:760px){.locs li{grid-template-columns:10rem 1fr 3rem}}
+@media(prefers-reduced-motion:reduce){.reg .ico,.locs .hi{transform:none;opacity:1;transition:none}.reg .chips .ci .x{stroke-dashoffset:0}.reg.in .pr+.pr .ico svg,.reg.in .chips .cash svg,.entry .flecha{animation:none}}
+.hero .hl{margin-top:clamp(.9rem,2.4vh,1.6rem);font-size:clamp(1.05rem,min(1.8vw,2.8vh),1.5rem);line-height:1.3;color:var(--cream);max-width:34rem;font-weight:400}
+@media(max-width:850px){.hero{min-height:0;padding-bottom:3rem}}
+.reg h2{font-size:clamp(2rem,min(4vw,6.4vh),4rem)}
+.reg p{font-size:clamp(.9rem,1.95vh,1.05rem);margin-bottom:.65rem}
+.tl3{list-style:none;margin:1rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.tl3::before{content:"";position:absolute;left:.45rem;right:.45rem;top:.45rem;height:2px;background:var(--bord);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .6s}
+.reg.in .tl3::before{transform:none}
+.tl3 li{position:relative;padding:1.4rem .6rem 0 0;font-size:.82rem;line-height:1.3;color:var(--ink)}
+.tl3 li::before{content:"";position:absolute;left:0;top:0;width:.9rem;height:.9rem;border-radius:50%;background:var(--pink);border:2px solid var(--bord);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--k)*.55s + .7s)}
+.reg.in .tl3 li::before{transform:none}
+.tl3 li.me::before{background:var(--bord)}
+.reg.in .tl3 li.me::before{animation:pulso 2.2s ease-out 2.6s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(104,15,57,.5)}80%,100%{box-shadow:0 0 0 12px rgba(104,15,57,0)}}
+.tl3 b{display:block;font-size:1.25rem;font-weight:300;letter-spacing:-.03em;color:var(--bord)}
+.tl3 li.me b{font-weight:700}
+@media(prefers-reduced-motion:reduce){.tl3::before,.tl3 li::before{transform:none;transition:none}.reg.in .tl3 li.me::before{animation:none}}
+
+.entry .muni{display:flex;gap:1rem;align-items:flex-start;margin:1.6rem 0 0;padding:.9rem 1.1rem;background:rgba(104,15,57,.06);max-width:58rem;position:relative;opacity:0;transform:translateY(16px);transition:opacity .7s ease .3s,transform .8s cubic-bezier(.2,.8,.2,1) .3s}
+.entry .muni::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bord);transform:scaleY(0);transform-origin:top;transition:transform .6s ease .6s}
+.entry.in .muni{opacity:1;transform:none}.entry.in .muni::before{transform:none}
+.entry .muni p{font-size:.88rem;line-height:1.45;color:var(--ink);margin:0}
+.entry .muni b{color:var(--bord)}
+.entry .pin{flex:none;width:1.7rem;height:1.7rem;color:var(--bord)}
+.entry .pin svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.entry.in .pin{animation:rebote 2.6s ease-in-out 1.2s infinite}
+@keyframes rebote{0%,60%,100%{transform:none}75%{transform:translateY(-5px)}85%{transform:translateY(0)}92%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.entry .muni,.entry .of{opacity:1;transform:none;transition:none}.entry .muni::before{transform:none}.entry.in .pin,.entry .of svg *{animation:none!important}}
+.entry .ofis{display:flex;gap:clamp(1rem,3vw,2.4rem);margin:.9rem 0 .2rem}
+.entry .of{display:grid;justify-items:center;align-content:start;text-align:center;width:9.5rem;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.35s + .9s)}
+.entry.in .of{opacity:1;transform:none}
+.entry .of svg{width:3.6rem;height:auto;overflow:visible}
+.entry .of .tc,.entry .of .pa{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}
+.entry .of .vn,.entry .of .pu{fill:var(--cream);stroke:var(--blue);stroke-width:1.6;transition:fill .5s ease;transition-delay:calc(var(--k)*.35s + 1.4s)}
+.entry.in .of.on .vn,.entry.in .of.on .pu{fill:var(--yel)}
+.entry.in .of.on svg{filter:drop-shadow(0 0 0 rgba(242,239,187,0));animation:luz 3s ease-in-out calc(var(--k)*.35s + 2s) infinite}
+@keyframes luz{0%,100%{filter:drop-shadow(0 0 0 rgba(230,200,60,0))}50%{filter:drop-shadow(0 0 7px rgba(230,200,60,.75))}}
+.entry .of.off .tc,.entry .of.off .pa,.entry .of.off .vn,.entry .of.off .pu{stroke:var(--bord)}
+.entry .of.off .pu{fill:var(--bord)}
+.entry.in .of.off .vn{animation:parpadeo 3.2s steps(1) 2.4s infinite}
+@keyframes parpadeo{0%,100%{fill:var(--cream)}8%{fill:var(--yel)}12%{fill:var(--cream)}16%{fill:var(--yel)}20%{fill:var(--cream)}}
+.entry .of b{font-size:.85rem;color:var(--blue);margin-top:.35rem}
+.entry .of.off b{color:var(--bord)}
+.entry .of span{font-size:.72rem;color:var(--ink);line-height:1.2}
 </style>
 </head>
 <body>
@@ -458,17 +573,11 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <img class="hphoto" src="../../assets/inquilinos/merecer-la-ciudad.webp" alt="Casa en una esquina con un cartel de alquiler en la fachada">
 <div class="hshade"></div>
 <div class="hcopy">
-<h1>El acceso al alquiler queda <em>librado a las reglas del mercado inmobiliario</em> ante un Estado que abandona su <em>función reguladora</em>.</h1>
+<h1>Alquilar <em>pesa cada vez más</em>, en un mercado que el Estado <em>no regula</em>.</h1>
+<p class="hl">Casi 1 de cada 4 hogares de San Martín alquila, y cada vez le pesa más.</p>
 </div>
 <span class="hcue" aria-hidden="true">Bajá ↓</span>
-<span class="hcap">Imagen del proyecto «Merecer la ciudad», facilitada por Eugenia Alvarez Malagón.</span>
 </section>
-
-
-<div class="tick" aria-hidden="true"><div>
-<span>24% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>30% sin contrato escrito</span><span>46% paga el alquiler en efectivo</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado para pagarlo</span>
-<span>24% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>30% sin contrato escrito</span><span>46% paga el alquiler en efectivo</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado para pagarlo</span>
-</div></div>
 
 
 <section class="sec win" id="i1">
@@ -501,13 +610,40 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <span class="kick rv">Dónde viven</span>
 <h2 class="rv">Casi la mitad de los hogares inquilinos se concentra en cinco localidades.</h2>
 <p class="rv">Entre 2001 y 2022, el alquiler se extendió por San Martín. Elegí un año para ver qué porcentaje de los hogares alquilaba en cada zona.</p>
+<ol class="locs rv" style="--d:.25s" aria-label="Hogares inquilinos por localidad, Censo 2022"><li style="--w:100%;--k:0"><span><i class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>San Martín (localidad)</span><i></i><b data-c="5.391" data-d="500">5.391</b></li><li style="--w:88%;--k:1"><span><i class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Villa Ballester</span><i></i><b data-c="4.763" data-d="620">4.763</b></li><li style="--w:69%;--k:2"><span><i class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Ciudad Jardín El Libertador</span><i></i><b data-c="3.713" data-d="740">3.713</b></li><li style="--w:47%;--k:3"><span><i class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Villa Maipú</span><i></i><b data-c="2.530" data-d="860">2.530</b></li><li style="--w:42%;--k:4"><span><i class="hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Villa Gral. Eugenio Necochea</span><i></i><b data-c="2.238" data-d="980">2.238</b></li></ol>
+<p class="vs rv" style="--d:.3s">Las cinco suman 18.635 hogares: el 48% de los 38.613 hogares inquilinos del partido. Hogares inquilinos por localidad, Censo 2022 (<a class="ap" href="#f1">INDEC, 2023</a>).</p>
 </div>
 <figure class="hm rv" id="hm" style="--d:.2s">
 <div class="hm-st"><img src="../../assets/inquilinos/mapa-2001.jpg" alt="Mapa de San Martín con el porcentaje de hogares inquilinos por zona, Censo 2001" width="1024" height="960" loading="lazy"><img src="../../assets/inquilinos/mapa-2010.jpg" alt="Mapa de San Martín con el porcentaje de hogares inquilinos por zona, Censo 2010" width="1024" height="960" loading="lazy"><img src="../../assets/inquilinos/mapa-2022.jpg" alt="Mapa de San Martín con el porcentaje de hogares inquilinos por zona, Censo 2022" width="1024" height="960" loading="lazy" class="on"></div>
 <div class="hm-ctl" role="group" aria-label="Año del censo"><button type="button" data-y="2001">2001</button><button type="button" data-y="2010">2010</button><button type="button" class="on" data-y="2022">2022</button></div>
 <ul class="hm-leg" aria-label="Referencias del mapa"><li class="t">Porcentaje de hogares inquilinos</li><li><i style="background:#fdf9ec"></i>0 a 14</li><li><i style="background:#d2d6ef"></i>15 a 29</li><li><i style="background:#919ed4"></i>30 a 39</li><li><i style="background:#5368ad"></i>40 a 49</li><li><i style="background:#203b80"></i>50 o más</li><li class="g"><i class="o"></i>Barrios populares</li></ul>
-<p class="vs">Mapa: Viviane Martinelli, con base en INDEC, Censos 2001, 2010 y 2022. (<a class="ap" href="#f4">Martinelli, s. f.</a>)</p>
+<p class="vs">Mapa: Viviane Martinelli para Idear Ciudad, con base en INDEC, Censos 2001, 2010 y 2022. (<a class="ap" href="#f4">Martinelli para Idear Ciudad, s. f.</a>)</p>
 </figure>
+</div>
+</section>
+
+<section class="sec reg" id="reglas">
+<div class="wrap grid2">
+<div>
+<span class="kick rv">Las reglas</span>
+<h2 class="rv" style="--d:.1s">Desde 2023, el alquiler <em>quedó sin reglas</em> que protejan a quien alquila.</h2>
+<p class="rv" style="--d:.2s">El 29 de diciembre de 2023 entró en vigencia el DNU 70/2023, que derogó la Ley de Alquileres. Ya no hay plazo mínimo de contrato, ni índice de actualización, ni moneda obligatoria: todo se pacta entre las partes.</p>
+<p class="rv" style="--d:.25s">En tres años, los contratos se acortaron, los aumentos se volvieron más seguidos y creció la informalidad.</p>
+<ol class="tl3 rv" style="--d:.3s" aria-label="Línea de tiempo de las reglas del alquiler">
+<li style="--k:0"><b>2020</b><span>Ley de Alquileres: contratos de 3 años y ajuste anual</span></li>
+<li style="--k:1"><b>2023</b><span>El DNU 70/2023 la deroga</span></li>
+<li class="me" style="--k:2"><b>2026</b><span>Ley 27.831: desalojos más rápidos</span></li>
+</ol>
+<p class="rv" style="--d:.35s">En diciembre de 2026 se promulgó la <b>Ley 27.831, de Inviolabilidad de la Propiedad Privada</b>. Los desalojos por falta de pago o fin de contrato pasan a un juicio sumarísimo, con solo prueba documental y pericial, y el propietario puede pedir la desocupación inmediata.</p>
+<p class="rv" style="--d:.4s">La ley también obliga a intimar antes, con al menos diez días para pagar, y exige que intervengan organismos de protección cuando en la vivienda hay niños, personas con discapacidad o adultos mayores sin otro lugar donde ir.</p>
+</div>
+<div class="rv" style="--d:.2s">
+<div class="ct">Hogares inquilinos del AMBA, 2024 y 2026</div>
+<div class="pr"><span class="lb"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Contratos de tres años</span><div class="bb old" style="--w:30%"><small>2024</small><i></i><b data-c="30" data-s="%">30%</b></div><div class="bb new" style="--w:7%"><small>2026</small><i></i><b data-c="7" data-s="%">7%</b></div></div>
+<div class="pr"><span class="lb"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></i>Aumentos cada tres meses</span><div class="bb old" style="--w:23%"><small>2024</small><i></i><b data-c="23" data-s="%">23%</b></div><div class="bb new" style="--w:46%"><small>2026</small><i></i><b data-c="46" data-s="%">46%</b></div></div>
+<div class="chips"><div><i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9.5 14.2c0-1 .9-1.6 1.8-1.6s1.7.6 1.7 1.5c0 1.4-3.5 2.4-3.5 4h3.6"/></svg></i><b data-c="52" data-s="%" data-d="2700">52%</b><span>de los contratos dura dos años</span></div><div><i class="ci sin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/><path class="x" d="M4 20L20 4"/></svg></i><b data-c="30" data-s="%" data-d="2900">30%</b><span>no tiene contrato escrito (22% en 2025)</span></div><div><i class="ci cash" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg></i><b data-c="46" data-s="%" data-d="3100">46%</b><span>paga el alquiler en efectivo</span></div></div>
+<p class="vs">Fuentes: <a class="ap" href="#f2">Encuesta Inquilina 2026</a>; <a class="ap" href="#f5">Chequeado (2026)</a>; <a class="ap" href="#f6">Infobae (2026)</a>. Datos del AMBA.</p>
+</div>
 </div>
 </section>
 
@@ -515,6 +651,7 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div class="wrap">
 <span class="kick">San Martín · Diciembre de 2026</span>
 <h2>¿Cuánto cuesta entrar a alquilar?</h2>
+<p class="jump">Entre noviembre y diciembre de 2026, los precios de entrada subieron <b><span class="flecha" aria-hidden="true">↑</span>entre 8% y 15% en un mes</b>, con una inflación mensual cercana al 2%.</p>
 <div class="choices" role="group" aria-label="Tipo de vivienda">
 <button type="button" aria-pressed="false" data-total="1,3 a 1,85" data-month="$400.000 a $600.000">Monoambiente</button>
 <button type="button" aria-pressed="true" data-total="1,8 a 2,4" data-month="$580.000 a $850.000">2 ambientes</button>
@@ -526,8 +663,13 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <p>Incluye el primer mes, el depósito, los honorarios y la garantía.</p></div>
 <div><h3>Alquiler mensual</h3><p class="monthly">$580.000 a $850.000</p><p>Sin expensas. El primer mes ya está incluido en el total para firmar.</p></div>
 </div>
-<p class="vs">Estimaciones a partir de avisos publicados en San Martín. <a class="ap" href="#f3">Informe de acceso a la vivienda en alquiler, noviembre y diciembre de 2026</a>.</p>
-<div class="local-contact"><span>Más información sobre alquileres en San Martín</span><a class="ig" href="https://www.instagram.com/inquilinossm/" target="_blank" rel="noopener" aria-label="Instagram de Inquilinos SM (se abre en una pestaña nueva)">Inquilinos SM <i aria-hidden="true">↗</i></a></div>
+<p class="vs">Estimaciones de <b>Inquilinos SM</b> a partir de avisos publicados en San Martín. <a class="ap" href="#f3">Informe de acceso a la vivienda en alquiler, noviembre y diciembre de 2026</a>.</p>
+<div class="muni">
+<i class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i>
+<div><p>Pocos municipios bonaerenses tienen políticas específicas para quienes alquilan. Berazategui tiene una Oficina de Control Inmobiliario que asesora gratis desde 2014 y La Plata, una Subsecretaría de Atención a Inquilinos desde 2024. En San Martín no hay ningún programa municipal activo.</p>
+<div class="ofis" aria-hidden="true"><div class="of on" style="--k:0"><svg viewBox="0 0 64 56" aria-hidden="true"><path class="tc" d="M6 22 32 6l26 16"/><rect class="pa" x="11" y="22" width="42" height="30"/><rect class="vn" x="16" y="28" width="9" height="8"/><rect class="vn" x="39" y="28" width="9" height="8"/><rect class="pu" x="27" y="34" width="10" height="18"/></svg><b>Berazategui</b><span>oficina desde 2014</span></div><div class="of on" style="--k:1"><svg viewBox="0 0 64 56" aria-hidden="true"><path class="tc" d="M6 22 32 6l26 16"/><rect class="pa" x="11" y="22" width="42" height="30"/><rect class="vn" x="16" y="28" width="9" height="8"/><rect class="vn" x="39" y="28" width="9" height="8"/><rect class="pu" x="27" y="34" width="10" height="18"/></svg><b>La Plata</b><span>subsecretaría desde 2024</span></div><div class="of off" style="--k:2"><svg viewBox="0 0 64 56" aria-hidden="true"><path class="tc" d="M6 22 32 6l26 16"/><rect class="pa" x="11" y="22" width="42" height="30"/><rect class="vn" x="16" y="28" width="9" height="8"/><rect class="vn" x="39" y="28" width="9" height="8"/><rect class="pu" x="27" y="34" width="10" height="18"/></svg><b>San Martín</b><span>sin oficina</span></div></div></div>
+</div>
+<div class="local-contact"><span>Más información sobre alquileres en San Martín</span><a class="ig" href="https://www.instagram.com/inquilinossm/" target="_blank" rel="noopener" aria-label="Instagram de Inquilinos SM (se abre en una pestaña nueva)"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Seguí a Inquilinos SM <i aria-hidden="true">↗</i></a></div>
 </div>
 </section>
 <section class="sec ing" id="i3">
@@ -556,8 +698,12 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <ol>
 <li id="f1">Instituto Nacional de Estadística y Censos. (2023). <i>Censo Nacional de Población, Hogares y Viviendas 2022</i>. Según el documento «Cifras de la inquilinización de San Martín» de Idear Ciudad. <a href="https://censo.gob.ar/" target="_blank" rel="noopener">https://censo.gob.ar/</a></li>
 <li id="f2">ACIJ, CELS, CEUR-CONICET, EIDAES-UNSAM e IEALC-UBA. (2026). <i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres</i>. Datos del AMBA.</li>
-<li id="f3"><i>Informe Acceso a la Vivienda en Alquiler, General San Martín</i> (2026, noviembre-diciembre). Más de 650 publicaciones activas en Zonaprop, Argenprop y MercadoLibre; compara precios publicados de noviembre y diciembre de 2026.</li>
-<li id="f4">Martinelli, V. (s. f.). <i>Proceso de inquilinización de San Martín, Buenos Aires, 2001-2010-2022</i> [Mapa]. Elaborado con base en INDEC, Censos Nacionales de Población, Hogares y Viviendas 2001, 2010 y 2022.</li>
+<li id="f3">Inquilinos SM. (2026). <i>Informe Acceso a la Vivienda en Alquiler, General San Martín</i> (2026, noviembre-diciembre). Más de 650 publicaciones activas en Zonaprop, Argenprop y MercadoLibre; compara precios publicados de noviembre y diciembre de 2026.</li>
+<li id="f4">Martinelli, V., para Idear Ciudad. (s. f.). <i>Proceso de inquilinización de San Martín, Buenos Aires, 2001-2010-2022</i> [Mapa]. Elaborado con base en INDEC, Censos Nacionales de Población, Hogares y Viviendas 2001, 2010 y 2022.</li>
+<li id="f5">Chequeado. (2026). <i>Alquileres en Argentina: qué pasó con los precios y la oferta después de la derogación de la ley</i>. <a href="https://chequeado.com/nota/alquileres-en-argentina-que-paso-con-los-precios-y-la-oferta-despues-de-la-derogacion-de-la-ley/" target="_blank" rel="noopener">https://chequeado.com/nota/alquileres-en-argentina-que-paso-con-los-precios-y-la-oferta-despues-de-la-derogacion-de-la-ley/</a></li>
+<li id="f6">Infobae. (2026, 14 de diciembre). <i>Cambios en los desalojos: qué tienen que saber propietarios e inquilinos sobre la nueva ley de la Propiedad Privada</i>. <a href="https://www.infobae.com/economia/2026/12/14/cambios-en-los-desalojos-que-tienen-que-saber-propietarios-e-inquilinos-sobre-la-nueva-ley-de-la-propiedad-privada/" target="_blank" rel="noopener">https://www.infobae.com/economia/2026/12/14/cambios-en-los-desalojos-que-tienen-que-saber-propietarios-e-inquilinos-sobre-la-nueva-ley-de-la-propiedad-privada/</a></li>
+<li id="f7">Municipalidad de Berazategui. (s. f.). <i>Oficina municipal de Control Inmobiliario</i> y <i>Berazategui trabaja en la mediación y arbitraje voluntario para conflictos en alquileres</i>. <a href="https://berazategui.gob.ar/noticias/oficina-municipal-de-control-inmobiliario/" target="_blank" rel="noopener">https://berazategui.gob.ar/noticias/oficina-municipal-de-control-inmobiliario/</a> y <a href="https://berazategui.gob.ar/noticias/berazategui-trabaja-en-la-mediacion-y-arbitraje-voluntario-para-conflictos-en-alquileres/" target="_blank" rel="noopener">https://berazategui.gob.ar/noticias/berazategui-trabaja-en-la-mediacion-y-arbitraje-voluntario-para-conflictos-en-alquileres/</a></li>
+<li id="f8">Info Platense. (2024, 8 de agosto). <i>El municipio creó un área especial para brindar atención personalizada a inquilinos e inquilinas en la ciudad</i>. <a href="https://www.infoplatense.com.ar/nota/2024-8-8-17-18-0-el-municipio-creo-un-area-especial-para-brindar-atencion-personalizada-a-inquilinos-e-inquilinas-en-la-ciudad" target="_blank" rel="noopener">https://www.infoplatense.com.ar/nota/2024-8-8-17-18-0-el-municipio-creo-un-area-especial-para-brindar-atencion-personalizada-a-inquilinos-e-inquilinas-en-la-ciudad</a></li>
 </ol>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
@@ -610,6 +756,14 @@ function selectYear(year){
 years.forEach(button=>button.addEventListener('click',()=>selectYear(button.dataset.y)));
 selectYear('2022');
 })();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+[].forEach.call(document.querySelectorAll('.sec'),function(sec){var els=[].slice.call(sec.querySelectorAll('[data-c]'));if(!els.length)return;
+els.forEach(function(e){e.textContent='0'+(e.dataset.s||'')});
+var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();
+els.forEach(function(e,i){var raw=e.dataset.c,th=raw.indexOf('.')>-1,v=parseFloat(raw.replace(/\./g,'')),s=e.dataset.s||'',d=+(e.dataset.d||(500+i*300));
+setTimeout(function(){var t0=null;(function f(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/1200,1),q=Math.round(v*(1-Math.pow(1-k,3)));var x=String(q);if(th)x=x.replace(/\B(?=(\d{3})+(?!\d))/g,'.');e.textContent=(k<1?x:raw)+s;if(k<1)requestAnimationFrame(f)})(performance.now())},d)})},{threshold:.3});o.observe(sec)})})();
 </script>
 </body>
 </html>
