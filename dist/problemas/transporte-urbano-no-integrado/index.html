@@ -223,19 +223,6 @@
 #i2 h2{font-size:clamp(2rem,min(3.6vw,6.4vh),3.4rem)}
 .vfx{margin-top:1.6rem}
 .cierre .circulo{max-width:44ch;margin:clamp(1.6rem,4vh,2.6rem) 0 0;padding-top:1.4rem;border-top:1px solid rgba(253,249,236,.35);font-size:clamp(1.3rem,2.4vw,2.2rem);line-height:1.2;letter-spacing:-.03em;color:var(--hi)}
-.cola670.dib{left:0;right:0;width:auto;bottom:3%;top:auto;height:56%;overflow:visible;z-index:2}
-.cola670.dib .pp{position:absolute;bottom:0;height:100%;transform:translateX(-140vw);will-change:transform}
-.cola670.dib .pp svg{height:100%;width:auto;display:block;overflow:visible}
-.cola670.dib .pp.va{animation:llega var(--t) cubic-bezier(.3,.1,.3,1) forwards}
-.cola670.dib .pp.va svg{animation:paso .42s ease-in-out var(--rep)}
-@keyframes llega{to{transform:translateX(0)}}
-@keyframes paso{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
-.cola670.dib .pp.quieta svg{animation:respira 3.4s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012) rotate(.6deg)}}
-.cola670.dib .pp .cel{animation:brillo 2.2s ease-in-out infinite}
-@keyframes brillo{0%,100%{opacity:.5}50%{opacity:1}}
-@media(max-width:760px){.cola670.dib{height:52%}}
-@media(prefers-reduced-motion:reduce){.cola670.dib .pp{transform:none!important;animation:none!important}.cola670.dib .pp svg{animation:none!important}}
 </style>
 </head>
 <body class="e-ciu">
@@ -363,9 +350,9 @@
 <h2 class="rv">Sin tren cerca, <em>el colectivo es la opción</em>.</h2>
 <p class="rv" style="--d:.15s">La 670, la única línea municipal, tiene cuatro ramales y une la estación San Martín con Loma Hermosa y Libertador. Es, junto con las líneas que van por la Ruta 8, la que más pasajeros lleva en el partido (<a class="ap" href="#f10">UNSAM, 2019</a>).</p>
 </div>
-<div class="escena" id="escena670" role="img" aria-label="Ilustración: un colectivo de la línea 670 en la parada y una fila de personas que se hace cada vez más larga: mujeres con hijos, abuelos, adolescentes y trabajadores">
+<div class="escena" id="escena670" role="img" aria-label="Ilustración: una fila larga de personas avanza y sube a un colectivo de la línea 670">
 <div class="vereda"></div>
-<div class="cola670 dib" id="fila670"></div>
+<div class="cola670" id="fila670"><div class="tira670"><img src="../../assets/transporte-fila.webp" alt=""></div></div>
 <img class="bus" src="../../assets/transporte-670.webp" alt="" loading="lazy">
 </div>
 
@@ -416,48 +403,9 @@
 function hi(b){lis.forEach(function(l){l.classList.toggle('dim',b&&l.dataset.b!==b)});[].forEach.call(sec.querySelectorAll('.dz,.lb'),function(z){z.classList.toggle('dim',b&&z.dataset.b!==b)})}
 lis.forEach(function(l){l.addEventListener('mouseenter',function(){hi(l.dataset.b)});l.addEventListener('mouseleave',function(){hi(null)})});
 [].forEach.call(sec.querySelectorAll('.dz'),function(z){z.addEventListener('mouseenter',function(){hi(z.dataset.b)});z.addEventListener('mouseleave',function(){hi(null)})})})();</script>
-<script>(function(){var esc=document.getElementById('escena670'),fila=document.getElementById('fila670');if(!esc||!fila)return;
-var C=['#2a4b9b','#680f39','#7482c0','#e75999','#346c54','#5766a6'],SK=['#e2b48f','#c38f6a','#8a5a3d','#d7a27c'],HR=['#2b2320','#4a3324','#6b4a33'],GR='#cfc9c0';
-function pick(a,i){return a[i%a.length]}
-function adulto(o){var s='',sk=o.sk,h=o.h||HR[0],c=o.c,c2=o.c2||'#2b2a3a';
- s+='<path d="M22 100 L20 156 h7 l3-50 3 50 h7 L38 100Z" fill="'+c2+'"/>';
- if(o.falda)s+='<path d="M19 96 L15 128 H45 L41 96Z" fill="'+o.falda+'"/>';
- s+='<path d="M18 52 Q30 46 42 52 L44 100 H16Z" fill="'+c+'"/>';
- s+='<path d="M18 56 L12 92" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/><path d="M42 56 L47 90" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>';
- s+='<circle cx="30" cy="36" r="11" fill="'+sk+'"/>';
- if(o.pelo==='largo')s+='<path d="M18 36 Q18 22 30 22 Q42 22 42 36 L43 54 Q40 46 39 36 Q30 30 21 36 Q20 46 17 54Z" fill="'+h+'"/>';
- else if(o.pelo==='rodete')s+='<path d="M19 34 Q20 23 30 23 Q40 23 41 34 Q30 28 19 34Z" fill="'+h+'"/><circle cx="30" cy="21" r="5" fill="'+h+'"/>';
- else if(o.pelo!=='no')s+='<path d="M19 33 Q20 23 30 23 Q40 23 41 33 Q30 27 19 33Z" fill="'+h+'"/>';
- if(o.casco)s+='<path d="M17 33 Q17 19 30 19 Q43 19 43 33 Z" fill="#f2c94c"/><rect x="15" y="31" width="30" height="4" rx="2" fill="#e0b23a"/>';
- if(o.gorra)s+='<path d="M19 32 Q20 22 30 22 Q40 22 41 32Z" fill="'+o.gorra+'"/><path d="M38 31 h10 v3 h-10z" fill="'+o.gorra+'"/>';
- if(o.chaleco)s+='<path d="M19 54 L26 52 L27 100 H18Z M41 54 L34 52 L33 100 H42Z" fill="#f2994a" opacity=".95"/><path d="M19 80 H41" stroke="#f2efbb" stroke-width="3"/>';
- if(o.mochila)s+='<rect x="8" y="56" width="12" height="30" rx="4" fill="'+o.mochila+'"/>';
- if(o.bolso)s+='<rect x="44" y="86" width="13" height="14" rx="2" fill="'+o.bolso+'"/><path d="M47 86 Q50 80 54 86" stroke="'+o.bolso+'" stroke-width="2" fill="none"/>';
- if(o.baston)s+='<path d="M48 90 L52 156" stroke="#5a3b28" stroke-width="3" stroke-linecap="round"/><path d="M48 90 q-1-6 5-6" stroke="#5a3b28" stroke-width="3" fill="none"/>';
- if(o.cel)s+='<rect class="cel" x="40" y="58" width="7" height="11" rx="1.5" fill="#f2efbb"/>';
- if(o.bebe)s+='<ellipse cx="38" cy="66" rx="10" ry="12" fill="'+o.bebe+'"/><circle cx="40" cy="54" r="6.5" fill="'+o.sk2+'"/>';
- return s}
-function nene(x,o){return '<g transform="translate('+x+' 70)"><path d="M10 52 L9 86 h5 l2-24 2 24 h5 L22 52Z" fill="#2b2a3a"/><path d="M8 30 Q16 26 24 30 L25 54 H7Z" fill="'+o.c+'"/><circle cx="16" cy="20" r="8" fill="'+o.sk+'"/><path d="M8 18 Q9 10 16 10 Q23 10 24 18 Q16 14 8 18Z" fill="'+o.h+'"/><path d="M24 34 L30 18" stroke="'+o.c+'" stroke-width="5" stroke-linecap="round"/></g>'}
-var tipos=[
- function(i){return {w:92,svg:adulto({sk:pick(SK,i),c:C[3],falda:C[1],pelo:'largo',h:pick(HR,i+1),bolso:C[2]})+nene(44,{c:C[0],sk:pick(SK,i),h:pick(HR,i)})}},
- function(i){return {w:62,svg:adulto({sk:pick(SK,i+1),c:C[2],c2:'#4a4a5a',h:GR,pelo:'corto',gorra:'#5a3b28',baston:1})}},
- function(i){return {w:58,svg:adulto({sk:pick(SK,i+2),c:C[4],h:pick(HR,i),pelo:'corto',mochila:C[3],cel:1})}},
- function(i){return {w:62,svg:adulto({sk:pick(SK,i),c:C[0],c2:'#3a3a4a',pelo:'no',casco:1,chaleco:1,bolso:'#5a3b28'})}},
- function(i){return {w:62,svg:adulto({sk:pick(SK,i+3),c:C[1],falda:C[0],pelo:'rodete',h:pick(HR,i+2),bebe:C[3],sk2:pick(SK,i+1)})}},
- function(i){return {w:60,svg:adulto({sk:pick(SK,i+1),c:C[5],falda:C[2],h:GR,pelo:'rodete',bolso:C[4]})}},
- function(i){return {w:58,svg:adulto({sk:pick(SK,i),c:C[1],h:pick(HR,i+1),pelo:'corto',gorra:C[0],mochila:C[2]})}},
- function(i){return {w:58,svg:adulto({sk:pick(SK,i+2),c:C[3],h:pick(HR,i),pelo:'largo',cel:1})}},
- function(i){return {w:62,svg:adulto({sk:pick(SK,i+3),c:C[4],c2:'#3a3a4a',pelo:'no',casco:1,bolso:C[1]})}},
- function(i){return {w:94,svg:adulto({sk:pick(SK,i+1),c:C[2],falda:C[3],pelo:'largo',h:pick(HR,i)})+nene(46,{c:C[1],sk:pick(SK,i+1),h:pick(HR,i+2)})}}
-];
-var N=26,started=false,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function arma(){if(started)return;started=true;var W=esc.clientWidth,H=fila.clientHeight,sc=H/160,bus=esc.querySelector('.bus'),x=W-bus.offsetWidth*0.97,gap=6*sc;
- for(var i=0;i<N;i++){var tp=tipos[i%tipos.length](i),w=tp.w*sc;x-=w+gap;var d=document.createElement('div');d.className='pp';d.style.left=x+'px';
-  d.innerHTML='<svg viewBox="0 0 '+tp.w+' 160">'+tp.svg+'</svg>';fila.appendChild(d);
-  (function(d,i,x,w){var dist=x+w+W*.4,t=Math.max(1.6,dist/260);d.style.setProperty('--t',t+'s');d.style.setProperty('--rep',Math.round(t/.42));
-   if(RM){d.style.transform='none';return}
-   setTimeout(function(){d.classList.add('va');setTimeout(function(){d.classList.add('quieta');d.style.transform='translateX(0)';d.classList.remove('va')},t*1000)},800+i*1100)})(d,i,x,w)}}
-if(!('IntersectionObserver' in window)){arma();return}
-var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(arma,400)}},{threshold:.35});o.observe(esc)})();</script>
+<script>(function(){var esc=document.getElementById('escena670');if(!esc)return;var f=document.getElementById('fila670'),b=esc.querySelector('.bus');
+function lay(){var er=esc.getBoundingClientRect(),br=b.getBoundingClientRect();if(!br.width)return;var door=br.left-er.left+br.width*.06,h=br.height*.66,bot=br.bottom-er.top-br.height*.02;
+ f.style.width=door+'px';f.style.height=h+'px';f.style.top=(bot-h)+'px'}
+if(b.complete)lay();b.addEventListener('load',lay);addEventListener('resize',lay);setTimeout(lay,1500)})();</script>
 </body>
 </html>
