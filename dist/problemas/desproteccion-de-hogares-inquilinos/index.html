@@ -68,6 +68,7 @@ h1,h2,h3,p{margin:0}
 .in .wg i.p{background:var(--pink);opacity:.7;transition-delay:calc(var(--k)*28ms + .3s)}
 .fnote{margin-top:.8rem;font-size:.8rem;display:flex;gap:1.4rem;flex-wrap:wrap}
 .fnote span::before{content:"";display:inline-block;width:.7rem;height:.9rem;margin-right:.45rem;vertical-align:-.1rem;background:#1d3470;border-radius:2px}
+.fnote span::before{background:#2a4b9b}
 .fnote span.y::before{background:var(--yel)}
 
 /* comparación */
@@ -348,7 +349,6 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .bld .fl.pt .fb{fill:var(--yel);stroke:var(--yel);transition:fill .8s ease 1.4s}
 .bld .fl.pt .wn{fill:var(--blue);opacity:.9}
 .bld .fl:not(.pt) .fb{fill:none}
-.in .bld .fl.pt{animation:pulse 3.4s ease-in-out 2.4s infinite;transform-origin:50% 50%;transform-box:fill-box}
 .win .grid2>div:last-child{min-width:0}
 .fnote{margin-top:.9rem}
 .bars.sm{gap:.45rem;margin-top:clamp(.9rem,2.4vh,1.6rem)}
@@ -544,6 +544,30 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .entry .of b{font-size:.85rem;color:var(--blue);margin-top:.35rem}
 .entry .of.off b{color:var(--bord)}
 .entry .of span{font-size:.72rem;color:var(--ink);line-height:1.2}
+
+/* fachada en foto: atardecer y luz cálida en el piso inquilino */
+.bld.foto{position:relative;width:min(100%,30rem);aspect-ratio:1920/1515;margin:0 auto;overflow:hidden;max-height:none;border-radius:3px}
+.bld.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bld.foto .f-base{transition:filter 1.4s ease .3s}
+.in .bld.foto .f-base{filter:brightness(.94)}
+.bld.foto .f-tarde{position:absolute;inset:0;background:linear-gradient(180deg,#3d4f86 0%,#4a5c92 55%,#5a5f8a 100%);mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease .3s;pointer-events:none}
+.in .bld.foto .f-tarde{opacity:.12}
+.bld.foto .f-luz{position:absolute;left:0;top:24.1%;width:100%;height:25.9%;object-fit:fill;opacity:0;pointer-events:none}
+.in .bld.foto .f-luz{animation:luzOn .5s steps(1,end) 1.9s forwards,titila 7s ease-in-out 2.6s infinite}
+.in .bld.foto .f-luz.b{animation:luzOn .5s steps(1,end) 2.3s forwards,titila2 4.3s linear 2.9s infinite}
+@keyframes luzOn{0%{opacity:0}20%{opacity:.9}35%{opacity:.15}55%{opacity:1}70%{opacity:.4}100%{opacity:1}}
+@keyframes titila{0%,100%{opacity:1}46%{opacity:.88}50%{opacity:1}78%{opacity:.93}}
+@keyframes titila2{0%,58%,64%,100%{opacity:1}60%{opacity:.25}62%{opacity:.85}63%{opacity:.35}86%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.bld.foto .f-base,.bld.foto .f-tarde{transition:none}.in .bld.foto .f-luz,.in .bld.foto .f-luz.b{animation:none;opacity:1}}
+.bld.foto .f-trazo{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;overflow:visible;pointer-events:none;fill:none;stroke:#e75999;stroke-linecap:round;stroke-linejoin:round}
+.bld.foto .f-trazo .borde{stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1}
+.in .bld.foto .f-trazo .borde{animation:traza 1.8s cubic-bezier(.6,.1,.3,1) 2.8s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.in .bld.foto .f-trazo .borde{animation:none;stroke-dashoffset:0}}
+.win p.bt{max-width:none;margin:clamp(1.2rem,3vh,2rem) 0 0;font-size:.85rem;font-weight:700;color:var(--cream)}
+.bt+.bars.sm{margin-top:.6rem}
+.bars.sm .r .t{background-image:linear-gradient(90deg,transparent calc(25% - 1px),rgba(253,249,236,.28) calc(25% - 1px),rgba(253,249,236,.28) 25%,transparent 25%,transparent calc(50% - 1px),rgba(253,249,236,.28) calc(50% - 1px),rgba(253,249,236,.28) 50%,transparent 50%,transparent calc(75% - 1px),rgba(253,249,236,.28) calc(75% - 1px),rgba(253,249,236,.28) 75%,transparent 75%)}
+@media(max-width:900px){.bars.sm .r{grid-template-columns:1fr 3.6rem}.bars.sm .t{width:100%}}
 </style>
 </head>
 <body>
@@ -585,20 +609,21 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div>
 <span class="kick rv">Cuántos son</span>
 <h2 class="rv" style="--d:.1s">En San Martín alquilan <em>casi 39 mil</em> hogares.</h2>
-<p class="rv" style="--d:.2s">Un hogar inquilino es el que alquila la vivienda en la que vive. Son 38.613 sobre 161.480 hogares: casi <b>1 de cada 4</b>, bastante más que el 13,2% del conurbano.</p>
+<p class="rv" style="--d:.2s">Un hogar inquilino es el que alquila la vivienda en la que vive. Son 38.613 sobre 161.480 hogares, bastante más que el 13,2% del conurbano.</p>
 <div class="num fig rv" style="--d:.3s">24%</div>
 <p class="rv" style="--d:.35s">de los hogares alquila su vivienda.</p>
 <p class="vs rv" style="--d:.4s">Fuente: Censo 2022 (<a class="ap" href="https://censo.gob.ar/" target="_blank" rel="noopener">INDEC, 2023</a>).</p>
 </div>
 <div class="rv" style="--d:.2s">
-<div class="bld" id="bld" role="img" aria-label="Un edificio de cuatro pisos con un piso pintado: casi 1 de cada 4 hogares de San Martín alquila"><svg viewBox="0 0 340 384" aria-hidden="true"><g class="fl pt" style="--k:3"><rect class="fb" x="20" y="60" width="300" height="68" rx="3"/><rect class="wn" x="40" y="75" width="50" height="38" rx="2"/><rect class="wn" x="110" y="75" width="50" height="38" rx="2"/><rect class="wn" x="180" y="75" width="50" height="38" rx="2"/><rect class="wn" x="250" y="75" width="50" height="38" rx="2"/></g><g class="fl" style="--k:2"><rect class="fb" x="20" y="138" width="300" height="68" rx="3"/><rect class="wn" x="40" y="153" width="50" height="38" rx="2"/><rect class="wn" x="110" y="153" width="50" height="38" rx="2"/><rect class="wn" x="180" y="153" width="50" height="38" rx="2"/><rect class="wn" x="250" y="153" width="50" height="38" rx="2"/></g><g class="fl" style="--k:1"><rect class="fb" x="20" y="216" width="300" height="68" rx="3"/><rect class="wn" x="40" y="231" width="50" height="38" rx="2"/><rect class="wn" x="110" y="231" width="50" height="38" rx="2"/><rect class="wn" x="180" y="231" width="50" height="38" rx="2"/><rect class="wn" x="250" y="231" width="50" height="38" rx="2"/></g><g class="fl" style="--k:0"><rect class="fb" x="20" y="294" width="300" height="68" rx="3"/><rect class="wn" x="40" y="309" width="50" height="38" rx="2"/><rect class="wn" x="110" y="309" width="50" height="38" rx="2"/><rect class="wn" x="180" y="309" width="50" height="38" rx="2"/><rect class="wn" x="250" y="309" width="50" height="38" rx="2"/></g><path class="gr" d="M0 372h340"/></svg></div>
-<div class="fnote"><span class="y">El piso pintado: casi 1 de cada 4 hogares alquila</span><span>Resto de los hogares</span></div>
-<div class="bars sm" role="list">
-<div class="r me" role="listitem"><span>San Martín</span><div class="t"><i style="--w:64.9%"></i></div><b>24%</b></div>
-<div class="r" role="listitem"><span>Ciudad de Buenos Aires</span><div class="t"><i style="--w:100%"></i></div><b>36,8%</b></div>
-<div class="r" role="listitem"><span>Región Metropolitana</span><div class="t"><i style="--w:53%"></i></div><b>19,5%</b></div>
-<div class="r" role="listitem"><span>Argentina</span><div class="t"><i style="--w:47.3%"></i></div><b>17,4%</b></div>
-<div class="r" role="listitem"><span>Conurbano (24 partidos)</span><div class="t"><i style="--w:35.9%"></i></div><b>13,2%</b></div>
+<div class="bld foto" id="bld" role="img" aria-label="Fachada de un edificio de departamentos de cuatro pisos, con las luces de un piso encendidas: casi 1 de cada 4 hogares de San Martín alquila"><img class="f-base" src="../../assets/inquilinos/fachada-riso.jpg" alt="" loading="lazy"><span class="f-tarde" aria-hidden="true"></span><img class="f-luz" src="../../assets/inquilinos/luz-a.png" alt="" loading="lazy"><img class="f-luz b" src="../../assets/inquilinos/luz-b.png" alt="" loading="lazy"><svg class="f-trazo" viewBox="0 0 1920 1515" preserveAspectRatio="none" aria-hidden="true"><path class="borde" pathLength="1" d="M28 368 L183 366 L339 371 L494 367 L649 366 L805 371 L960 378 L1115 376 L1271 376 L1426 368 L1581 373 L1737 369 L1892 367 L1886 467 L1888 562 L1898 657 L1897 752 L1737 756 L1581 756 L1426 748 L1271 749 L1115 754 L960 755 L805 757 L649 757 L494 746 L339 753 L183 754 L28 752 L23 657 L28 562 L22 467 L34 372 L88 368"/></svg></div>
+<div class="fnote"><span class="y">Un piso de cuatro con la luz encendida: casi 1 de cada 4 hogares alquila</span></div>
+<p class="bt">Hogares que alquilan su vivienda (Censo 2022). Cada línea marca 10%.</p>
+<div class="bars sm" role="list" aria-label="Hogares que alquilan su vivienda, Censo 2022, en escala de 0 a 40%">
+<div class="r me" role="listitem"><span>San Martín</span><div class="t"><i style="--w:60.0%"></i></div><b>24%</b></div>
+<div class="r" role="listitem"><span>Ciudad de Buenos Aires</span><div class="t"><i style="--w:92.0%"></i></div><b>36,8%</b></div>
+<div class="r" role="listitem"><span>Región Metropolitana</span><div class="t"><i style="--w:48.8%"></i></div><b>19,5%</b></div>
+<div class="r" role="listitem"><span>Argentina</span><div class="t"><i style="--w:43.5%"></i></div><b>17,4%</b></div>
+<div class="r" role="listitem"><span>Conurbano (24 partidos)</span><div class="t"><i style="--w:33.0%"></i></div><b>13,2%</b></div>
 </div>
 </div>
 </div>
