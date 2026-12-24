@@ -107,13 +107,13 @@
 @media(max-width:900px){.gal{grid-template-columns:1fr}}
 
 /* reserva: cuadrados, fotos, corte, lista de pasos y causas */
-.pg-ver .m2r{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 5.2rem;gap:1rem;align-items:center;margin:.55rem 0}
-.pg-ver .m2r>span{font-size:.9rem;line-height:1.2}
-.pg-ver .m2r>b{font-weight:300;font-size:clamp(1.3rem,2.4vw,2.2rem);color:var(--num);white-space:nowrap}
-.pg-ver .m2{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem}
-.pg-ver .m2 i{aspect-ratio:1;border:1px solid var(--bar);background:linear-gradient(90deg,var(--c,var(--yel)) var(--f),transparent var(--f))}
-.pg-ver .m2r.res{--c:#8fd0ab}.pg-ver .m2r.oms{--c:var(--pink)}
-.pg-ver .apie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin:1.8rem 0 .4rem;border-top:2px solid var(--fg);padding-top:1rem}
+.verde .m2r{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 5.2rem;gap:1rem;align-items:center;margin:.55rem 0}
+.verde .m2r>span{font-size:.9rem;line-height:1.2}
+.verde .m2r>b{font-weight:300;font-size:clamp(1.3rem,2.4vw,2.2rem);color:var(--num);white-space:nowrap}
+.verde .m2{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem}
+.verde .m2 i{aspect-ratio:1;border:1px solid var(--bar);background:linear-gradient(90deg,var(--c,var(--yel)) var(--f),transparent var(--f))}
+.verde .m2r.res{--c:#8fd0ab}.verde .m2r.oms{--c:var(--pink)}
+.verde .apie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin:1.8rem 0 .4rem;border-top:2px solid var(--fg);padding-top:1rem}
 .pg-ver .top2{align-items:center}
 .pg-ver #i2 .md svg{height:min(44vh,24rem)}
 .pg-ver .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.8rem}
@@ -144,9 +144,9 @@
 .pg-ver .causas .res{border-left:2px solid var(--yel);display:flex;align-items:center;padding-left:2rem;margin:2.2rem 0}
 .pg-ver .causas strong{font-weight:300;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.05;letter-spacing:-.04em;color:var(--yel)}
 @media(max-width:900px){
-.pg-ver .m2r{grid-template-columns:1fr auto;gap:.3rem .8rem}
-.pg-ver .m2r .m2{grid-column:1/-1;grid-row:2;gap:.2rem}
-.pg-ver .apie{grid-template-columns:1fr}
+.verde .m2r{grid-template-columns:1fr auto;gap:.3rem .8rem}
+.verde .m2r .m2{grid-column:1/-1;grid-row:2;gap:.2rem}
+.verde .apie{grid-template-columns:1fr}
 .pg-ver .corte{grid-template-columns:1fr;min-height:0}
 .pg-ver .corte li{height:auto!important}
 .pg-ver .causas{grid-template-columns:1fr}
@@ -164,7 +164,7 @@
 .pg-ver #i2 .mdl .k3{background:var(--lila)}
 .pg-ver #i2 .mdl .k4{background:rgba(73,72,72,.45)}
 .pg-ver #i2 .mdl .l.d{border-color:var(--blue);background:var(--blue)}
-.pg-ver .apie .ppl{margin-top:.8rem}
+.verde .apie .ppl{margin-top:.8rem}
 
 /* comparadores con botones (.dyn): dos paneles en el mismo lugar */
 .dyn{transition:background .6s,color .6s}
@@ -258,3 +258,97 @@
 /* cinta de residuos en rosa */
 .pg-res .tick{color:var(--pink)}
 .pg-res .tick span::after{background:var(--yel)}
+
+/* espacios verdes, ahora en inundaciones y calor: sobre fondo verde */
+.verde.th-acc .m2r.res{--c:#a9dfc0}
+.fband.hum::after{display:none}
+.pg-ver .fotos{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.pg-ver .fotos{grid-template-columns:1fr 1fr}}
+
+/* ecosistemas: las cuatro partes de un área protegida */
+.cuatro,.hitos{list-style:none;margin:0;padding:0}
+.cuatro li{border-top:2px solid var(--fg);opacity:.22;transition:opacity .7s ease;transition-delay:calc(var(--k)*.55s + .5s)}
+.in .cuatro li{opacity:1}
+.cuatro a{display:block;padding:.9rem 0 1.2rem;color:inherit;text-decoration:none}
+.cuatro b{display:block;font-weight:300;font-size:clamp(1.5rem,min(2.7vw,4.6vh),2.5rem);line-height:1.06;letter-spacing:-.035em;color:var(--hi)}
+.cuatro span{display:block;margin-top:.4rem;font-size:clamp(.95rem,2.1vh,1.1rem);line-height:1.35}
+.cuatro a:hover b,.cuatro a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+/* lo que se daña */
+.hitos li{display:grid;grid-template-columns:clamp(5.2rem,9vw,8.2rem) 1fr;gap:1rem;align-items:baseline;border-top:2px solid var(--fg);padding:1.1rem 0 1.6rem;opacity:0;transform:translateX(28px);transition:opacity .5s,transform .6s;transition-delay:calc(var(--k)*.25s + .3s)}
+.in .hitos li{opacity:1;transform:none}
+.hitos b{font-weight:300;font-size:clamp(2rem,min(3.6vw,6vh),3.2rem);line-height:1;letter-spacing:-.05em;color:var(--hi)}
+.hitos span{font-size:clamp(1.05rem,min(1.6vw,2.8vh),1.4rem);line-height:1.3}
+/* el vecino camina y choca con la autopista */
+.cruce{position:relative}
+.cruce .corte{margin-top:3.6rem}
+.cruce .cam{position:absolute;z-index:1;left:2%;bottom:14rem;width:2.1rem;height:4.2rem;fill:var(--bord)}
+.in .cruce .cam{animation:choca 6s ease-in-out 1s infinite}
+@keyframes choca{0%{left:2%}38%{left:calc(28.57% - 2.2rem)}42%{left:calc(28.57% - 2.8rem)}46%{left:calc(28.57% - 2.2rem)}50%{left:calc(28.57% - 2.8rem)}62%{left:calc(28.57% - 2.8rem)}100%{left:2%}}
+@media(max-width:900px){.cruce .cam{display:none}.cruce .corte{margin-top:1.4rem}}
+@media(prefers-reduced-motion:reduce){.cuatro li,.hitos li{transition:none;opacity:1;transform:none}.in .cruce .cam{animation:none;left:calc(28.57% - 2.4rem)}}
+
+/* inundaciones: por qué se inunda */
+.porque ul{list-style:none;margin:0;padding:0}
+.porque li{border-top:2px solid var(--fg);padding:.75rem 0 .95rem;font-weight:300;font-size:clamp(1.15rem,min(1.9vw,3.3vh),1.75rem);line-height:1.15;letter-spacing:-.025em;opacity:0;transform:translateX(24px)}
+.in .porque li{animation:pregunta 2.6s ease both;animation-delay:calc(var(--k)*.55s + .4s)}
+@keyframes pregunta{0%{opacity:0;transform:translateX(24px)}25%,60%{opacity:1;transform:none}100%{opacity:.55;transform:none}}
+.porque .todo{margin:0;border-top:2px solid var(--fg);padding-top:.9rem;font-size:clamp(.95rem,2.1vh,1.1rem);opacity:0}
+.porque .modelo{margin:.5rem 0 0;font-weight:300;font-size:clamp(1.6rem,min(2.8vw,4.9vh),2.6rem);line-height:1.08;letter-spacing:-.04em;opacity:0;text-wrap:balance}
+.porque .modelo em{font-style:normal;color:var(--hi)}
+.in .porque .todo,.in .porque .modelo{opacity:1;transition:opacity .9s ease 3.1s}
+.in .porque .modelo{transition-delay:3.7s}
+@media(prefers-reduced-motion:reduce){.porque li,.porque .todo,.porque .modelo{animation:none!important;transition:none!important;opacity:1;transform:none}}
+
+/* inundaciones: gris contra azul */
+.lluvia svg{display:block;width:100%;height:auto;max-height:40vh}
+.lluvia .llu path{stroke:#a9c9f7;stroke-width:2;stroke-linecap:round;fill:none;animation:llueve var(--t) linear var(--r) infinite}
+@keyframes llueve{to{transform:translate(-62px,300px)}}
+.lluvia .antes{fill:none;stroke:var(--yel);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 8;opacity:0;transition:opacity .9s}
+.lluvia[data-m=azul] .antes{opacity:1}.lluvia .antes .cauce{fill:#7fb2f5;fill-opacity:.38}
+.lluvia .m-gris,.lluvia .cs,.lluvia .au{transition:opacity .9s}.lluvia[data-m=azul] .m-gris{opacity:.55}.lluvia[data-m=azul] .cs,.lluvia[data-m=azul] .au{opacity:.6}
+.lluvia .as{fill:#8b8fa8}.lluvia .ti{fill:#494848}.lluvia .ca1{fill:#23232b;stroke:#c9ccda;stroke-width:3}
+.lluvia .ca2{fill:none;stroke:#7fb2f5;stroke-width:16;stroke-dasharray:46 14;animation:cano .55s linear infinite}
+@keyframes cano{to{stroke-dashoffset:-60}}
+.lluvia .cs{fill:var(--pink)}.lluvia .ab{fill:var(--blue)}
+.lluvia .au{fill:var(--yel)}.lluvia .au .ab{fill:var(--blue)}
+.lluvia .sube{transform:translateY(258px);transition:transform 1.6s ease}
+.in .lluvia[data-c=lluvia] .sube{transform:translateY(212px);transition:transform 6s ease-out 1s}
+.lluvia .ola{fill:#7fb2f5;fill-opacity:.86;animation:ola 5s linear infinite}
+@keyframes ola{to{transform:translateX(320px)}}
+.pies{display:grid;margin:.9rem 0 1.1rem}
+.pies p{grid-area:1/1;margin:0;font-size:clamp(1rem,2.2vh,1.15rem);line-height:1.38;transition:opacity .4s}
+.pies p{opacity:0;visibility:hidden}
+.lluvia[data-m=gris][data-c=lluvia] .gris-lluvia,.lluvia[data-m=gris][data-c=calor] .gris-calor,.lluvia[data-m=azul][data-c=lluvia] .azul-lluvia,.lluvia[data-m=azul][data-c=calor] .azul-calor{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.lluvia *{animation:none!important;transition:none!important}}
+.clima{margin:0 0 .6rem}.clima button{font-size:.82rem;padding:.45rem .95rem}
+.lluvia .llu,.lluvia .calor{transition:opacity .7s}
+.lluvia .calor,.lluvia[data-c=calor] .llu{opacity:0}.lluvia[data-c=calor] .calor{opacity:1}
+.lluvia .as{transition:fill 1.4s}.lluvia[data-c=calor] .as{fill:#a34a72}
+.lluvia .sol{fill:var(--yel)}
+.lluvia .hum path{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;opacity:0;animation:vaho 2.4s ease-in-out var(--r) infinite}
+@keyframes vaho{0%{opacity:0;transform:translateY(12px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-46px)}}
+.lluvia .ter rect,.lluvia .ter circle{fill:var(--cream)}.lluvia .ter circle{stroke:var(--cream);stroke-width:2;fill:#c23b74}
+.lluvia .mer{fill:none;stroke:#c23b74;stroke-width:6;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:78;transition:stroke-dashoffset 1.8s ease}
+.lluvia[data-c=calor] .mer{stroke-dashoffset:4}
+@media(prefers-reduced-motion:reduce){.lluvia .hum path{opacity:.7}}
+
+/* inundaciones: arroyo tapado */
+.fband.arroyo{background:var(--bord)}.fband.arroyo img{object-position:32% 50%}
+.fband.arroyo::after{display:none}
+.fband.arroyo figcaption{left:auto;right:0;background:var(--bord);padding:.5rem var(--pad) .5rem 1rem;text-shadow:none}
+
+/* inundaciones: arroyos y peligrosidad oficial */
+.mapagua svg{display:block;width:100%;height:auto;max-height:62vh}
+.mapagua .pt{fill:#1c3272}.mapagua .bd{fill:none;stroke:var(--cream);stroke-width:2.5;stroke-opacity:.6}
+.mapagua .rio,.mapagua .can path,.mapagua .flu{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapagua .rio{stroke:#8fbcf7;stroke-width:12}.mapagua .can path{stroke:#8fbcf7;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+.mapagua.in .can path,.in .mapagua .can path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease calc(.4s + var(--k)*.1s)}
+.mapagua .flu{stroke:#fff;stroke-width:2.6;stroke-dasharray:5 17;animation:flu 1.5s linear infinite;opacity:.9}
+@keyframes flu{to{stroke-dashoffset:-22}}
+.mapagua .pel{opacity:0}.mapagua.in .pel,.in .mapagua .pel{opacity:1;transition:opacity 2.4s ease 2.6s}
+.mapagua .nom{fill:var(--cream);font-size:27px;font-weight:600}.mapagua .med{fill:var(--pink);font-weight:500}
+.ley{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.7rem 0 .4rem;font-size:.85rem}
+.ley span{display:inline-flex;align-items:center;gap:.45rem}.ley i{width:.85rem;height:.85rem;border-radius:2px}
+.ley .b{background:#f2efbb}.ley .m{background:#f096be}.ley .a{background:#d62f7a}
+@media(max-width:700px){.mapagua .nom{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.mapagua *{animation:none!important;transition:none!important}.mapagua .can path{stroke-dashoffset:0}.mapagua .pel{opacity:1}}

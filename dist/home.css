@@ -304,3 +304,5 @@ div.tl img{filter:saturate(.7)}
 .pie .ig i{font-style:normal;color:var(--pink);font-size:.7em;margin-left:.3em}
 .pie a:last-child{justify-self:end}
 @media(max-width:820px){.pj-g{grid-template-columns:1fr}.pie{grid-template-columns:1fr;gap:.8rem;justify-items:start}.pie a:last-child{justify-self:start}}
+
+.tl.t6 img{object-position:12% 50%}
