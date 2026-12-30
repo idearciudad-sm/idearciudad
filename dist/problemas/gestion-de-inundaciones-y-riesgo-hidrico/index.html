@@ -49,24 +49,22 @@
 @media(max-width:760px){.cmap .lnom{display:none}.cmap .lcal text{font-size:30px}.cmap .lcal .g{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.cmap .lo,.cmap .lnom,.cmap .lcal{opacity:1;transition:none}}
 /* fin localidades */
-.somg{align-items:center}.somw{margin:0}
-.sombra{display:block;width:100%;height:auto;overflow:visible}
-.sombra .sol circle{fill:#d62f7a}.sombra .sol line{stroke:#d62f7a;stroke-width:6;stroke-linecap:round}
-.sombra .sol{transform-origin:96px 70px;animation:solg 18s linear infinite}
-@keyframes solg{to{transform:rotate(360deg)}}
-.sombra .rayos line{stroke:#d62f7a;stroke-width:3;stroke-dasharray:6 10;opacity:.0;transition:opacity .6s calc(.5s + var(--k)*.12s)}
-.sx.in .sombra .rayos line{opacity:.55;animation:rayo 1.6s linear infinite}
-@keyframes rayo{to{stroke-dashoffset:-32}}
-.sombra .arbol rect{fill:#2b5c47}.sombra .arbol circle{fill:#346c54}
-.sombra .somb{fill:rgba(42,75,155,.18)}
-.sombra .piso{stroke:#2a4b9b;stroke-width:2}
-.sombra .tubo{fill:#fdf9ec;stroke:#2a4b9b;stroke-width:2.5}
-.sombra .bulbo{stroke:#fdf9ec;stroke-width:3}.sombra .calor .bulbo,.sombra .calor .liq{fill:#d62f7a}.sombra .fresco .bulbo,.sombra .fresco .liq{fill:#2a4b9b}
-.sombra .liq{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 2s cubic-bezier(.3,.7,.3,1) .6s}
-.sx.in .sombra .liq{transform:scaleY(1)}
-.sombra .tk line{stroke:#2a4b9b;stroke-width:1.5}.sombra .tk text{font:500 13px var(--f);fill:#2a4b9b}
-.sombra .lab{font:600 17px var(--f);fill:#2a4b9b}
-@media (prefers-reduced-motion:reduce){.sombra .sol,.sx.in .sombra .rayos line{animation:none}.sombra .liq{transform:none;transition:none}}
+/* sombra: termómetro real, chico, al costado de la pileta */
+.pilw{display:grid;grid-template-columns:minmax(0,1fr) clamp(8.5rem,14.5vw,15rem);background:var(--bord)}
+.tmo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.9rem,2vw,1.8rem);color:var(--cream);text-align:center;padding:1rem .6rem}
+.tb{position:relative;width:62%;aspect-ratio:500/1593;transform-origin:50% 3%;animation:tbv 3.2s ease-in-out infinite alternate}
+@keyframes tbv{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.tmo:not(.fr) .tb{animation-duration:.9s}
+.tb img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tb .fo{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.5,0,.3,1)}.tmo.fr .fo{clip-path:inset(0)}
+.tb i{position:absolute;left:51.9%;width:4.2%;margin-left:-2.1%;top:14.8%;bottom:14.5%;border-radius:9px 9px 0 0;overflow:hidden}
+.tb i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#e0207a;transform:translateY(15.6%);transition:transform 1.7s cubic-bezier(.4,0,.3,1) .5s,background 1.2s .5s}
+.tmo.fr i::after{transform:translateY(33%);background:#16338c}
+.tb u{position:absolute;left:51.7%;top:85.3%;width:15%;aspect-ratio:1;border-radius:50%;margin:-7.5% 0 0 -7.5%;background:#e0207a;transition:background 1.2s .5s}.tmo.fr u{background:#16338c}
+.tmo b{display:block;font-weight:300;font-size:clamp(2.2rem,3.8vw,3.9rem);line-height:1;letter-spacing:-.03em;color:#ff8fc4;transition:color 1.2s .5s;font-variant-numeric:tabular-nums;white-space:nowrap}.tmo.fr b{color:#a9bdf5}
+.tmo span{font-size:.95rem;font-weight:600}
+@media(max-width:900px){.pilw{grid-template-columns:1fr}.tmo{flex-direction:row;gap:1.8rem;padding:1.4rem var(--pad)}.tb{width:5.4rem}.tmo b{font-size:3.2rem}.tmo>div:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){.tb,.tb *,.tb i::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 .verde .m2r.pri{--c:#e3f4ea}
@@ -231,31 +229,25 @@
 <p class="refs">Fuentes: temperatura de superficie de <a class="ap" href="#f16">USGS (Landsat 8 y 9)</a>, promedio de cinco días de verano despejados entre diciembre de 2022 y enero de 2025, cálculo de Idear Ciudad; localidades según <a class="ap" href="#f18">INDEC (s. f.)</a>; <a class="ap" href="#f10">Municipalidad de General San Martín (2019)</a>.</p>
 </section>
 
+<div class="pilw">
 <figure class="pile">
 <canvas role="img" aria-label="Foto: vecinos se refrescan en una pileta de lona armada en la vereda, contra un paredón pintado con carteles de venta de una inmobiliaria, en un día de calor. La imagen ondula como el aire caliente."></canvas>
 <img class="pf" src="../../assets/inundaciones/pileta-trama.jpg" alt="" aria-hidden="true"><img class="pa" src="../../assets/inundaciones/pileta-agua.webp" alt="" aria-hidden="true">
 <figcaption>Foto: «Derecho al goce», autor anónimo. <a class="ap" href="#f17">The Walking Conurban (2025)</a>, Página/12.</figcaption>
 </figure>
+<div class="tmo" role="img" aria-label="Un termómetro marca 42 grados al sol y baja a 32 a la sombra de un árbol">
+<div class="tb"><img src="../../assets/inundaciones/termometro-sol.webp" alt=""><img class="fo" src="../../assets/inundaciones/termometro-sombra.webp" alt=""><i></i><u></u></div>
+<div><b>42 °C</b><span>al sol</span></div>
+</div>
+</div>
 
-<section class="sx th-soft" id="i9">
-<div class="wrap g2 somg">
-<div>
-<span class="kick rv">La sombra</span>
-<h2 class="rv" style="--d:.1s">Bajo un árbol hace <em>10 grados menos</em>.</h2>
-<p class="tx rv" style="--d:.15s">En un barrio popular de la Ciudad de Buenos Aires, una mañana de febrero, el aire marcaba <b>42 °C al sol</b> en la cancha de fútbol y <b>32 °C a la sombra</b>. El suelo bajo los árboles estaba entre 15 y 20 °C más fresco que el expuesto.</p>
-<p class="tx rv" style="--d:.2s">No enfría cualquier verde: el pasto seco y la tierra descubierta también se recalientan, como se ve junto al Reconquista. Lo que baja la temperatura es la sombra de los árboles, en calles, plazas y pasillos.</p>
-<div class="cnum rv" style="--d:.25s"><div><b data-cnt>29%</b><span>menos vegetación tienen los barrios populares de San Martín que el resto del partido</span></div></div>
-</div>
-<figure class="somw rv" style="--d:.2s"><svg class="sombra" viewBox="0 0 640 390" role="img" aria-label="Al sol el aire marca 42 grados; a la sombra de un árbol, 32"><g class="sol"><circle cx="70" cy="70" r="30"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(0 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(30 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(60 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(90 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(120 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(150 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(180 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(210 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(240 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(270 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(300 70 70)"/><line x1="70" y1="22" x2="70" y2="6" transform="rotate(330 70 70)"/></g><g class="rayos"><line x1="95" y1="105" x2="150" y2="300" style="--k:0"/><line x1="115" y1="110" x2="170" y2="300" style="--k:1"/><line x1="135" y1="115" x2="190" y2="300" style="--k:2"/><line x1="155" y1="120" x2="210" y2="300" style="--k:3"/><line x1="175" y1="125" x2="230" y2="300" style="--k:4"/></g><ellipse class="somb" cx="480" cy="336" rx="150" ry="20"/><g class="arbol"><rect x="556" y="170" width="24" height="168" rx="6"/><circle cx="560" cy="120" r="72"/><circle cx="500" cy="150" r="50"/><circle cx="612" cy="156" r="48"/><circle cx="548" cy="70" r="46"/></g><line class="piso" x1="0" y1="344" x2="640" y2="344"/><g class="term calor"><rect class="tubo" x="206" y="50" width="28" height="262" rx="14"/><rect class="liq" x="212" y="96" width="16" height="212" rx="8"/><circle class="bulbo" cx="220" cy="322" r="22"/><g class="tk"><line x1="242" x2="250" y1="300" y2="300"/><text x="256" y="305">25°</text><line x1="242" x2="250" y1="240" y2="240"/><text x="256" y="245">30°</text><line x1="242" x2="250" y1="180" y2="180"/><text x="256" y="185">35°</text><line x1="242" x2="250" y1="120" y2="120"/><text x="256" y="125">40°</text><line x1="242" x2="250" y1="60" y2="60"/><text x="256" y="65">45°</text></g><text class="lab" x="220" y="372" text-anchor="middle">Al sol</text></g><g class="term fresco"><rect class="tubo" x="426" y="50" width="28" height="262" rx="14"/><rect class="liq" x="432" y="216" width="16" height="92" rx="8"/><circle class="bulbo" cx="440" cy="322" r="22"/><g class="tk"><line x1="410" x2="418" y1="300" y2="300"/><text x="404" y="305" text-anchor="end">25°</text><line x1="410" x2="418" y1="240" y2="240"/><text x="404" y="245" text-anchor="end">30°</text><line x1="410" x2="418" y1="180" y2="180"/><text x="404" y="185" text-anchor="end">35°</text><line x1="410" x2="418" y1="120" y2="120"/><text x="404" y="125" text-anchor="end">40°</text><line x1="410" x2="418" y1="60" y2="60"/><text x="404" y="65" text-anchor="end">45°</text></g><text class="lab" x="440" y="372" text-anchor="middle">A la sombra</text></g></svg></figure>
-</div>
-<p class="refs">Fuentes: mediciones del 13 de febrero de 2020 en el Barrio 20: <a class="ap" href="#f9">APrA (2020)</a>; vegetación en San Martín: índice de vegetación de <a class="ap" href="#f16">USGS (Landsat 8 y 9)</a>, cálculo de Idear Ciudad.</p>
-</section>
 <section class="sx th-acc verde" id="i6">
 <div class="wrap g2">
 <div>
 <span class="kick rv">Falta verde</span>
 <h2 class="rv" style="--d:.1s">A cada vecino le toca <em>menos de un metro cuadrado</em> de verde.</h2>
 <p class="tx rv" style="--d:.15s">La Organización Mundial de la Salud recomienda al menos <b>10 m²</b> por habitante. San Martín tiene <b>0,68</b> en plazas y plazoletas. Ni sumando el Parque Municipal San Martín, en José León Suárez, y los predios privados, como clubes y escuelas, llega a la mitad.</p>
+<p class="tx rv" style="--d:.18s">Bajo un árbol hace <b>10 grados menos</b>: así se midió en un barrio popular porteño, una mañana de febrero. Los de San Martín tienen <b>29% menos vegetación</b> que el resto del partido.</p>
 <div class="vec rv" style="--d:.2s">
 <div class="ct">Con la misma medición, los partidos vecinos. Espacio verde público por habitante.</div>
 <div class="vb"><span>Tres de Febrero</span><i style="--w:88%"></i><b>1,06 m²</b></div>
@@ -270,7 +262,7 @@
 <small class="vs">San Martín: cálculo propio con las superficies de la <a class="ap" href="#f11">Municipalidad de General San Martín (s. f.)</a>, 306.667 m² de plazas y plazoletas, 458.000 m² del Parque Municipal San Martín (Debenedetti y Camino del Buen Ayre, tierras del CEAMSE; el informe lo llama Parque General San Martín) y 1.360.000 m² de predios privados, y 450.575 habitantes (<a class="ap" href="https://censo.gob.ar/" target="_blank" rel="noopener">INDEC, 2023</a>). Partidos vecinos: cálculo propio con las superficies relevadas por <a class="ap" href="#f12">CEEU-UNSAM (2019)</a> y la población del Censo 2022; esa medición da a San Martín 339.895 m², algo más que el municipio. Recomendación de la OMS y vecinos a 5 minutos: CEEU-UNSAM (2019), con población de 2010.</small>
 </div>
 </div>
-<p class="refs">Fuentes: <a class="ap" href="#f11">Municipalidad de General San Martín (s. f.)</a>; <a class="ap" href="https://censo.gob.ar/" target="_blank" rel="noopener">INDEC (2023)</a>; <a class="ap" href="https://drive.google.com/file/d/1Di2l3h4kztvIVLsY4Cs8bDQ9s7fduRu4/view" target="_blank" rel="noopener">CEEU-UNSAM (2019)</a>.</p>
+<p class="refs">Fuentes: <a class="ap" href="#f11">Municipalidad de General San Martín (s. f.)</a>; <a class="ap" href="https://censo.gob.ar/" target="_blank" rel="noopener">INDEC (2023)</a>; <a class="ap" href="https://drive.google.com/file/d/1Di2l3h4kztvIVLsY4Cs8bDQ9s7fduRu4/view" target="_blank" rel="noopener">CEEU-UNSAM (2019)</a>; temperaturas en el Barrio 20: <a class="ap" href="#f9">APrA (2020)</a>; vegetación: <a class="ap" href="#f16">USGS (Landsat 8 y 9)</a>, cálculo de Idear Ciudad.</p>
 </section>
 
 <section class="src" aria-label="Fuentes">
@@ -293,6 +285,7 @@
 <li id="f16">U.S. Geological Survey. (2022-2025). <i>Landsat 8-9 Collection 2 Level-2: temperatura de superficie</i> (escenas del 9/12/2022, 11/2/2023, 12/12/2023, 15/1/2025 y 23/1/2025). Consultado en Microsoft Planetary Computer. Cálculo de Idear Ciudad. <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener">https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</a></li>
 <li id="f17">The Walking Conurban. (2025, 24 de febrero). El suburbio es ciudad. <i>Página/12</i>, Buenos Aires/12. <a href="https://www.pagina12.com.ar/806139-el-suburbio-es-ciudad/" target="_blank" rel="noopener">https://www.pagina12.com.ar/806139-el-suburbio-es-ciudad/</a></li>
 <li id="f18">Instituto Nacional de Estadística y Censos. (s. f.). <i>Entidades de la provincia de Buenos Aires</i> [Capa geográfica]. <a href="https://geonode.indec.gob.ar/" target="_blank" rel="noopener">https://geonode.indec.gob.ar/</a></li>
+<li id="f19">Tomasz59. (s. f.). <i>Termometr pokojowy alkoholowy</i> [Fotografía, intervenida]. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Termometr_pokojowy_alkoholowy.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Termometr_pokojowy_alkoholowy.jpg</a></li>
 </ol>
 <a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
@@ -310,6 +303,14 @@ function dif(t){var d=Math.round((t-40.4)*10)/10;return '<br>'+(d?String(Math.ab
 [].forEach.call(c.querySelectorAll('.lo,.bp'),function(p){function sh(e){var r=c.getBoundingClientRect(),t=p.dataset.t;
  tip.innerHTML='<b>'+p.dataset.n+'</b>'+(t?'Suelo a '+t.replace('.',',')+' °C en promedio'+(p.classList.contains('lo')?dif(t):''):'Sin dato');tip.style.left=Math.max(80,Math.min(r.width-80,e.clientX-r.left))+'px';tip.style.top=(e.clientY-r.top)+'px';tip.classList.add('on');p.classList.add('on')}
  p.addEventListener('pointermove',sh);p.addEventListener('click',sh);p.addEventListener('pointerleave',function(){tip.classList.remove('on');p.classList.remove('on')})})})();
+</script>
+<script>
+/* sombra: el termómetro alterna sol y sombra, y el número baja o sube */
+(function(){var p=document.querySelector('.tmo');if(!p)return;var b=p.querySelector('b'),s=p.querySelector('span'),v=42,r,n;
+function ir(f){p.classList.toggle('fr',f);s.textContent=f?'a la sombra':'al sol';clearInterval(n);var z=f?32:42;n=setInterval(function(){if(v===z)return clearInterval(n);v+=z>v?1:-1;b.textContent=v+' °C'},170)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v=32;b.textContent='32 °C';ir(true);return}
+function sig(){var f=!p.classList.contains('fr');ir(f);r=setTimeout(sig,f?5200:3400)}
+new IntersectionObserver(function(e){clearTimeout(r);if(e[0].isIntersecting)r=setTimeout(sig,2200)},{threshold:.3}).observe(p)})();
 </script>
 <script>
 /* calor: la foto ondula como aire caliente y la pileta se llena de color */
