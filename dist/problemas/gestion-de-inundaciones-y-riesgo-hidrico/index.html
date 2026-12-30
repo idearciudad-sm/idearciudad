@@ -65,6 +65,20 @@
 .tmo span{font-size:.95rem;font-weight:600}
 @media(max-width:900px){.pilw{grid-template-columns:1fr}.tmo{flex-direction:row;gap:1.8rem;padding:1.4rem var(--pad)}.tb{width:5.4rem}.tmo b{font-size:3.2rem}.tmo>div:last-child{text-align:left}}
 @media(prefers-reduced-motion:reduce){.tb,.tb *,.tb i::after{animation:none!important;transition:none!important}}
+/* arroyo: fotomontaje con el trabajador en movimiento */
+.mont{--h:min(80vh,42rem);height:var(--h);overflow:hidden}
+.mont .esc{position:absolute;width:max(100%,calc(var(--h)*1.7297));aspect-ratio:1920/1110;left:40%;top:62%;transform:translate(-40%,-62%)}
+.mont .esc img,.mont .esc svg{position:absolute;height:auto;object-fit:fill}.mont .esc .fo,.mont .esc svg{left:0;top:0;width:100%;height:100%}
+.tb2{transform-origin:55% 90%;animation:mtb 6.4s ease-in-out infinite}
+@keyframes mtb{0%,8%,100%{transform:rotate(-3deg) translateY(1.2%)}26%{transform:rotate(-.4deg)}30%{transform:rotate(-.9deg) translateY(.2%)}34%{transform:rotate(-.2deg)}42%{transform:rotate(-1.8deg) translateY(.7%)}64%{transform:rotate(3.2deg) translateY(-1%)}69%{transform:rotate(2.8deg) translateY(-.8%)}74%{transform:rotate(3.2deg) translateY(-1%)}}
+.cu{transform-origin:85% 40%;animation:mcu 6.4s ease-in-out infinite}
+@keyframes mcu{0%,8%,100%{transform:rotate(-3deg) translateY(9%)}26%{transform:rotate(-1deg) translateY(4%)}30%{transform:rotate(-1.6deg) translateY(5%)}34%{transform:rotate(-.8deg) translateY(3.5%)}42%{transform:rotate(-2.4deg) translateY(7%)}64%{transform:rotate(5deg) translateY(-9%)}69%{transform:rotate(4.4deg) translateY(-7.5%)}74%{transform:rotate(5deg) translateY(-9%)}}
+.on ellipse{fill:none;stroke:#fdf9ec;stroke-width:4;stroke-dasharray:60 16 110 22;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:mon 6.4s ease-out infinite calc(var(--k)*2.13s - 4.2s)}
+@keyframes mon{0%{transform:scale(.62);opacity:0}18%{opacity:.85}100%{transform:scale(1.7);opacity:0}}
+.gt circle{fill:#fdf9ec;opacity:0;animation:mgt 6.4s cubic-bezier(.2,.7,.6,1) infinite calc(var(--k)*.08s)}
+@keyframes mgt{0%,54%{opacity:0;transform:none}57%{opacity:1}68%{opacity:1;transform:translate(var(--x),var(--y))}79%,100%{opacity:0;transform:translate(calc(var(--x)*1.5),20px)}}
+@media(max-width:700px){.mont .esc{left:38.5%;transform:translate(-38.5%,-62%)}}
+@media(prefers-reduced-motion:reduce){.mont *{animation:none!important}.on ellipse{opacity:.5}}
 </style>
 <style>
 .verde .m2r.pri{--c:#e3f4ea}
@@ -250,7 +264,14 @@
 <p class="refs">Fuentes: <a class="ap" href="#f16">Pereyra (2024)</a>; <a class="ap" href="#f7">Duval y Picone (2025)</a>; <a class="ap" href="#f6">Duval y Benedetti (2025)</a>; <a class="ap" href="#f17">Provincia de Buenos Aires (2020)</a>.</p>
 </section>
 
-<figure class="fband trama arroyo"><img src="../../assets/inundaciones/puente-trama.jpg" alt="Un puente de hormigón sobre un arroyo, tapado por ramas y basura, con la carrocería de un auto hundida en el agua" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Foto: Idear Ciudad, 2025.</figcaption></figure>
+<figure class="fband trama arroyo mont"><div class="esc" role="img" aria-label="Fotomontaje: un trabajador, metido hasta la cintura en un arroyo tapado por ramas y basura, saca una cubierta con una herramienta, al lado de la carrocería de un auto hundida">
+<img class="fo" src="../../assets/inundaciones/puente-trama.jpg" alt="">
+<img class="ag" src="../../assets/inundaciones/arroyo-agua.webp" alt="" style="left:0;top:44.14%;width:100%">
+<svg viewBox="0 0 1920 1110" aria-hidden="true"><g class="on"><ellipse cx="828" cy="904" rx="145" ry="29" style="--k:0"/><ellipse cx="828" cy="904" rx="145" ry="29" style="--k:1"/><ellipse cx="828" cy="904" rx="145" ry="29" style="--k:2"/></g></svg>
+<img class="cu" src="../../assets/inundaciones/cubierta.webp" alt="" style="left:37.44%;top:72.94%;width:11.37%">
+<img class="tb2" src="../../assets/inundaciones/trabajador.webp" alt="" style="left:43.80%;top:38.44%;width:11.95%">
+<svg viewBox="0 0 1920 1110" aria-hidden="true"><g class="on ci"><ellipse cx="985" cy="828" rx="76" ry="15" style="--k:0"/><ellipse cx="985" cy="828" rx="76" ry="15" style="--k:1"/><ellipse cx="985" cy="828" rx="76" ry="15" style="--k:2"/></g><g class="gt"><circle cx="850" cy="863" r="4.5" style="--k:0;--x:-40px;--y:-48px"/><circle cx="864" cy="863" r="3.5" style="--k:1;--x:26px;--y:-58px"/><circle cx="856" cy="863" r="3" style="--k:2;--x:-16px;--y:-70px"/><circle cx="868" cy="863" r="4" style="--k:3;--x:48px;--y:-34px"/><circle cx="846" cy="863" r="3" style="--k:4;--x:-58px;--y:-26px"/></g></svg>
+</div><figcaption>Fotomontaje. Fotos: Idear Ciudad (2025) y <a href="https://zorzaldiario.com.ar/como-y-por-que-destruir-el-tejido-social-atacando-una-ley-destinada-a-los-sectores-mas-humildes-y-que-funcionaba/" target="_blank" rel="noopener">Zorzal Diario (2024)</a>.</figcaption></figure>
 
 <section class="sx th-cream" id="i4">
 <div class="wrap g2 calg">
