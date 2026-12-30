@@ -367,3 +367,13 @@
 .bvs i{flex:var(--w) 1 0;min-width:0;background:var(--c);color:#fff;font-style:normal;font-weight:600;font-size:.9rem;display:flex;align-items:center;padding-left:.6rem}
 .bvs i:last-child{padding:0}.bvs .o{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.tres *{animation:none!important;transition:none!important}.tres .nivel{transform:translateY(150px)}.bvs{clip-path:none}}
+
+/* calor: pileta en la vereda */
+.pile{position:relative;margin:0;background:var(--bord);overflow:hidden}
+.pile canvas{display:none;width:100%;max-width:165vh;margin:0 auto;aspect-ratio:1.42}
+.pile .pf{display:block;width:100%;max-width:165vh;margin:0 auto;aspect-ratio:1.42;object-fit:cover}.pile .pa{position:absolute;width:1px;height:1px;opacity:0}
+.pile.ok canvas{display:block}.pile.ok .pf{position:absolute;width:1px;height:1px;opacity:0}
+@media(max-width:900px){.pile canvas,.pile .pf{aspect-ratio:1.25}.pile figcaption{position:static!important}}
+.pile figcaption a{color:inherit}
+.pile figcaption{position:absolute;right:0;bottom:0;background:var(--bord);color:var(--cream);font-size:.8rem;padding:.5rem var(--pad) .5rem 1rem}
+/* fin pileta */
