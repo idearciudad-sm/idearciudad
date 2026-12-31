@@ -408,6 +408,14 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .hm-lo path.on{stroke:var(--yel);stroke-width:3;paint-order:stroke;filter:drop-shadow(0 0 1.5px #203b80)}
 .hm-leg i.l{height:0;border:0;border-top:2px solid #494848;box-shadow:0 0 0 2px #d2d6ef}
 .cmp .hm-tip{font-size:.95rem;line-height:1.35;min-height:2.7em;max-width:46ch;margin:.6rem auto 0;text-align:center}
+/* Ajustes solo para computadora */
+.solo-pc{display:none}.ing .dos{margin-top:1rem}.ing .cols .dos .st+.st{margin-top:0}
+@media(min-width:901px){
+.solo-pc{display:block}.solo-cel{display:none}
+.ing .big{margin-top:clamp(1.6rem,4vh,2.6rem)}
+.cmp .hm .vs{font-size:.76rem;line-height:1.4;margin-top:.8rem}
+.ing .dos{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:30rem;margin-top:1.6rem}
+}
 /* Diez hogares */
 .hogs{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(.25rem,.9vw,.8rem);max-width:52rem;margin:clamp(.8rem,2vh,1.4rem) 0 .6rem}
 .hogs span{position:relative;display:block;--hf:none;--hs:#c98fab;--df:#c98fab}
@@ -769,8 +777,8 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <div class="ppl rv" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div>
 </div>
 <div>
-<div class="st rv"><b>59%</b>de los hogares pidió dinero prestado en el último año, contra 37% en 2025. De ellos, 7 de cada 10 lo usaron para pagar el alquiler. Y el 31% se atrasó en gastos corrientes o deudas.</div>
-<div class="bills loan rv" aria-hidden="true"><span class="bl on" style="--i:0"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:1"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:2"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:3"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:4"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:5"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:6"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:7"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:8"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:9"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span></div><div class="st rv" style="margin-top:1rem"><b>10%</b>de los hogares puede ahorrar.</div>
+<div class="st rv"><b>59%</b>de los hogares pidió dinero prestado en el último año, contra 37% en 2025. De ellos, 7 de cada 10 lo usaron para pagar el alquiler.<span class="solo-cel"> Y el 31% se atrasó en gastos corrientes o deudas.</span></div>
+<div class="bills loan rv" aria-hidden="true"><span class="bl on" style="--i:0"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:1"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:2"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:3"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:4"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl on" style="--i:5"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:6"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:7"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:8"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span><span class="bl" style="--i:9"><svg viewBox="0 0 60 32"><use href="#bill"/></svg></span></div><div class="dos"><div class="st rv solo-pc"><b>31%</b>se atrasó en gastos corrientes o deudas.</div><div class="st rv"><b>10%</b>de los hogares puede ahorrar.</div></div>
 </div>
 </div>
 <p class="note" style="color:var(--cream);opacity:.8">Además, el 83% de quienes alquilaron por inmobiliaria pagó comisión.</p>
