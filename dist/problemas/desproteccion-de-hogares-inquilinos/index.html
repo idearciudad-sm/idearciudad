@@ -423,20 +423,19 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .din-t{display:flex;gap:1.4rem;margin-bottom:1.1rem;flex-wrap:wrap}
 .din-t button{font:inherit;font-size:1.05rem;color:var(--cream);background:none;border:0;border-bottom:2px solid transparent;padding:.45rem 0;cursor:pointer}
 .din-t button[aria-pressed=true]{color:var(--yel);font-weight:700;border-color:currentColor}
-.din button:focus-visible,.din input:focus-visible,.bil .b:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.din button:focus-visible,.din input:focus-visible,.pil .b:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .din svg{display:block;width:100%;height:auto;max-height:56vh;overflow:visible}
 .din text{font-family:inherit;fill:var(--cream)}
-.bil .b{cursor:pointer;transition:transform .9s cubic-bezier(.3,1.35,.4,1) 1.5s}
-.bil.go .b{transform:translate(var(--x),var(--y))}
-.bil .tn{opacity:0;transition:opacity .7s 1.5s}.bil.go .tn{opacity:1}
-.bil-k{stroke:#680f39;fill:none}.bil-f{fill:#680f39}
-.bil .cor{stroke:#680f39;stroke-width:2.5;stroke-dasharray:7 6;clip-path:inset(0 0 100% 0);transition:clip-path .55s linear}
-.bil.go .cor{clip-path:inset(0 0 0 0);transition-delay:calc(var(--i)*.22s + .7s)}
-.bil .cors{transition:opacity .2s}.bil.go .cors{opacity:0;transition-delay:1.6s}
-.bil .lb{opacity:0;transition:opacity .6s calc(var(--i)*.15s + 2.2s)}.bil.go .lb{opacity:1}
-.bil .v{font-size:30px;font-weight:300;letter-spacing:-1px}.bil .n{font-size:15px}
-.bil .lb.inm text{fill:var(--yel)}.bil .lb.inm .v{font-size:58px;letter-spacing:-3px}.bil .lb.inm .n{font-size:19px;font-weight:700}
-.bil .b.on .tn{filter:brightness(1.12)}
+.din-t,.esc .bt{position:relative;z-index:2}.pil{position:relative;z-index:1}
+.pil .b{cursor:pointer}
+.pil .v{font-size:30px;font-weight:300;letter-spacing:-1px}.pil .n{font-size:16px}
+.pil .inm text{fill:var(--yel);font-weight:700}.pil .inm .v{font-size:44px;font-weight:300;letter-spacing:-2px}
+.pil .f1{fill:#8d9ad2}.pil .f2{fill:#b4bee6}.pil .fl{stroke:#5b6cb0}.pil .fb{fill:#dfe3f5}
+.pil .inm .f1{fill:#3f8a6a}.pil .inm .f2{fill:#8cc9a6}.pil .inm .fl{stroke:#205640}.pil .inm .fb{fill:#e75999}
+.pil .b.on .f1{fill:#a3afe0}.pil .inm.on .f1{fill:#4a9a78}
+.pil .sue{pointer-events:none}
+.din-again{font:inherit;font-size:.9rem;color:var(--cream);background:none;border:1px solid rgba(253,249,236,.6);border-radius:2rem;padding:.45rem 1rem;cursor:pointer;margin-top:.5rem}
+.din-again:hover{border-color:var(--yel);color:var(--yel)}
 .eco .din-tip{font-size:.95rem;min-height:1.5em;max-width:none;margin:.5rem 0 0}
 .lin .g{stroke:#fdf9ec;stroke-opacity:.22}.lin .e{font-size:13px;opacity:.75}
 .lin .a{fill:none;stroke:#919ed4;stroke-width:4;stroke-linejoin:round}.lin .k{fill:none;stroke:var(--yel);stroke-width:6;stroke-linejoin:round}
@@ -446,8 +445,8 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 .din-r input{flex:1;min-width:0;color-scheme:light;accent-color:var(--yel);height:2rem}
 .din-r .play{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--yel);color:var(--bord);font-size:1rem;cursor:pointer}
 .eco .vs{font-size:.76rem;line-height:1.4;max-width:62ch;margin-top:.9rem}
-@media(max-width:900px){.bil .n{font-size:20px}.bil .v{font-size:34px}.bil .lb.inm .n{font-size:24px}.bil .lb.inm .v{font-size:62px}.lin .e,.lin .s{font-size:19px}.lin .lk{font-size:32px}.lin .la{font-size:27px}}
-@media(prefers-reduced-motion:reduce){.bil *{transition:none!important}}
+@media(max-width:900px){.pil .n{font-size:21px}.pil .v{font-size:36px}.pil .inm .v{font-size:52px}.lin .e,.lin .s{font-size:19px}.lin .lk{font-size:32px}.lin .la{font-size:27px}}
+@media(prefers-reduced-motion:reduce){}
 /* Diez hogares */
 .hogs{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(.25rem,.9vw,.8rem);max-width:52rem;margin:clamp(.8rem,2vh,1.4rem) 0 .6rem}
 .hogs span{position:relative;display:block;--hf:none;--hs:#c98fab;--df:#c98fab}
@@ -827,16 +826,17 @@ body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) sa
 <figure class="din rv" id="din" style="--d:.2s">
 <div class="din-t" role="group" aria-label="Elegí qué ver"><button type="button" aria-pressed="true" data-e="sm">San Martín, 2023</button><button type="button" aria-pressed="false" data-e="pr">Provincia, 2004 a 2025</button></div>
 <div class="esc" data-e="sm">
-<p class="bt">De cada $100 que genera la economía del partido</p>
-<svg class="bil" viewBox="0 -26 580 416" role="img" aria-label="Billete de 100 pesos cortado según el aporte de cada sector al valor agregado de San Martín en 2023: industria 34 pesos, comercio 21,10, inmobiliario y empresarial 10,70 y resto de las actividades 34,20"></svg>
+<p class="bt">Cada fajo es el 1% de la economía del partido</p>
+<svg class="pil" viewBox="0 0 580 440" role="img" aria-label="Pilones de billetes según el aporte de cada sector al valor agregado de San Martín en 2023: industria 34%, comercio 21,1%, inmobiliario y empresarial 10,7% y salud 6,8%"></svg>
 <p class="din-tip" aria-live="polite"></p>
+<button type="button" class="din-again">↻ Volver a tirar los billetes</button>
 </div>
 <div class="esc" data-e="pr" hidden>
 <p class="bt">Crecimiento desde 2004, sin contar la inflación</p>
 <svg class="lin" viewBox="0 0 580 380" role="img" aria-label="Entre 2004 y 2025 el sector inmobiliario y empresarial creció 68% en la provincia de Buenos Aires y el conjunto de la economía, 50%"></svg>
 <div class="din-r"><button type="button" class="play" aria-label="Reproducir">▶</button><input type="range" min="0" max="21" value="21" step="1" aria-label="Año"></div>
 </div>
-<p class="vs">Fuente: <a class="ap" href="#f8">Dirección Provincial de Estadística</a>. El rubro abarca servicios inmobiliarios, empresariales y de alquiler. San Martín: valor agregado bruto. Provincia: precios constantes, datos provisorios desde 2023.</p>
+<p class="vs">Fuente: <a class="ap" href="#f8">Dirección Provincial de Estadística</a>. El rubro abarca servicios inmobiliarios, empresariales y de alquiler. San Martín: valor agregado bruto, redondeado a fajos enteros. Provincia: precios constantes, datos provisorios desde 2023.</p>
 </figure>
 </div>
 </section>
@@ -949,27 +949,39 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.
 function el(n,a,p,tx){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;if(p)p.appendChild(e);return e}
 function f(n){return n.toFixed(1).replace('.',',').replace(',0','')}
 /* escena 1 */
-var S=[['Industria',34,'34','515.975','#919ed4',-9,8],['Comercio',21.1,'21,10','319.963','#b9c2e6',-3,8],['Inmobiliario y empresarial',10.7,'10,70','162.628','#f2efbb',2,-34],['Resto de las actividades',34.2,'34,20','517.941','#5f74b8',9,8]];
-var bil=box.querySelector('.bil'),tip=box.querySelector('.din-tip'),X0=12,Y0=138,BW=556,BH=176,df=el('defs',{},bil),nt=el('g',{id:'nota'},df);
-el('rect',{x:X0,y:Y0,width:BW,height:BH,rx:5,fill:'#f2d6e9','class':'pap'},nt);
-var art=el('g',{id:'arte'},df);
-el('rect',{'class':'bil-k',x:X0+9,y:Y0+9,width:BW-18,height:BH-18,'stroke-width':2},art);el('rect',{'class':'bil-k',x:X0+14,y:Y0+14,width:BW-28,height:BH-28,'stroke-width':.8},art);
-for(var w=0;w<9;w++){var d='';for(var q=0;q<=BW-36;q+=6)d+=(q?'L':'M')+(X0+18+q)+' '+(Y0+BH/2+Math.sin(q/34+w*.35)*(12+w*5.6)).toFixed(1);el('path',{'class':'bil-k',d:d,'stroke-width':.8,opacity:.42},art)}
-el('circle',{cx:X0+BW/2,cy:Y0+BH/2,r:54,fill:'none',stroke:'#680f39','stroke-width':2},art);
-[[X0+30,Y0+52,'start'],[X0+BW-30,Y0+BH-26,'end']].forEach(function(c){var u=el('text',{x:c[0],y:c[1],'text-anchor':c[2],'font-size':40,'font-weight':700,style:'fill:#680f39'},art,'$100')});
-var cx=X0+BW/2,cy=Y0+BH/2;el('path',{'class':'bil-f',d:'M'+(cx-34)+' '+(cy+30)+'V'+(cy-8)+'h18v-20h26v14h16v44zM'+(cx-40)+' '+(cy+32)+'h80v4h-80z'},art);
-for(var r=0;r<3;r++)for(var c2=0;c2<2;c2++)el('rect',{x:cx-10+c2*10,y:cy-22+r*13,width:5,height:7,fill:'#f2d6e9'},art);
-var acc=0,cs=el('g',{'class':'cors'});
-S.forEach(function(s,i){var x=X0+acc/100*BW,wd=s[1]/100*BW,id='co'+i;acc+=s[1];el('rect',{x:x,y:Y0-1,width:wd,height:BH+2},el('clipPath',{id:id},df));
- var g=el('g',{'class':'b',tabindex:0,role:'button','aria-label':s[0]+': $'+s[2]+' de cada $100',style:'--x:'+s[5]+'px;--y:'+s[6]+'px'},bil),c=el('g',{'clip-path':'url(#'+id+')'},g);
- el('use',{href:'#nota'},c);el('rect',{'class':'tn',x:x,y:Y0,width:wd,height:BH,fill:s[4]},c);el('use',{href:'#arte'},c);
- var l=el('g',{'class':'lb'+(i===2?' inm':''),style:'--i:'+(i===2?0:i+1)},bil),m=x+wd/2+s[5];
- if(i===2){el('path',{d:'M'+m+' '+(Y0-40)+'V'+(Y0-54),stroke:'#f2efbb','stroke-width':2},l);el('text',{'class':'v',x:m,y:44,'text-anchor':'middle'},l,'$'+s[2]);el('text',{'class':'n',x:m,y:78,'text-anchor':'middle'},l,s[0])}
- else{el('text',{'class':'v',x:m,y:Y0+BH+44,'text-anchor':'middle'},l,'$'+s[2]);el('text',{'class':'n',x:m,y:Y0+BH+67,'text-anchor':'middle'},l,i===3?'Resto':s[0])}
- if(i<3)el('path',{'class':'cor',d:'M'+(x+wd)+' '+(Y0-8)+'V'+(Y0+BH+8),style:'--i:'+i},cs);
- function on(){[].forEach.call(bil.querySelectorAll('.b'),function(q){q.classList.toggle('on',q===g)});tip.innerHTML='<b>'+s[0]+':</b> $'+s[3]+' millones en 2023.'}
- g.addEventListener('mouseenter',on);g.addEventListener('focus',on);g.addEventListener('click',on)});bil.appendChild(cs);
-function sube(){bil.classList.remove('go');void bil.getBoundingClientRect();setTimeout(function(){bil.classList.add('go')},RM?0:60)}
+var S=[['Industria','',34,'515.975',0],['Comercio','',21.1,'319.963',250],['Inmobiliario','y empresarial',10.7,'162.628',2300],['Salud','',6.8,'102.432',650]];
+var pil=box.querySelector('.pil'),tip=box.querySelector('.din-tip'),FW=59,FH=15,GY=374,F=[],sem=7,corre=0;
+function az(){sem=(sem*16807)%2147483647;return sem/2147483647}
+el('ellipse',{cx:290,cy:GY+3,rx:286,ry:9,fill:'#203b80',opacity:.55},pil);
+function fajo(p){var g=el('g',{},p);el('path',{'class':'f2',d:'M0 0L9 -7H'+(FW+9)+'L'+FW+' 0z'},g);el('path',{'class':'f1',d:'M'+FW+' 0l9 -7v'+(FH-1)+'l-9 7z',opacity:.75},g);el('rect',{'class':'f1',width:FW,height:FH-1},g);
+ for(var i=1;i<4;i++)el('path',{'class':'fl',d:'M0 '+(i*3.5)+'H'+FW,'stroke-width':.7},g);
+ el('path',{'class':'fb',d:'M'+(FW/2-8)+' '+(FH-1)+'V0l9 -7h16l-9 7v'+(FH-1)+'z'},g);return g}
+S.forEach(function(s,b){var n=Math.round(s[2]),c=72.5+b*145,g=el('g',{'class':'b'+(b===2?' inm':''),tabindex:0,role:'button','aria-label':(s[0]+' '+s[1]).trim()+': '+f(s[2])+'%'},pil),cap=el('g',{},g),filas=Math.ceil(n/2);
+ el('rect',{x:c-72,y:GY-filas*FH-60,width:144,height:filas*FH+120,fill:'transparent'},g);
+ var v=el('text',{'class':'v',x:c,'text-anchor':'middle'},g),pi={v:v,n:n,val:s[2],caidos:0};
+ for(var i=0;i<n;i++){var fila=Math.floor(i/2),col=i%2;if(i===n-1&&n%2)col=.5;
+  F.push({g:fajo(cap),x:c-FW-4+col*(FW+2)+(az()-.5)*6,y:GY-(fila+1)*FH+1,r:(az()-.5)*3,r0:(az()-.5)*70,x0:(az()-.5)*50,t:s[4]+i*(b===2?115:62)+az()*50,p:pi,fila:fila,go:0})}
+ el('text',{'class':'n',x:c,y:GY+32,'text-anchor':'middle'},g,s[0]);if(s[1])el('text',{'class':'n',x:c,y:GY+54,'text-anchor':'middle'},g,s[1]);
+ function on(){[].forEach.call(pil.querySelectorAll('.b'),function(q){q.classList.toggle('on',q===g)});tip.innerHTML='<b>'+(s[0]+' '+s[1]).trim()+':</b> $'+s[3]+' millones en 2023.'}
+ g.addEventListener('mouseenter',on);g.addEventListener('focus',on);g.addEventListener('click',on)});
+var sue=el('g',{'class':'sue'},pil),SU=[];
+for(var i=0;i<16;i++){var g=el('g',{},sue);el('rect',{x:-19,y:-9,width:38,height:18,rx:1.5,fill:'#8cc9a6'},g);el('rect',{x:-16,y:-6,width:32,height:12,fill:'none',stroke:'#205640','stroke-width':1},g);el('circle',{r:4,fill:'#205640'},g);
+ SU.push({g:g,x:290+(az()-.5)*430,t:i*230+az()*200,a:18+az()*26,w:1.6+az()*1.6,q:az()*6,d:2300+az()*900})}
+function pone(o,x,y,r){o.g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+r.toFixed(1)+' '+FW/2+' '+FH/2+')')}
+function rot(p){p.v.textContent=(p.caidos>=p.n?f(p.val):p.caidos)+'%';p.v.setAttribute('y',GY-Math.ceil(p.caidos/2)*FH-20)}
+var CAE=520;
+function cuadro(t){var vivo=false;
+ F.forEach(function(o){var u=t-o.t;if(u<0){o.g.setAttribute('opacity',0);vivo=true;return}o.g.setAttribute('opacity',1);
+  if(u<CAE){var k=u/CAE,e=k*k;pone(o,o.x+o.x0*(1-k),-60+(o.y+60)*e,o.r0*(1-k)+o.r);vivo=true;return}
+  if(!o.go){o.go=1;o.p.caidos++;rot(o.p)}
+  var h=u-CAE;if(h<260){vivo=true;pone(o,o.x,o.y-Math.sin(h/260*Math.PI)*7,o.r+Math.sin(h/260*Math.PI)*2)}else if(o.go===1){o.go=2;pone(o,o.x,o.y,o.r)}});
+ SU.forEach(function(o){var k=(t-o.t)/o.d;if(k<0||k>1){o.g.setAttribute('opacity',0);if(k<0)vivo=true;return}vivo=true;var z=t/1000*o.w*2+o.q;
+  o.g.setAttribute('opacity',(k>.86?(1-k)/.14:1).toFixed(2));o.g.setAttribute('transform','translate('+(o.x+Math.sin(z)*o.a).toFixed(1)+' '+(-20+k*(GY+8)).toFixed(1)+') rotate('+(Math.cos(z)*32).toFixed(1)+') scale(1 '+(.35+.65*Math.abs(Math.cos(z*1.3))).toFixed(2)+')')});
+ return vivo}
+function sube(){var me=++corre,t0=null;F.forEach(function(o){o.go=0;o.p.caidos=0;rot(o.p)});if(RM){cuadro(1e6);return}
+ (function q(t){if(me!==corre)return;if(t0===null)t0=t;if(cuadro(t-t0))requestAnimationFrame(q)})(performance.now())}
+cuadro(1e6);
+box.querySelector('.din-again').addEventListener('click',sube);
 /* escena 2 */
 var K=[0.0, 5.1, 10.49, 16.15, 20.01, 20.09, 26.06, 31.26, 33.02, 35.61, 36.53, 37.56, 38.82, 42.43, 44.58, 45.23, 44.24, 51.21, 56.43, 60.15, 61.96, 68.48],A=[0.0, 10.25, 18.72, 29.6, 34.19, 23.26, 39.0, 48.14, 47.55, 51.54, 49.49, 50.58, 46.82, 49.58, 43.79, 41.71, 28.28, 43.18, 52.52, 51.38, 45.26, 50.09],lin=box.querySelector('.lin'),L=40,R=430,T=24,B=336;
 function px(i){return L+i*(R-L)/21}function py(v){return B-v*(B-T)/72}
@@ -991,7 +1003,7 @@ function anda(){if(RM){pinta(21);return}var me=++run,t0=null;pl.textContent='❚
 pl.addEventListener('click',function(){pl.textContent==='▶'?anda():para()});rg.addEventListener('input',function(){para();pinta(+rg.value)});pinta(21);
 function ver(e){[].forEach.call(box.querySelectorAll('.din-t button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.e===e))});[].forEach.call(box.querySelectorAll('.esc'),function(s){s.hidden=s.dataset.e!==e});if(e==='pr')anda();else{para();sube()}}
 [].forEach.call(box.querySelectorAll('.din-t button'),function(b){b.addEventListener('click',function(){ver(b.dataset.e)})});
-if(!('IntersectionObserver' in window)){bil.classList.add('go');return}
+if(!('IntersectionObserver' in window)){return}
 var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();sube()}},{threshold:.3});o.observe(box)})();
 </script>
 </body>
